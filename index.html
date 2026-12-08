@@ -3,9 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <meta name="description" content="RAJ CONSULTANCY provides loan assistance, Health, Motor & Life Insurance advisory, EMI optimization calculator, and application coordination in Mira Road and Bhayandar.">
+  <meta name="description" content="RAJ CONSULTANCY provides loan assistance (1%–2% fee on disbursement) and zero-commission Health, Motor & Life Insurance advisory in Mira Road and Bhayandar.">
   <meta name="theme-color" content="#10243a">
+
+  <!-- Open Graph / WhatsApp Link Preview Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RAJ CONSULTANCY">
+  <meta property="og:title" content="RAJ CONSULTANCY | Loan Assistance & Zero-Commission Insurance">
+  <meta property="og:description" content="Calculate EMI & interest savings, explore Home, Personal & Business Loans, and compare Health, Motor & Life Insurance in Mira Road & Bhayandar.">
+  <meta property="og:url" content="https://rajconsultants23-spec.github.io/loan/">
+  <meta property="og:image" content="https://rajconsultants23-spec.github.io/loan/image_10.png">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RAJ CONSULTANCY | Loan Assistance & Zero-Commission Insurance">
+  <meta name="twitter:description" content="Calculate EMI & interest savings, explore Loans, and get zero-commission Health, Motor & Life Insurance guidance.">
+  <meta name="twitter:image" content="https://rajconsultants23-spec.github.io/loan/image_10.png">
+
+  <!-- Custom SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310243a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23d7ad62'%3ERC%3C/text%3E%3C/svg%3E">
+
   <title>RAJ CONSULTANCY | Loan Assistance & Insurance Advisory</title>
+
+  <!-- LocalBusiness Structured Data (JSON-LD for Local SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FinancialService",
+    "name": "RAJ CONSULTANCY",
+    "description": "Loan assistance and Health, Motor & Life Insurance advisory in Mira Road and Bhayandar.",
+    "url": "https://rajconsultants23-spec.github.io/loan/",
+    "telephone": "+91-9702728095",
+    "email": "rajconsultants23@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "102, Mena Mansion, Shiv Sena Galli",
+      "addressLocality": "Bhayander West",
+      "addressRegion": "Maharashtra",
+      "postalCode": "401101",
+      "addressCountry": "IN"
+    },
+    "areaServed": ["Mira Road", "Bhayandar", "Mumbai"],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "11:00",
+        "closes": "19:00"
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --navy: #10243a;
@@ -55,10 +104,7 @@
     /* ================= FEE & DISCLOSURE POPUP MODAL ================= */
     .modal-backdrop {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       width: 100vw;
       height: 100vh;
       height: 100dvh;
@@ -213,7 +259,7 @@
     header {
       background: linear-gradient(135deg, #0d1e30, #1b4566);
       color: #fff;
-      padding: 20px 5% 85px;
+      padding: 18px 5% 85px;
       position: relative;
       overflow: hidden;
       width: 100%;
@@ -253,9 +299,39 @@
     nav a { text-decoration: none; opacity: 0.85; transition: var(--transition); }
     nav a:hover { opacity: 1; color: var(--gold); transform: translateY(-1px); }
 
+    /* Compact Mobile Quick-Jump Strip (Visible on <=760px) */
+    .mobile-jump-bar {
+      display: none;
+      max-width: 1120px;
+      margin: 14px auto 0;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .mobile-jump-bar::-webkit-scrollbar { display: none; }
+    .mobile-jump-bar a {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 20px;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+    .mobile-jump-bar a:hover, .mobile-jump-bar a:active {
+      background: var(--gold);
+      color: #182534;
+      border-color: var(--gold);
+    }
+
     .hero {
       max-width: 1120px;
-      margin: 45px auto 0;
+      margin: 40px auto 0;
       display: grid;
       grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
       gap: 36px;
@@ -607,7 +683,7 @@
     }
     .calc-cta span { font-size: 13.5px; font-weight: 700; color: var(--navy); }
 
-    /* ================= SERVICES, INSURANCE & CONTACT ================= */
+    /* ================= SERVICES, INSURANCE & CALLBACK FORM ================= */
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .service, .step {
       background: #fff;
@@ -630,6 +706,105 @@
       color: var(--green);
       background: var(--green-bg);
       padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* Quick Callback & Quote Request Card */
+    .callback-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid var(--gold);
+      border-radius: 18px;
+      padding: 26px;
+      margin-top: 24px;
+      box-shadow: var(--shadow);
+    }
+    .callback-card h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .callback-card p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .cb-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .cb-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .cb-field label { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+    .cb-field input, .cb-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #f8fafc;
+    }
+    .cb-field input:focus, .cb-field select:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #fff;
+    }
+    .cb-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn-navy:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+    }
+    .cb-status {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      display: none;
+    }
+
+    /* Partner Network Strip */
+    .partners-strip {
+      background: #fff;
+      border: 1px solid #eef2f6;
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .partners-strip h4 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .partner-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .partner-pill {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 14px;
       border-radius: 20px;
     }
 
@@ -702,13 +877,15 @@
 
     @media(max-width: 900px) {
       .calc-grid { grid-template-columns: minmax(0, 1fr); }
+      .cb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media(max-width: 760px) {
       .topbar { justify-content: center; text-align: center; padding: 10px 12px; }
       .topbar-links { justify-content: center; gap: 10px; }
       nav .navlinks { display: none; }
-      header { padding: 18px 16px 70px; }
-      .hero { grid-template-columns: minmax(0, 1fr); margin-top: 28px; gap: 24px; }
+      .mobile-jump-bar { display: flex; }
+      header { padding: 16px 16px 68px; }
+      .hero { grid-template-columns: minmax(0, 1fr); margin-top: 24px; gap: 22px; }
       .hero-media-wrapper { transform: none; max-width: 100%; margin: 0 auto; }
       .actions .btn { width: 100%; }
       main { padding: 0 12px 45px; margin-top: -32px; }
@@ -717,10 +894,10 @@
       .contact { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; }
       .calc-wrapper { padding: 16px 14px; border-radius: 16px; }
       .calc-inputs { padding: 16px 14px; }
-      .calc-cta .btn { width: 100%; }
+      .calc-cta .btn, .cb-actions .btn { width: 100%; }
     }
     @media(max-width: 480px) {
-      .highlight-strip, .grid, .steps, .kpi-grid, .form-row { grid-template-columns: minmax(0, 1fr); }
+      .highlight-strip, .grid, .steps, .kpi-grid, .form-row, .cb-grid { grid-template-columns: minmax(0, 1fr); }
       .service, .step { padding: 20px 16px; }
       .tips-list li { flex-direction: column; align-items: flex-start; }
       .tip-apply-btn { width: 100%; text-align: center; padding: 7px 12px; }
@@ -778,10 +955,20 @@
         <a href="#calculator" data-i18n="nav_calc">EMI Calculator</a>
         <a href="#services" data-i18n="nav_services">Loans</a>
         <a href="#insurance" data-i18n="nav_insurance">Insurance</a>
-        <a href="#process" data-i18n="nav_process">How it works</a>
+        <a href="#callback" data-i18n="nav_callback">Request Callback</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </div>
     </nav>
+
+    <!-- Compact Mobile Quick-Jump Strip -->
+    <div class="mobile-jump-bar" aria-label="Quick Navigation">
+      <a href="#calculator" data-i18n="nav_calc">EMI Calculator</a>
+      <a href="#services" data-i18n="nav_services">Loans</a>
+      <a href="#insurance" data-i18n="nav_insurance">Insurance</a>
+      <a href="#callback" data-i18n="nav_callback">Callback</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </div>
+
     <div class="hero">
       <div>
         <div class="eyebrow" data-i18n="hero_eyebrow">Loans • Health, Motor &amp; Life Insurance</div>
@@ -1075,6 +1262,61 @@
           <span class="ins-tag" data-i18n="ins_zero_badge">✓ Zero Client Commission</span>
         </article>
       </div>
+
+      <!-- ================= QUICK CALLBACK & QUOTE REQUEST FORM ================= -->
+      <div class="callback-card" id="callback">
+        <h3 data-i18n="cb_title">📞 Request a Free Callback or Insurance / Loan Quote</h3>
+        <p data-i18n="cb_sub">Leave your details below and we will reach out during working hours (11:00 AM – 7:00 PM).</p>
+        <form onsubmit="submitCallbackForm(event)">
+          <div class="cb-grid">
+            <div class="cb-field">
+              <label for="cbName" data-i18n="cb_lbl_name">Your Name *</label>
+              <input type="text" id="cbName" required placeholder="e.g. Rahul Sharma">
+            </div>
+            <div class="cb-field">
+              <label for="cbPhone" data-i18n="cb_lbl_phone">Mobile Number *</label>
+              <input type="tel" id="cbPhone" required placeholder="e.g. 98XXXXXXXX" pattern="[0-9+\s-]{10,15}">
+            </div>
+            <div class="cb-field">
+              <label for="cbService" data-i18n="cb_lbl_srv">Service Required</label>
+              <select id="cbService">
+                <option value="Home Loan">Home Loan</option>
+                <option value="Personal Loan">Personal Loan</option>
+                <option value="Business Loan">Business Loan</option>
+                <option value="Loan Against Property">Loan Against Property</option>
+                <option value="Balance Transfer">Balance Transfer</option>
+                <option value="Health Insurance">Health Insurance (₹0 Fee)</option>
+                <option value="Motor Insurance">Motor Insurance (₹0 Fee)</option>
+                <option value="Life Insurance">Life Insurance (₹0 Fee)</option>
+              </select>
+            </div>
+            <div class="cb-field">
+              <label for="cbNotes" data-i18n="cb_lbl_notes">Amount / Vehicle / Age (Optional)</label>
+              <input type="text" id="cbNotes" placeholder="e.g. ₹35L or Family of 4">
+            </div>
+          </div>
+          <div class="cb-actions">
+            <button type="submit" class="btn btn-gold" data-i18n="cb_btn_wa">Send Callback via WhatsApp</button>
+            <button type="button" class="btn btn-navy" onclick="sendCallbackEmail()" data-i18n="cb_btn_email">Send via Email</button>
+            <span id="cbStatus" class="cb-status"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= LENDER & INSURER NETWORK STRIP ================= -->
+    <section aria-label="Supported Institutions">
+      <div class="partners-strip">
+        <h4 data-i18n="net_title">Application Coordination Across Leading Banks, NBFCs &amp; Insurers</h4>
+        <div class="partner-pills">
+          <span class="partner-pill" data-i18n="net_1">Public &amp; Private Sector Banks</span>
+          <span class="partner-pill" data-i18n="net_2">Housing Finance Companies (HFCs)</span>
+          <span class="partner-pill" data-i18n="net_3">Leading NBFCs</span>
+          <span class="partner-pill" data-i18n="net_4">IRDAI-Registered Health Insurers</span>
+          <span class="partner-pill" data-i18n="net_5">General &amp; Motor Insurers</span>
+          <span class="partner-pill" data-i18n="net_6">Life Insurance Providers</span>
+        </div>
+      </div>
     </section>
 
     <section id="process">
@@ -1144,7 +1386,7 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Popup Modal Controls (Auto-opens centered in current mobile/desktop viewport)
+    // Popup Modal Controls
     function closeDisclosureModal() {
       document.getElementById('disclosureModal').classList.add('hidden');
       document.documentElement.style.overflow = '';
@@ -1156,9 +1398,59 @@
       document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
     }
-    // Lock both html & body scroll while initial disclosure popup is open so mobile browser bar doesn't shift it
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
+
+    // Callback / Quote Form Handlers
+    function submitCallbackForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('cbName').value.trim();
+      const phone = document.getElementById('cbPhone').value.trim();
+      const service = document.getElementById('cbService').value;
+      const notes = document.getElementById('cbNotes').value.trim();
+      if (!name || !phone) return;
+
+      const msg = encodeURIComponent(
+        `Hello RAJ CONSULTANCY, please call me back:
+` +
+        `• Name: ${name}
+` +
+        `• Phone: ${phone}
+` +
+        `• Service: ${service}
+` +
+        (notes ? `• Details: ${notes}` : ``)
+      );
+      window.open(`https://wa.me/919702728095?text=${msg}`, '_blank', 'noopener');
+      const statusEl = document.getElementById('cbStatus');
+      statusEl.textContent = currentLang === 'hi' ? '✓ WhatsApp खुल रहा है...' : '✓ Opening WhatsApp with your callback request...';
+      statusEl.style.display = 'inline-block';
+    }
+
+    function sendCallbackEmail() {
+      const name = document.getElementById('cbName').value.trim() || 'Prospective Client';
+      const phone = document.getElementById('cbPhone').value.trim() || 'Not provided';
+      const service = document.getElementById('cbService').value;
+      const notes = document.getElementById('cbNotes').value.trim() || 'N/A';
+
+      const subj = encodeURIComponent(`Callback Request: ${service} - ${name}`);
+      const body = encodeURIComponent(
+        `Hello RAJ CONSULTANCY,
+
+Please call me back regarding:
+` +
+        `Name: ${name}
+` +
+        `Mobile: ${phone}
+` +
+        `Service Required: ${service}
+` +
+        `Additional Details: ${notes}
+
+Thank you.`
+      );
+      window.location.href = `mailto:rajconsultants23@gmail.com?subject=${subj}&body=${body}`;
+    }
 
     function formatINR(num) {
       if (!isFinite(num)) return "₹0";
@@ -1528,7 +1820,7 @@
         nav_calc: "EMI Calculator",
         nav_services: "Loans",
         nav_insurance: "Insurance",
-        nav_process: "How it works",
+        nav_callback: "Request Callback",
         nav_contact: "Contact",
         hero_eyebrow: "Loans • Health, Motor & Life Insurance",
         hero_title: "Loan & insurance guidance, made simpler.",
@@ -1580,7 +1872,7 @@
         s3_title: "Business Loan",
         s3_desc: "Guidance for business-funding enquiries, subject to lender criteria.",
         s4_title: "Loan Against Property",
-        s4_desc: "Application assistance for eligible property owners exploring secured finance.",
+        s4_desc: "Application assistance for eligible property owners exploring secured finance.</p>",
         s5_title: "Balance Transfer",
         s5_desc: "Help reviewing a possible home-loan balance transfer and the required paperwork.</p>",
         s6_title: "Documentation Support",
@@ -1594,6 +1886,21 @@
         i3_title: "Life Insurance",
         i3_desc: "Pure term protection and savings-linked life cover plans tailored to your family's long-term security.",
         ins_zero_badge: "✓ Zero Client Commission",
+        cb_title: "📞 Request a Free Callback or Insurance / Loan Quote",
+        cb_sub: "Leave your details below and we will reach out during working hours (11:00 AM – 7:00 PM).",
+        cb_lbl_name: "Your Name *",
+        cb_lbl_phone: "Mobile Number *",
+        cb_lbl_srv: "Service Required",
+        cb_lbl_notes: "Amount / Vehicle / Age (Optional)",
+        cb_btn_wa: "Send Callback via WhatsApp",
+        cb_btn_email: "Send via Email",
+        net_title: "Application Coordination Across Leading Banks, NBFCs & Insurers",
+        net_1: "Public & Private Sector Banks",
+        net_2: "Housing Finance Companies (HFCs)",
+        net_3: "Leading NBFCs",
+        net_4: "IRDAI-Registered Health Insurers",
+        net_5: "General & Motor Insurers",
+        net_6: "Life Insurance Providers",
         proc_title: "How it works",
         proc_sub: "A straightforward enquiry and application-support process",
         st1_num: "STEP 01",
@@ -1642,7 +1949,7 @@
         nav_calc: "EMI कैलकुलेटर",
         nav_services: "लोन सेवाएं",
         nav_insurance: "बीमा (Insurance)",
-        nav_process: "प्रक्रिया",
+        nav_callback: "कॉलबैक अनुरोध",
         nav_contact: "संपर्क करें",
         hero_eyebrow: "लोन • हेल्थ, मोटर और लाइफ इंश्योरेंस",
         hero_title: "लोन और बीमा मार्गदर्शन, अब और भी आसान।",
@@ -1708,6 +2015,21 @@
         i3_title: "लाइफ इंश्योरेंस (Life Insurance)",
         i3_desc: "आपके परिवार की दीर्घकालिक वित्तीय सुरक्षा के लिए टर्म इंश्योरेंस और बचत जीवन बीमा योजनाएं।",
         ins_zero_badge: "✓ ग्राहक से शून्य कमीशन",
+        cb_title: "📞 निःशुल्क कॉलबैक या बीमा / लोन कोटेशन का अनुरोध करें",
+        cb_sub: "नीचे अपना विवरण भरें, हम कार्य समय (सुबह 11:00 – शाम 7:00) के दौरान आपसे संपर्क करेंगे।",
+        cb_lbl_name: "आपका नाम *",
+        cb_lbl_phone: "मोबाइल नंबर *",
+        cb_lbl_srv: "आवश्यक सेवा",
+        cb_lbl_notes: "राशि / वाहन / आयु (वैकल्पिक)",
+        cb_btn_wa: "WhatsApp से कॉलबैक भेजें",
+        cb_btn_email: "ईमेल से भेजें",
+        net_title: "प्रमुख बैंकों, NBFC और बीमा कंपनियों के साथ आवेदन समन्वय",
+        net_1: "सरकारी और निजी क्षेत्र के बैंक",
+        net_2: "हाउसिंग फाइनेंस कंपनियां (HFCs)",
+        net_3: "प्रमुख NBFC संस्थान",
+        net_4: "IRDAI-पंजीकृत हेल्थ इंश्योरेंस कंपनियां",
+        net_5: "जनरल और मोटर बीमा कंपनियां",
+        net_6: "लाइफ इंश्योरेंस कंपनियां",
         proc_title: "यह कैसे काम करता है",
         proc_sub: "एक सरल और पारदर्शी पूछताछ व आवेदन-सहायता प्रक्रिया",
         st1_num: "चरण 01",
