@@ -7,68 +7,572 @@
   <meta name="theme-color" content="#10243a">
   <title>RAJ CONSULTANCY | Loan Assistance</title>
   <style>
-    :root{--navy:#10243a;--blue:#174a72;--gold:#d7ad62;--ink:#182534;--muted:#617184;--paper:#f5f7fa;--white:#fff}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6;background:var(--paper)}
-    a{color:inherit}
-    .topbar{background:var(--navy);color:#fff;padding:12px 5%;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px}
-    .topbar a{text-decoration:none;color:#fff}
-    header{background:linear-gradient(125deg,#10243a,#1d527b);color:#fff;padding:22px 5% 72px}
-    nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{font-size:21px;font-weight:800;letter-spacing:.6px}
-    .brand small{display:block;font-size:11px;font-weight:500;letter-spacing:2px;color:#d9e4ee}
-    nav .navlinks{display:flex;gap:22px;font-size:14px}
-    nav a{text-decoration:none}
-    .hero{max-width:1120px;margin:65px auto 0;display:grid;grid-template-columns:1.3fr .7fr;gap:35px;align-items:center}
-    .eyebrow{color:#f0cf91;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold}
-    h1{font-size:clamp(34px,5vw,56px);line-height:1.12;margin:14px 0 18px}
-    .hero p{font-size:18px;color:#e2eaf1;max-width:650px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-    .btn{display:inline-block;padding:13px 20px;border-radius:7px;text-decoration:none;font-weight:700}
-    .btn-gold{background:var(--gold);color:#182534}
-    .btn-outline{border:1px solid #b8c9d8;color:#fff}
-    .hero-card{background:#fff;color:var(--ink);border-radius:15px;padding:26px;box-shadow:0 18px 45px #07182a33}
-    .hero-card h3{margin:0 0 12px;color:var(--navy)}
-    .hero-card ul{padding-left:20px;margin:0;color:var(--muted)}
-    .hero-card li{margin:9px 0}
-    main{max-width:1120px;margin:-35px auto 0;padding:0 22px 55px}
-    section{margin:45px 0}
-    .section-title{text-align:center;margin-bottom:25px}
-    .section-title h2{font-size:30px;color:var(--navy);margin:0 0 7px}
-    .section-title p{margin:0;color:var(--muted)}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-    .service,.step,.info{background:#fff;border:1px solid #e5eaf0;border-radius:12px;padding:22px}
-    .service .symbol{font-size:27px}
-    .service h3{color:var(--navy);margin:8px 0 5px;font-size:18px}
-    .service p,.step p,.info p{margin:0;color:var(--muted);font-size:14px}
-    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-    .step strong{display:block;color:var(--gold);font-size:13px;letter-spacing:1px;margin-bottom:8px}
-    .contact{background:var(--navy);color:#fff;border-radius:16px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
-    .contact h2{font-size:29px;margin:0 0 8px}
-    .contact p{color:#d7e1ea;margin:0}
-    .contact .btn{white-space:nowrap}
-    .disclaimer{font-size:12px;color:#667789;background:#fff;border:1px solid #e5eaf0;border-radius:10px;padding:17px}
-    footer{background:#0b1a2a;color:#c9d5df;text-align:center;padding:24px 15px;font-size:13px}
-    .hindi{color:#d7e1ea;font-size:14px;margin-top:8px}
-    @media(max-width:760px){
-      .topbar{justify-content:center;text-align:center;flex-wrap:wrap}
-      nav .navlinks{display:none}
-      .hero{grid-template-columns:1fr;margin-top:45px}
-      header{padding-bottom:65px}
-      .grid{grid-template-columns:1fr 1fr}
-      .steps{grid-template-columns:1fr 1fr}
-      .contact{grid-template-columns:1fr}
-      .contact .btn{justify-self:start}
+    :root {
+      --navy: #10243a;
+      --navy-light: #183350;
+      --blue: #174a72;
+      --gold: #d7ad62;
+      --gold-hover: #c59b4f;
+      --ink: #182534;
+      --muted: #617184;
+      --paper: #f5f7fa;
+      --white: #fff;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 12px 30px rgba(16, 36, 58, 0.12);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
-    @media(max-width:460px){.grid,.steps{grid-template-columns:1fr}.hero-card{padding:20px}main{padding-left:15px;padding-right:15px}}
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      background: var(--paper);
+      overflow-x: hidden;
+    }
+    
+    a {
+      color: inherit;
+    }
+    
+    /* Fade-in & Rise page load animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .fade-in-section {
+      animation: fadeInUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+    }
+    
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      font-size: 13px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      z-index: 10;
+    }
+    
+    .topbar a {
+      text-decoration: none;
+      color: #fff;
+      transition: var(--transition);
+      opacity: 0.9;
+    }
+    
+    .topbar a:hover {
+      opacity: 1;
+      color: var(--gold);
+    }
+    
+    .topbar-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    
+    header {
+      background: linear-gradient(135deg, #0d1e30, #1b4566);
+      color: #fff;
+      padding: 22px 5% 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(215, 173, 98, 0.08), transparent 50%);
+      pointer-events: none;
+    }
+    
+    nav {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: .6px;
+      background: linear-gradient(to right, #fff, #f0df91);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .brand small {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: #d9e4ee;
+      -webkit-text-fill-color: #d9e4ee;
+    }
+    
+    nav .navlinks {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    nav a {
+      text-decoration: none;
+      opacity: 0.85;
+      transition: var(--transition);
+    }
+    
+    nav a:hover {
+      opacity: 1;
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+    
+    .hero {
+      max-width: 1120px;
+      margin: 65px auto 0;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: center;
+    }
+    
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    
+    h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.12;
+      margin: 14px 0 18px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    
+    .hero p {
+      font-size: 18px;
+      color: #e2eaf1;
+      max-width: 620px;
+      margin-bottom: 12px;
+    }
+    
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    
+    .btn-gold {
+      background: var(--gold);
+      color: #182534;
+      box-shadow: 0 4px 14px rgba(215, 173, 98, 0.25);
+    }
+    
+    .btn-gold:hover {
+      background: var(--gold-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(215, 173, 98, 0.4);
+    }
+    
+    .btn-outline {
+      border: 1.5px solid #b8c9d8;
+      color: #fff;
+    }
+    
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: #fff;
+      transform: translateY(-2px);
+    }
+    
+    /* Responsive custom-built picture frame & dynamic b-roll setup */
+    .hero-media-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-hover);
+      transform: perspective(800px) rotateY(-4deg);
+      transition: var(--transition);
+    }
+    
+    .hero-media-wrapper:hover {
+      transform: perspective(800px) rotateY(0deg) translateY(-4px);
+    }
+    
+    .hero-media-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    .hero-media-wrapper:hover img {
+      transform: scale(1.03);
+    }
+    
+    main {
+      max-width: 1120px;
+      margin: -45px auto 0;
+      padding: 0 22px 55px;
+      position: relative;
+      z-index: 5;
+    }
+    
+    /* Quick assist checklist banner (promoted to card-bar setup) */
+    .highlight-strip {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 50px;
+      border: 1px solid rgba(16, 36, 58, 0.05);
+    }
+    
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .highlight-icon {
+      background: rgba(215, 173, 98, 0.12);
+      color: #92753a;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    
+    .highlight-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    
+    section {
+      margin: 60px 0;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+    
+    .section-title h2 {
+      font-size: 32px;
+      color: var(--navy);
+      margin: 0 0 8px;
+      font-weight: 800;
+    }
+    
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    
+    .service, .step, .info {
+      background: #fff;
+      border: 1px solid #eef2f6;
+      border-radius: 16px;
+      padding: 28px;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+    
+    .service:hover, .step:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(215, 173, 98, 0.25);
+    }
+    
+    .service .symbol {
+      font-size: 32px;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+    
+    .service h3 {
+      color: var(--navy);
+      margin: 8px 0 6px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    
+    .service p, .step p, .info p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    
+    .step strong {
+      display: block;
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+    
+    .step h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    
+    .contact {
+      background: linear-gradient(135deg, #10243a, #153252);
+      color: #fff;
+      border-radius: 20px;
+      padding: 45px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 35px;
+      align-items: start;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-hover);
+    }
+    
+    .contact::after {
+      content: '';
+      position: absolute;
+      top: -20%; right: -10%;
+      width: 250px; height: 250px;
+      background: radial-gradient(circle, rgba(215, 173, 98, 0.06), transparent 60%);
+      border-radius: 50%;
+    }
+    
+    .contact h2 {
+      font-size: 32px;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    
+    .contact p {
+      color: #d7e1ea;
+      margin: 0;
+      font-size: 16px;
+    }
+    
+    .contact-details {
+      margin-top: 24px;
+      display: grid;
+      gap: 14px;
+      font-size: 14.5px;
+    }
+    
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: #e7eef5;
+    }
+    
+    .contact-item a {
+      text-decoration: none;
+      border-bottom: 1.5px dotted rgba(255, 255, 255, 0.3);
+      transition: var(--transition);
+    }
+    
+    .contact-item a:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+    
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #183350;
+      padding: 26px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      z-index: 2;
+    }
+    
+    .contact-actions h3 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      color: #fff;
+      font-weight: 700;
+    }
+    
+    .contact-actions p {
+      font-size: 13.5px;
+      color: #c9d7e6;
+      margin: 0 0 8px;
+    }
+    
+    .contact .btn {
+      text-align: center;
+    }
+    
+    .disclaimer {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: #fff;
+      border: 1px solid #eef2f6;
+      border-radius: 12px;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    
+    footer {
+      background: #0b1a2a;
+      color: #c9d5df;
+      text-align: center;
+      padding: 35px 20px;
+      font-size: 13.5px;
+      line-height: 1.8;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    footer a {
+      color: #e2eaf1;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    footer a:hover {
+      color: var(--gold);
+    }
+    
+    .hindi {
+      color: #d7e1ea;
+      font-size: 14.5px;
+      margin-top: 8px;
+      font-style: italic;
+    }
+    
+    @media(max-width: 760px) {
+      .topbar {
+        justify-content: center;
+        text-align: center;
+      }
+      .topbar-links {
+        justify-content: center;
+      }
+      nav .navlinks {
+        display: none;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+        margin-top: 40px;
+      }
+      .hero-media-wrapper {
+        transform: rotateY(0deg);
+        max-width: 500px;
+        margin: 0 auto;
+      }
+      header {
+        padding-bottom: 75px;
+      }
+      .highlight-strip {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .steps {
+        grid-template-columns: 1fr 1fr;
+      }
+      .contact {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+    }
+    
+    @media(max-width: 460px) {
+      .highlight-strip {
+        grid-template-columns: 1fr;
+      }
+      .grid, .steps {
+        grid-template-columns: 1fr;
+      }
+      main {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+    }
   </style>
 </head>
-<body>
+<body class="fade-in-section">
   <div class="topbar">
-    <span>Loan assistance in Mira Road &amp; Bhayandar</span>
-    <a href="https://wa.me/917977503822" target="_blank" rel="noopener">WhatsApp: +91 79775 03822</a>
+    <span>Loan assistance in Mira Road &amp; Bhayandar • Mon–Sat: 11:00 AM – 7:00 PM</span>
+    <div class="topbar-links">
+      <a href="tel:+919702728095">Call: +91 97027 28095</a>
+      <a href="https://wa.me/919702728095" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a>
+    </div>
   </div>
+  
   <header>
     <nav>
       <div class="brand">RAJ CONSULTANCY<small>LOAN ASSISTANCE</small></div>
@@ -83,23 +587,36 @@
         <p>Explore loan options and get help understanding eligibility, documents and the application process.</p>
         <div class="hindi">लोन के विकल्प, पात्रता और दस्तावेज़ों की प्रक्रिया में सहायता।</div>
         <div class="actions">
-          <a class="btn btn-gold" href="https://wa.me/917977503822?text=Hello%20RAJ%20CONSULTANCY%2C%20I%20need%20loan%20assistance." target="_blank" rel="noopener">Enquire on WhatsApp</a>
-          <a class="btn btn-outline" href="#services">View services</a>
+          <a class="btn btn-gold" href="https://wa.me/919702728095?text=Hello%20RAJ%20CONSULTANCY%2C%20I%20need%20loan%20assistance." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+          <a class="btn btn-outline" href="tel:+919702728095">Call +91 97027 28095</a>
         </div>
       </div>
-      <div class="hero-card">
-        <h3>How we can assist</h3>
-        <ul>
-          <li>Understand your loan requirement</li>
-          <li>Discuss indicative eligibility and documents</li>
-          <li>Coordinate the application process</li>
-          <li>Help you understand the lender's next steps</li>
-        </ul>
+      <div class="hero-media-wrapper">
+        <img src="image_10.png" alt="Loan consultation and document assistance with RAJ CONSULTANCY" width="450" height="300">
       </div>
     </div>
   </header>
 
   <main>
+    <div class="highlight-strip">
+      <div class="highlight-item">
+        <div class="highlight-icon">1</div>
+        <div class="highlight-text">Understand requirement</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">2</div>
+        <div class="highlight-text">Discuss eligibility</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">3</div>
+        <div class="highlight-text">Coordinated process</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">4</div>
+        <div class="highlight-text">Lender's next steps</div>
+      </div>
+    </div>
+
     <section id="services">
       <div class="section-title">
         <h2>Loan assistance services</h2>
@@ -121,7 +638,7 @@
         <p>A straightforward enquiry and application-support process</p>
       </div>
       <div class="steps">
-        <div class="step"><strong>STEP 01</strong><h3>Share your requirement</h3><p>Tell us the loan type and approximate amount you are considering.</p></div>
+        <div class="step"><strong>STEP 01</strong><h3>Share requirement</h3><p>Tell us the loan type and approximate amount you are considering.</p></div>
         <div class="step"><strong>STEP 02</strong><h3>Initial discussion</h3><p>Discuss your profile, broad eligibility factors and document checklist.</p></div>
         <div class="step"><strong>STEP 03</strong><h3>Application support</h3><p>If you choose to proceed, application coordination can be arranged through the relevant lender/platform process.</p></div>
         <div class="step"><strong>STEP 04</strong><h3>Lender decision</h3><p>The lender reviews the application and independently decides approval, rate and terms.</p></div>
@@ -132,11 +649,22 @@
       <div class="contact" id="contact">
         <div>
           <h2>Have a loan-related question?</h2>
-          <p>Contact RAJ CONSULTANCY for an initial discussion.</p>
-          <p class="hindi">लोन से जुड़ी जानकारी के लिए WhatsApp पर संपर्क करें।</p>
-          <p style="margin-top:12px;font-weight:bold">+91 79775 03822</p>
+          <p>Contact RAJ CONSULTANCY for an initial discussion or visit our office.</p>
+          <p class="hindi">लोन से जुड़ी जानकारी के लिए WhatsApp, कॉल या ईमेल पर संपर्क करें।</p>
+          <div class="contact-details">
+            <div class="contact-item"><span>📞</span><span><strong>Phone / WhatsApp:</strong> <a href="tel:+919702728095">+91 97027 28095</a></span></div>
+            <div class="contact-item"><span>✉️</span><span><strong>Email:</strong> <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a></span></div>
+            <div class="contact-item"><span>📍</span><span><strong>Office Address:</strong> <a href="https://maps.google.com/?q=102,+Mena+Mansion,+Shiv+Sena+Galli,+Bhayander+West,+401101" target="_blank" rel="noopener">102, Mena Mansion, Shiv Sena Galli, Bhayander West, 401101</a></span></div>
+            <div class="contact-item"><span>🕒</span><span><strong>Working Hours:</strong> Monday to Saturday, 11:00 AM – 7:00 PM (Sunday Closed)</span></div>
+          </div>
         </div>
-        <a class="btn btn-gold" href="https://wa.me/917977503822?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20loan%20requirement." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <div class="contact-actions">
+          <h3>Connect with us</h3>
+          <p>Reach out directly during working hours for assistance.</p>
+          <a class="btn btn-gold" href="https://wa.me/919702728095?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20loan%20requirement." target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <a class="btn btn-outline" href="tel:+919702728095">Call Now</a>
+          <a class="btn btn-outline" href="mailto:rajconsultants23@gmail.com?subject=Loan%20Enquiry%20-%20RAJ%20CONSULTANCY">Send Email</a>
+        </div>
       </div>
     </section>
 
@@ -144,8 +672,10 @@
       <strong>Important information:</strong> RAJ CONSULTANCY provides loan-assistance and application-coordination support; it is not itself a bank, NBFC or lender. Loan approval, interest rate, fees, amount, tenure and disbursement are solely determined by the relevant lender under its policies and assessment. No loan approval or rate is guaranteed. Any application is subject to the lender's terms, eligibility checks and documentation. Customers should review the lender's Key Facts Statement, charges and loan agreement before accepting an offer. Please share personal and financial documents only through the lender's or authorised platform's approved secure channels.
     </div>
   </main>
+  
   <footer>
-    © <span id="year"></span> RAJ CONSULTANCY (Loan Assistance) · Mira Road &amp; Bhayandar
+    © <span id="year"></span> RAJ CONSULTANCY (Loan Assistance) · 102, Mena Mansion, Shiv Sena Galli, Bhayander West, 401101<br>
+    <a href="tel:+919702728095">+91 97027 28095</a> · <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a> · Mon–Sat: 11:00 AM – 7:00 PM
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
