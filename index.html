@@ -55,14 +55,21 @@
     /* ================= FEE & DISCLOSURE POPUP MODAL ================= */
     .modal-backdrop {
       position: fixed;
-      inset: 0;
-      background: rgba(11, 26, 42, 0.78);
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background: rgba(11, 26, 42, 0.82);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 9999;
+      z-index: 99999;
+      overflow-y: auto;
       opacity: 1;
       transition: opacity 0.25s ease;
     }
@@ -74,25 +81,31 @@
       background: #fff;
       color: var(--ink);
       width: 100%;
-      max-width: 520px;
+      max-width: 500px;
+      max-height: 90vh;
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
       border-top: 5px solid var(--gold);
-      animation: fadeInUp 0.35s ease-out both;
+      margin: auto;
+      animation: fadeInUp 0.3s ease-out both;
     }
     .modal-header {
       background: var(--navy);
       color: #fff;
-      padding: 18px 22px;
+      padding: 16px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex-shrink: 0;
     }
     .modal-header h3 {
       margin: 0;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -100,45 +113,46 @@
       color: var(--gold);
     }
     .modal-body {
-      padding: 22px;
-      font-size: 14px;
-      line-height: 1.65;
+      padding: 18px 20px;
+      font-size: 13.5px;
+      line-height: 1.6;
       color: var(--ink);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .fee-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
-      padding: 14px 16px;
-      margin: 12px 0;
+      padding: 12px 14px;
+      margin: 10px 0;
       display: grid;
       gap: 10px;
     }
     .fee-item {
       display: flex;
+      flex-direction: column;
       align-items: flex-start;
-      gap: 10px;
-      font-size: 13.5px;
+      gap: 5px;
+      font-size: 13px;
     }
     .fee-badge-loan {
       background: #fef3c7;
       color: #92400e;
       font-weight: 800;
-      font-size: 11px;
+      font-size: 10.5px;
       padding: 3px 8px;
       border-radius: 6px;
       white-space: nowrap;
-      margin-top: 2px;
     }
     .fee-badge-ins {
       background: var(--green-bg);
       color: var(--green);
       font-weight: 800;
-      font-size: 11px;
+      font-size: 10.5px;
       padding: 3px 8px;
       border-radius: 6px;
       white-space: nowrap;
-      margin-top: 2px;
     }
     .modal-note {
       font-size: 12px;
@@ -146,15 +160,18 @@
       margin: 8px 0 0;
     }
     .modal-footer {
-      padding: 14px 22px 20px;
+      padding: 12px 20px 18px;
       display: flex;
       justify-content: flex-end;
       gap: 10px;
+      flex-shrink: 0;
+      background: #fff;
+      border-top: 1px solid #f1f5f9;
     }
     .modal-footer .btn {
       width: 100%;
-      font-size: 15px;
-      padding: 12px 20px;
+      font-size: 14.5px;
+      padding: 12px 18px;
     }
 
     .topbar {
@@ -707,9 +724,12 @@
       .service, .step { padding: 20px 16px; }
       .tips-list li { flex-direction: column; align-items: flex-start; }
       .tip-apply-btn { width: 100%; text-align: center; padding: 7px 12px; }
-      .modal-body { padding: 18px 16px; }
-      .modal-header { padding: 15px 16px; }
-      .modal-footer { padding: 12px 16px 16px; }
+      .modal-backdrop { padding: 12px; }
+      .modal-card { max-height: 88dvh; border-radius: 14px; }
+      .modal-header { padding: 13px 16px; }
+      .modal-header h3 { font-size: 15px; }
+      .modal-body { padding: 14px 16px; font-size: 13px; }
+      .modal-footer { padding: 10px 16px 14px; }
     }
   </style>
 </head>
@@ -1124,16 +1144,20 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Popup Modal Controls (Auto-opens on website load)
+    // Popup Modal Controls (Auto-opens centered in current mobile/desktop viewport)
     function closeDisclosureModal() {
       document.getElementById('disclosureModal').classList.add('hidden');
+      document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     }
     function openDisclosureModal() {
+      window.scrollTo(0, 0);
       document.getElementById('disclosureModal').classList.remove('hidden');
+      document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
     }
-    // Lock background scroll while initial disclosure popup is open
+    // Lock both html & body scroll while initial disclosure popup is open so mobile browser bar doesn't shift it
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
 
     function formatINR(num) {
@@ -1558,7 +1582,7 @@
         s4_title: "Loan Against Property",
         s4_desc: "Application assistance for eligible property owners exploring secured finance.",
         s5_title: "Balance Transfer",
-        s5_desc: "Help reviewing a possible home-loan balance transfer and the required paperwork.",
+        s5_desc: "Help reviewing a possible home-loan balance transfer and the required paperwork.</p>",
         s6_title: "Documentation Support",
         s6_desc: "Understand the typical documents and steps involved in a loan application.",
         ins_title: "Insurance Advisory Services",
