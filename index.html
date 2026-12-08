@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <meta name="description" content="RAJ CONSULTANCY provides loan assistance, EMI optimization calculator, and application coordination in Mira Road and Bhayandar.">
+  <meta name="description" content="RAJ CONSULTANCY provides loan assistance, Health, Motor & Life Insurance advisory, EMI optimization calculator, and application coordination in Mira Road and Bhayandar.">
   <meta name="theme-color" content="#10243a">
-  <title>RAJ CONSULTANCY | Loan Assistance & EMI Calculator</title>
+  <title>RAJ CONSULTANCY | Loan Assistance & Insurance Advisory</title>
   <style>
     :root {
       --navy: #10243a;
@@ -51,6 +51,111 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .fade-in-section { animation: fadeInUp 0.65s cubic-bezier(0.25, 0.8, 0.25, 1) both; }
+
+    /* ================= FEE & DISCLOSURE POPUP MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 26, 42, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.hidden {
+      display: none !important;
+      opacity: 0;
+    }
+    .modal-card {
+      background: #fff;
+      color: var(--ink);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      border-top: 5px solid var(--gold);
+      animation: fadeInUp 0.35s ease-out both;
+    }
+    .modal-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+    }
+    .modal-body {
+      padding: 22px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .fee-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      display: grid;
+      gap: 10px;
+    }
+    .fee-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+    .fee-badge-loan {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+    .fee-badge-ins {
+      background: var(--green-bg);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+    .modal-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+    .modal-footer {
+      padding: 14px 22px 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .modal-footer .btn {
+      width: 100%;
+      font-size: 15px;
+      padding: 12px 20px;
+    }
 
     .topbar {
       background: var(--navy);
@@ -123,11 +228,11 @@
       display: block;
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 3px;
+      letter-spacing: 2.5px;
       color: #d9e4ee;
       -webkit-text-fill-color: #d9e4ee;
     }
-    nav .navlinks { display: flex; gap: 22px; font-size: 14px; font-weight: 600; align-items: center; }
+    nav .navlinks { display: flex; gap: 20px; font-size: 14px; font-weight: 600; align-items: center; }
     nav a { text-decoration: none; opacity: 0.85; transition: var(--transition); }
     nav a:hover { opacity: 1; color: var(--gold); transform: translateY(-1px); }
 
@@ -149,7 +254,7 @@
       margin-bottom: 8px;
       display: inline-block;
     }
-    h1 { font-size: clamp(28px, 5vw, 52px); line-height: 1.15; margin: 10px 0 14px; font-weight: 800; word-wrap: break-word; }
+    h1 { font-size: clamp(28px, 5vw, 50px); line-height: 1.15; margin: 10px 0 14px; font-weight: 800; word-wrap: break-word; }
     .hero p { font-size: clamp(15px, 2.2vw, 17.5px); color: #e2eaf1; max-width: 620px; margin-bottom: 12px; }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
     .btn {
@@ -273,29 +378,16 @@
       background: #fff;
       transition: var(--transition);
     }
-    .form-group input[type="number"]::placeholder {
-      color: #94a3b8;
-      font-weight: 500;
-    }
+    .form-group input[type="number"]::placeholder { color: #94a3b8; font-weight: 500; }
     .form-group input[type="number"]:focus,
     .form-group select:focus {
       outline: none;
       border-color: var(--navy);
       box-shadow: 0 0 0 3px rgba(16, 36, 58, 0.1);
     }
-    .form-group input[type="range"] {
-      width: 100%;
-      accent-color: var(--navy);
-      margin-top: 6px;
-      cursor: pointer;
-    }
+    .form-group input[type="range"] { width: 100%; accent-color: var(--navy); margin-top: 6px; cursor: pointer; }
 
-    /* Optional Prepayment Opt-In Section */
-    .opt-in-box {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed #cbd5e1;
-    }
+    .opt-in-box { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #cbd5e1; }
     .opt-in-header {
       font-size: 13.5px;
       font-weight: 800;
@@ -347,12 +439,7 @@
     .hidden { display: none !important; }
 
     .calc-results { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .kpi-card {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -361,10 +448,7 @@
       text-align: center;
       min-width: 0;
     }
-    .kpi-card.highlight {
-      background: var(--green-bg);
-      border-color: #a7f3d0;
-    }
+    .kpi-card.highlight { background: var(--green-bg); border-color: #a7f3d0; }
     .kpi-card small {
       display: block;
       font-size: 10.5px;
@@ -383,7 +467,6 @@
     }
     .kpi-card.highlight strong { color: var(--green); }
 
-    /* Smart Tips Section */
     .tips-box {
       background: linear-gradient(135deg, #10243a, #1b4566);
       color: #fff;
@@ -507,7 +590,7 @@
     }
     .calc-cta span { font-size: 13.5px; font-weight: 700; color: var(--navy); }
 
-    /* ================= SERVICES & CONTACT ================= */
+    /* ================= SERVICES, INSURANCE & CONTACT ================= */
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .service, .step {
       background: #fff;
@@ -522,6 +605,17 @@
     .service .symbol { font-size: 30px; margin-bottom: 10px; display: inline-block; }
     .service h3 { color: var(--navy); margin: 6px 0; font-size: 18px; font-weight: 700; }
     .service p, .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .ins-tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
     .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     .step strong { display: block; color: var(--gold); font-size: 12px; letter-spacing: 1.5px; margin-bottom: 8px; font-weight: 800; }
     .step h3 { margin: 0 0 6px; font-size: 16.5px; color: var(--navy); font-weight: 700; }
@@ -565,6 +659,18 @@
       padding: 18px;
       line-height: 1.65;
     }
+    .disclaimer-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12.5px;
+    }
     footer {
       background: #0b1a2a;
       color: #c9d5df;
@@ -601,12 +707,42 @@
       .service, .step { padding: 20px 16px; }
       .tips-list li { flex-direction: column; align-items: flex-start; }
       .tip-apply-btn { width: 100%; text-align: center; padding: 7px 12px; }
+      .modal-body { padding: 18px 16px; }
+      .modal-header { padding: 15px 16px; }
+      .modal-footer { padding: 12px 16px 16px; }
     }
   </style>
 </head>
 <body class="fade-in-section">
+
+  <!-- ================= FEE & SERVICE DISCLOSURE POPUP MODAL ================= -->
+  <div id="disclosureModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle" data-i18n="mod_title">📋 Important Fee &amp; Service Disclosure</h3>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0" data-i18n="mod_intro">Welcome to <strong>RAJ CONSULTANCY</strong>. In the interest of complete transparency, please note our advisory fee structure before proceeding:</p>
+        <div class="fee-box">
+          <div class="fee-item">
+            <span class="fee-badge-loan" data-i18n="mod_loan_tag">LOAN SERVICES</span>
+            <span data-i18n="mod_loan_txt">A professional consultancy and processing coordination fee of <strong>1% to 2%</strong> is applicable solely on the <strong>final disbursed loan amount</strong> (payable only upon successful loan disbursement).</span>
+          </div>
+          <div class="fee-item">
+            <span class="fee-badge-ins" data-i18n="mod_ins_tag">INSURANCE SERVICES</span>
+            <span data-i18n="mod_ins_txt"><strong>Zero Client Commission (₹0):</strong> We do not charge any consultancy fee or commission from clients for Health, Motor, or Life Insurance policies.</span>
+          </div>
+        </div>
+        <p class="modal-note" data-i18n="mod_note">RAJ CONSULTANCY acts strictly as an independent loan and insurance facilitator; final sanction, interest rates, and policy issuance remain at the sole discretion of the respective bank, NBFC, or insurer.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-gold" onclick="closeDisclosureModal()" data-i18n="mod_btn">I Understand &amp; Continue</button>
+      </div>
+    </div>
+  </div>
+
   <div class="topbar">
-    <span data-i18n="topbar_info">Loan assistance in Mira Road &amp; Bhayandar • Mon–Sat: 11:00 AM – 7:00 PM</span>
+    <span data-i18n="topbar_info">Loan &amp; Insurance Assistance in Mira Road &amp; Bhayandar • Mon–Sat: 11:00 AM – 7:00 PM</span>
     <div class="topbar-links">
       <a href="tel:+919702728095" data-i18n="topbar_call">Call: +91 97027 28095</a>
       <a href="https://wa.me/919702728095" target="_blank" rel="noopener">WhatsApp</a>
@@ -617,26 +753,27 @@
 
   <header>
     <nav>
-      <div class="brand">RAJ CONSULTANCY<small data-i18n="brand_sub">LOAN ASSISTANCE</small></div>
+      <div class="brand">RAJ CONSULTANCY<small data-i18n="brand_sub">LOANS &amp; INSURANCE</small></div>
       <div class="navlinks">
         <a href="#calculator" data-i18n="nav_calc">EMI Calculator</a>
-        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#services" data-i18n="nav_services">Loans</a>
+        <a href="#insurance" data-i18n="nav_insurance">Insurance</a>
         <a href="#process" data-i18n="nav_process">How it works</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </div>
     </nav>
     <div class="hero">
       <div>
-        <div class="eyebrow" data-i18n="hero_eyebrow">Clear guidance • Application support</div>
-        <h1 data-i18n="hero_title">Loan assistance, made simpler.</h1>
-        <p data-i18n="hero_desc">Explore loan options, calculate how much interest you can save with smart prepayments, and get complete application support.</p>
+        <div class="eyebrow" data-i18n="hero_eyebrow">Loans • Health, Motor &amp; Life Insurance</div>
+        <h1 data-i18n="hero_title">Loan &amp; insurance guidance, made simpler.</h1>
+        <p data-i18n="hero_desc">Explore loan options, calculate how much interest you can save with smart prepayments, and get zero-commission guidance on Health, Motor, and Life Insurance.</p>
         <div class="actions">
           <a class="btn btn-gold" href="#calculator" data-i18n="btn_calc">Calculate EMI &amp; Savings</a>
-          <a class="btn btn-outline" href="https://wa.me/919702728095?text=Hello%20RAJ%20CONSULTANCY%2C%20I%20need%20loan%20assistance." target="_blank" rel="noopener" data-i18n="btn_wa">Enquire on WhatsApp</a>
+          <a class="btn btn-outline" href="https://wa.me/919702728095?text=Hello%20RAJ%20CONSULTANCY%2C%20I%20need%20assistance%20with%20a%20loan%20or%20insurance." target="_blank" rel="noopener" data-i18n="btn_wa">Enquire on WhatsApp</a>
         </div>
       </div>
       <div class="hero-media-wrapper">
-        <img src="image_10.png" alt="Loan consultation and document assistance with RAJ CONSULTANCY" width="450" height="300">
+        <img src="image_10.png" alt="Loan and insurance consultation with RAJ CONSULTANCY" width="450" height="300">
       </div>
     </div>
   </header>
@@ -649,15 +786,15 @@
       </div>
       <div class="highlight-item">
         <div class="highlight-icon">2</div>
-        <div class="highlight-text" data-i18n="hl_2">Discuss eligibility</div>
+        <div class="highlight-text" data-i18n="hl_2">Compare loan &amp; cover options</div>
       </div>
       <div class="highlight-item">
         <div class="highlight-icon">3</div>
-        <div class="highlight-text" data-i18n="hl_3">Coordinated process</div>
+        <div class="highlight-text" data-i18n="hl_3">Coordinated documentation</div>
       </div>
       <div class="highlight-item">
         <div class="highlight-icon">4</div>
-        <div class="highlight-text" data-i18n="hl_4">Lender's next steps</div>
+        <div class="highlight-text" data-i18n="hl_4">Disbursement / Policy issuance</div>
       </div>
     </div>
 
@@ -719,7 +856,6 @@
             <div class="opt-in-box">
               <div class="opt-in-header" data-i18n="opt_hdr">⚡ Optional: Pay Extra EMI or Lump Sum</div>
 
-              <!-- Toggle 1: Extra Monthly EMI -->
               <div class="toggle-row">
                 <label>
                   <input type="checkbox" id="chkExtraEmi">
@@ -733,7 +869,6 @@
                 </div>
               </div>
 
-              <!-- Toggle 2: Annual EMI Step-Up % -->
               <div class="toggle-row">
                 <label>
                   <input type="checkbox" id="chkStepUp">
@@ -747,7 +882,6 @@
                 </div>
               </div>
 
-              <!-- Toggle 3: Annual Lump Sum Payment -->
               <div class="toggle-row">
                 <label>
                   <input type="checkbox" id="chkLumpSum">
@@ -818,13 +952,11 @@
               </div>
             </div>
 
-            <!-- DYNAMIC SMART SAVINGS TIPS SECTION -->
             <div class="tips-box">
               <h4 data-i18n="tips_hdr">💡 Smart Interest-Saving Tips for Your Loan</h4>
               <ul class="tips-list" id="smartTipsList"></ul>
             </div>
 
-            <!-- 4-SCENARIO COMPARISON TABLE -->
             <div class="table-responsive">
               <table class="comp-table">
                 <thead>
@@ -840,7 +972,6 @@
               </table>
             </div>
 
-            <!-- INTERACTIVE SVG OUTSTANDING BALANCE TREND CHART -->
             <div class="chart-card">
               <div class="chart-header">
                 <h4 data-i18n="chart_title">Outstanding Loan Balance Trend</h4>
@@ -849,7 +980,6 @@
               <svg id="balanceChart" viewBox="0 0 600 220" preserveAspectRatio="none"></svg>
             </div>
 
-            <!-- SEND CALCULATION TO WHATSAPP -->
             <div class="calc-cta">
               <span data-i18n="calc_cta_txt">Want to discuss this loan plan with our advisor?</span>
               <a id="waCalcLink" class="btn btn-gold" href="https://wa.me/919702728095" target="_blank" rel="noopener" data-i18n="calc_cta_btn">Share Plan on WhatsApp</a>
@@ -859,10 +989,11 @@
       </div>
     </section>
 
+    <!-- ================= LOAN ASSISTANCE SERVICES ================= -->
     <section id="services">
       <div class="section-title">
         <h2 data-i18n="srv_title">Loan assistance services</h2>
-        <p data-i18n="srv_sub">Support for common borrowing requirements</p>
+        <p data-i18n="srv_sub">Support for common borrowing requirements (1%–2% fee on disbursed amount)</p>
       </div>
       <div class="grid">
         <article class="service">
@@ -898,6 +1029,34 @@
       </div>
     </section>
 
+    <!-- ================= INSURANCE ADVISORY SERVICES ================= -->
+    <section id="insurance">
+      <div class="section-title">
+        <h2 data-i18n="ins_title">Insurance Advisory Services</h2>
+        <p data-i18n="ins_sub">Compare policies and protect your family &amp; assets with zero client commission</p>
+      </div>
+      <div class="grid">
+        <article class="service">
+          <div class="symbol">🏥</div>
+          <h3 data-i18n="i1_title">Health Insurance</h3>
+          <p data-i18n="i1_desc">Individual, family floater, and senior citizen medical cover options to safeguard against hospitalization expenses.</p>
+          <span class="ins-tag" data-i18n="ins_zero_badge">✓ Zero Client Commission</span>
+        </article>
+        <article class="service">
+          <div class="symbol">🚗</div>
+          <h3 data-i18n="i2_title">Motor Insurance</h3>
+          <p data-i18n="i2_desc">Comprehensive and third-party car &amp; two-wheeler policies, renewals, and add-on cover guidance.</p>
+          <span class="ins-tag" data-i18n="ins_zero_badge">✓ Zero Client Commission</span>
+        </article>
+        <article class="service">
+          <div class="symbol">🛡️</div>
+          <h3 data-i18n="i3_title">Life Insurance</h3>
+          <p data-i18n="i3_desc">Pure term protection and savings-linked life cover plans tailored to your family's long-term security.</p>
+          <span class="ins-tag" data-i18n="ins_zero_badge">✓ Zero Client Commission</span>
+        </article>
+      </div>
+    </section>
+
     <section id="process">
       <div class="section-title">
         <h2 data-i18n="proc_title">How it works</h2>
@@ -907,22 +1066,22 @@
         <div class="step">
           <strong data-i18n="st1_num">STEP 01</strong>
           <h3 data-i18n="st1_title">Share requirement</h3>
-          <p data-i18n="st1_desc">Tell us the loan type and approximate amount you are considering.</p>
+          <p data-i18n="st1_desc">Tell us the loan or insurance cover and approximate amount you are considering.</p>
         </div>
         <div class="step">
           <strong data-i18n="st2_num">STEP 02</strong>
           <h3 data-i18n="st2_title">Initial discussion</h3>
-          <p data-i18n="st2_desc">Discuss your profile, broad eligibility factors and document checklist.</p>
+          <p data-i18n="st2_desc">Discuss your profile, broad eligibility factors, policy features and document checklist.</p>
         </div>
         <div class="step">
           <strong data-i18n="st3_num">STEP 03</strong>
           <h3 data-i18n="st3_title">Application support</h3>
-          <p data-i18n="st3_desc">If you choose to proceed, application coordination can be arranged through the relevant lender/platform process.</p>
+          <p data-i18n="st3_desc">If you choose to proceed, application coordination is arranged through the relevant lender or insurer.</p>
         </div>
         <div class="step">
           <strong data-i18n="st4_num">STEP 04</strong>
-          <h3 data-i18n="st4_title">Lender decision</h3>
-          <p data-i18n="st4_desc">The lender reviews the application and independently decides approval, rate and terms.</p>
+          <h3 data-i18n="st4_title">Approval &amp; issuance</h3>
+          <p data-i18n="st4_desc">The lender or insurer independently reviews and finalizes approval, rate, terms, and policy issuance.</p>
         </div>
       </div>
     </section>
@@ -930,7 +1089,7 @@
     <section>
       <div class="contact" id="contact">
         <div>
-          <h2 data-i18n="cnt_title">Have a loan-related question?</h2>
+          <h2 data-i18n="cnt_title">Have a loan or insurance question?</h2>
           <p data-i18n="cnt_sub">Contact RAJ CONSULTANCY for an initial discussion or visit our office.</p>
           <div class="contact-details">
             <div class="contact-item"><span>📞</span><span><strong data-i18n="cnt_phone_lbl">Phone / WhatsApp:</strong> <a href="tel:+919702728095">+91 97027 28095</a></span></div>
@@ -942,25 +1101,40 @@
         <div class="contact-actions">
           <h3 data-i18n="act_title">Connect with us</h3>
           <p data-i18n="act_sub">Reach out directly during working hours for assistance.</p>
-          <a class="btn btn-gold" href="https://wa.me/919702728095?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20loan%20requirement." target="_blank" rel="noopener" data-i18n="act_wa">Chat on WhatsApp</a>
+          <a class="btn btn-gold" href="https://wa.me/919702728095?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20loan%20or%20insurance%20requirement." target="_blank" rel="noopener" data-i18n="act_wa">Chat on WhatsApp</a>
           <a class="btn btn-outline" href="tel:+919702728095" data-i18n="act_call">Call Now</a>
-          <a class="btn btn-outline" href="mailto:rajconsultants23@gmail.com?subject=Loan%20Enquiry%20-%20RAJ%20CONSULTANCY" data-i18n="act_email">Send Email</a>
+          <a class="btn btn-outline" href="mailto:rajconsultants23@gmail.com?subject=Loan%20%26%20Insurance%20Enquiry%20-%20RAJ%20CONSULTANCY" data-i18n="act_email">Send Email</a>
         </div>
       </div>
     </section>
 
-    <div class="disclaimer" data-i18n="disclaimer">
-      <strong>Important information:</strong> RAJ CONSULTANCY provides loan-assistance and application-coordination support; it is not itself a bank, NBFC or lender. Loan approval, interest rate, fees, amount, tenure and disbursement are solely determined by the relevant lender under its policies and assessment. No loan approval or rate is guaranteed. Any application is subject to the lender's terms, eligibility checks and documentation. Customers should review the lender's Key Facts Statement, charges and loan agreement before accepting an offer. Please share personal and financial documents only through the lender's or authorised platform's approved secure channels.
+    <div class="disclaimer">
+      <div data-i18n="disclaimer">
+        <strong>Important Disclosure &amp; Fee Transparency:</strong> RAJ CONSULTANCY provides loan-processing coordination and Health, Motor, and Life Insurance advisory support; it is not itself a bank, NBFC, or insurance company. For loan processing services, a consultancy fee of <strong>1% to 2%</strong> is charged to the client strictly on the <strong>final disbursed loan amount</strong>. <strong>No commission or consultancy fee is charged to clients for insurance services.</strong> Final loan sanction, interest rate, charges, tenure, and insurance policy underwriting/issuance are solely determined by the respective lender or insurer. Customers should review the lender's Key Facts Statement, loan agreement, and policy wordings before accepting an offer.
+      </div>
+      <button type="button" class="disclaimer-link" onclick="openDisclosureModal()" data-i18n="reopen_modal">View Fee &amp; Service Disclosure Popup</button>
     </div>
   </main>
 
   <footer>
-    <span data-i18n="footer_copy">© <span id="year"></span> RAJ CONSULTANCY (Loan Assistance) · 102, Mena Mansion, Shiv Sena Galli, Bhayander West, 401101</span><br>
+    <span data-i18n="footer_copy">© <span id="year"></span> RAJ CONSULTANCY (Loan &amp; Insurance Assistance) · 102, Mena Mansion, Shiv Sena Galli, Bhayander West, 401101</span><br>
     <a href="tel:+919702728095">+91 97027 28095</a> · <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a> · <span data-i18n="footer_hrs">Mon–Sat: 11:00 AM – 7:00 PM</span>
   </footer>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Popup Modal Controls (Auto-opens on website load)
+    function closeDisclosureModal() {
+      document.getElementById('disclosureModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    function openDisclosureModal() {
+      document.getElementById('disclosureModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    // Lock background scroll while initial disclosure popup is open
+    document.body.style.overflow = 'hidden';
 
     function formatINR(num) {
       if (!isFinite(num)) return "₹0";
@@ -975,7 +1149,6 @@
       return monthNamesShort[m] + " " + y;
     }
 
-    // Core Amortization Simulation Engine
     function simulateScenario(P, annualRate, tenureYears, startMonth, startYear, extraEmiAmt, stepUpPct, lumpSumAmt, lumpMonth, prepayOption) {
       const r = annualRate / 12 / 100;
       const n = tenureYears * 12;
@@ -992,7 +1165,6 @@
         if (balance <= 0.5) break;
         months = m;
 
-        // Annual EMI Step-up at start of Year 2, 3, 4...
         if (m > 1 && (m - 1) % 12 === 0 && stepUpPct > 0) {
           currentEmi = currentEmi * (1 + stepUpPct / 100);
         }
@@ -1004,7 +1176,6 @@
         totalInterest += interest;
         totalPrincipal += principal;
 
-        // Annual Lump Sum in chosen month
         const calMonth = ((startMonth - 1 + (m - 1)) % 12) + 1;
         if (lumpSumAmt > 0 && calMonth === lumpMonth && balance > 0.5) {
           const lumpPaid = Math.min(balance, lumpSumAmt);
@@ -1037,7 +1208,6 @@
       };
     }
 
-    // One-click helpers to apply smart tips
     function applyTip(type, val) {
       if (type === "extraEmi") {
         document.getElementById("chkExtraEmi").checked = true;
@@ -1062,7 +1232,6 @@
       const startMonth = parseInt(document.getElementById("startMonth").value) || 1;
       const startYear = parseInt(document.getElementById("startYear").value) || 2026;
 
-      // Read user's optional selections (0 if unchecked or left blank)
       const useExtraEmi = document.getElementById("chkExtraEmi").checked;
       const useStepUp = document.getElementById("chkStepUp").checked;
       const useLumpSum = document.getElementById("chkLumpSum").checked;
@@ -1075,18 +1244,13 @@
 
       document.getElementById("disp_amount").textContent = formatINR(P);
 
-      // Baseline Standard Loan (S1)
       const s1 = simulateScenario(P, rate, years, startMonth, startYear, 0, 0, 0, lumpMonth, "tenure");
-
-      // User's Selected Custom Plan
       const userPlan = simulateScenario(P, rate, years, startMonth, startYear, userExtraEmi, userStepUp, userLumpSum, lumpMonth, prepayOption);
 
-      // Suggested Benchmark Values for Tips (when user hasn't entered/opted for them)
       const tipExtraAmt = Math.max(2000, Math.round((s1.stdEmi * 0.15) / 500) * 500);
       const tipStepPct = 10;
       const tipLumpAmt = Math.max(25000, Math.round((P * 0.02) / 5000) * 5000);
 
-      // Simulate Benchmark Scenarios for Comparison Table & Tips
       const simExtraOnly = simulateScenario(P, rate, years, startMonth, startYear, userExtraEmi > 0 ? userExtraEmi : tipExtraAmt, 0, 0, lumpMonth, "tenure");
       const simStepOnly = simulateScenario(P, rate, years, startMonth, startYear, 0, userStepUp > 0 ? userStepUp : tipStepPct, 0, lumpMonth, "tenure");
       const simLumpOnly = simulateScenario(P, rate, years, startMonth, startYear, 0, 0, userLumpSum > 0 ? userLumpSum : tipLumpAmt, lumpMonth, prepayOption);
@@ -1098,7 +1262,6 @@
         lumpMonth, prepayOption
       );
 
-      // Update KPI Cards based on User's Active Plan
       const savedInt = Math.max(0, s1.totalInterest - userPlan.totalInterest);
       const savedMos = Math.max(0, s1.months - userPlan.months);
       const savedYrs = (savedMos / 12).toFixed(1);
@@ -1112,7 +1275,6 @@
         : `${savedMos} Mos (${savedYrs} Yrs)`;
       document.getElementById("kpiCloseDt").textContent = userPlan.closureDate;
 
-      // Build Smart Tips dynamically for options the user has NOT opted for yet
       const tipsList = document.getElementById("smartTipsList");
       tipsList.innerHTML = "";
       const tips = [];
@@ -1168,7 +1330,6 @@
         });
       }
 
-      // Build Comparison Table Rows
       const tableRows = [
         {
           id: "S1",
@@ -1204,7 +1365,6 @@
         }
       ];
 
-      // If user configured a custom combination (e.g. Extra Monthly EMI), show "Your Custom Plan" prominently
       const hasCustom = (userExtraEmi > 0 || userStepUp > 0 || userLumpSum > 0);
       if (hasCustom && !tableRows.some(r => r.isUser)) {
         tableRows.splice(1, 0, {
@@ -1236,14 +1396,12 @@
         tbody.appendChild(tr);
       });
 
-      // Update Legend & Draw Chart
       const legendEl = document.getElementById("chartLegend");
       legendEl.innerHTML = tableRows.map(r =>
         `<span><i class="legend-dot" style="background:${r.color}"></i>${r.id}</span>`
       ).join("");
       drawBalanceChart(tableRows, years, P);
 
-      // Update WhatsApp Share Link
       const waMsg = encodeURIComponent(
         `Hello RAJ CONSULTANCY, I checked my loan plan on your website:
 ` +
@@ -1300,7 +1458,6 @@
       svg.innerHTML = html;
     }
 
-    // Checkbox Toggles (Reveal/Hide optional inputs & clear when unchecked)
     document.getElementById("chkExtraEmi").addEventListener("change", e => {
       document.getElementById("panelExtraEmi").classList.toggle("hidden", !e.target.checked);
       if (!e.target.checked) document.getElementById("extraMonthlyEmi").value = "";
@@ -1317,7 +1474,6 @@
       updateCalculator();
     });
 
-    // Sync Slider & Number Input
     document.getElementById("loanAmount").addEventListener("input", e => {
       document.getElementById("loanAmountRange").value = e.target.value;
       updateCalculator();
@@ -1330,26 +1486,35 @@
     ["interestRate", "loanTenure", "startMonth", "startYear", "extraMonthlyEmi", "emiStepUp", "lumpSum", "lumpMonth", "prepayOption"]
       .forEach(id => document.getElementById(id).addEventListener("input", updateCalculator));
 
-    // Bilingual English / Hindi Translations
     const translations = {
       en: {
         toggle_btn: "🌐 Change language to Hindi",
-        topbar_info: "Loan assistance in Mira Road & Bhayandar • Mon–Sat: 11:00 AM – 7:00 PM",
+        mod_title: "📋 Important Fee & Service Disclosure",
+        mod_intro: "Welcome to <strong>RAJ CONSULTANCY</strong>. In the interest of complete transparency, please note our advisory fee structure before proceeding:",
+        mod_loan_tag: "LOAN SERVICES",
+        mod_loan_txt: "A professional consultancy and processing coordination fee of <strong>1% to 2%</strong> is applicable solely on the <strong>final disbursed loan amount</strong> (payable only upon successful loan disbursement).",
+        mod_ins_tag: "INSURANCE SERVICES",
+        mod_ins_txt: "<strong>Zero Client Commission (₹0):</strong> We do not charge any consultancy fee or commission from clients for Health, Motor, or Life Insurance policies.",
+        mod_note: "RAJ CONSULTANCY acts strictly as an independent loan and insurance facilitator; final sanction, interest rates, and policy issuance remain at the sole discretion of the respective bank, NBFC, or insurer.",
+        mod_btn: "I Understand & Continue",
+        reopen_modal: "View Fee & Service Disclosure Popup",
+        topbar_info: "Loan & Insurance Assistance in Mira Road & Bhayandar • Mon–Sat: 11:00 AM – 7:00 PM",
         topbar_call: "Call: +91 97027 28095",
-        brand_sub: "LOAN ASSISTANCE",
+        brand_sub: "LOANS & INSURANCE",
         nav_calc: "EMI Calculator",
-        nav_services: "Services",
+        nav_services: "Loans",
+        nav_insurance: "Insurance",
         nav_process: "How it works",
         nav_contact: "Contact",
-        hero_eyebrow: "Clear guidance • Application support",
-        hero_title: "Loan assistance, made simpler.",
-        hero_desc: "Explore loan options, calculate how much interest you can save with smart prepayments, and get complete application support.",
+        hero_eyebrow: "Loans • Health, Motor & Life Insurance",
+        hero_title: "Loan & insurance guidance, made simpler.",
+        hero_desc: "Explore loan options, calculate how much interest you can save with smart prepayments, and get zero-commission guidance on Health, Motor, and Life Insurance.",
         btn_calc: "Calculate EMI & Savings",
         btn_wa: "Enquire on WhatsApp",
         hl_1: "Understand requirement",
-        hl_2: "Discuss eligibility",
-        hl_3: "Coordinated process",
-        hl_4: "Lender's next steps",
+        hl_2: "Compare loan & cover options",
+        hl_3: "Coordinated documentation",
+        hl_4: "Disbursement / Policy issuance",
         calc_title: "EMI Optimization & Prepayment Calculator",
         calc_sub: "Calculate your monthly EMI and explore optional ways to save interest",
         calc_inp_hdr: "Basic Loan Details",
@@ -1383,7 +1548,7 @@
         calc_cta_txt: "Want to discuss this loan plan with our advisor?",
         calc_cta_btn: "Share Plan on WhatsApp",
         srv_title: "Loan assistance services",
-        srv_sub: "Support for common borrowing requirements",
+        srv_sub: "Support for common borrowing requirements (1%–2% fee on disbursed amount)",
         s1_title: "Home Loan",
         s1_desc: "Assistance with home-loan enquiries, documentation and application coordination.",
         s2_title: "Personal Loan",
@@ -1396,21 +1561,30 @@
         s5_desc: "Help reviewing a possible home-loan balance transfer and the required paperwork.",
         s6_title: "Documentation Support",
         s6_desc: "Understand the typical documents and steps involved in a loan application.",
+        ins_title: "Insurance Advisory Services",
+        ins_sub: "Compare policies and protect your family & assets with zero client commission",
+        i1_title: "Health Insurance",
+        i1_desc: "Individual, family floater, and senior citizen medical cover options to safeguard against hospitalization expenses.",
+        i2_title: "Motor Insurance",
+        i2_desc: "Comprehensive and third-party car & two-wheeler policies, renewals, and add-on cover guidance.",
+        i3_title: "Life Insurance",
+        i3_desc: "Pure term protection and savings-linked life cover plans tailored to your family's long-term security.",
+        ins_zero_badge: "✓ Zero Client Commission",
         proc_title: "How it works",
         proc_sub: "A straightforward enquiry and application-support process",
         st1_num: "STEP 01",
         st1_title: "Share requirement",
-        st1_desc: "Tell us the loan type and approximate amount you are considering.",
+        st1_desc: "Tell us the loan or insurance cover and approximate amount you are considering.",
         st2_num: "STEP 02",
         st2_title: "Initial discussion",
-        st2_desc: "Discuss your profile, broad eligibility factors and document checklist.",
+        st2_desc: "Discuss your profile, broad eligibility factors, policy features and document checklist.",
         st3_num: "STEP 03",
         st3_title: "Application support",
-        st3_desc: "If you choose to proceed, application coordination can be arranged through the relevant lender/platform process.",
+        st3_desc: "If you choose to proceed, application coordination is arranged through the relevant lender or insurer.",
         st4_num: "STEP 04",
-        st4_title: "Lender decision",
-        st4_desc: "The lender reviews the application and independently decides approval, rate and terms.",
-        cnt_title: "Have a loan-related question?",
+        st4_title: "Approval & issuance",
+        st4_desc: "The lender or insurer independently reviews and finalizes approval, rate, terms, and policy issuance.",
+        cnt_title: "Have a loan or insurance question?",
         cnt_sub: "Contact RAJ CONSULTANCY for an initial discussion or visit our office.",
         cnt_phone_lbl: "Phone / WhatsApp:",
         cnt_email_lbl: "Email:",
@@ -1423,28 +1597,38 @@
         act_wa: "Chat on WhatsApp",
         act_call: "Call Now",
         act_email: "Send Email",
-        disclaimer: "<strong>Important information:</strong> RAJ CONSULTANCY provides loan-assistance and application-coordination support; it is not itself a bank, NBFC or lender. Loan approval, interest rate, fees, amount, tenure and disbursement are solely determined by the relevant lender under its policies and assessment. No loan approval or rate is guaranteed. Any application is subject to the lender's terms, eligibility checks and documentation. Customers should review the lender's Key Facts Statement, charges and loan agreement before accepting an offer. Please share personal and financial documents only through the lender's or authorised platform's approved secure channels.",
-        footer_copy: `© ${new Date().getFullYear()} RAJ CONSULTANCY (Loan Assistance) · 102, Mena Mansion, Shiv Sena Galli, Bhayander West, 401101`,
+        disclaimer: "<strong>Important Disclosure &amp; Fee Transparency:</strong> RAJ CONSULTANCY provides loan-processing coordination and Health, Motor, and Life Insurance advisory support; it is not itself a bank, NBFC, or insurance company. For loan processing services, a consultancy fee of <strong>1% to 2%</strong> is charged to the client strictly on the <strong>final disbursed loan amount</strong>. <strong>No commission or consultancy fee is charged to clients for insurance services.</strong> Final loan sanction, interest rate, charges, tenure, and insurance policy underwriting/issuance are solely determined by the respective lender or insurer. Customers should review the lender's Key Facts Statement, loan agreement, and policy wordings before accepting an offer.",
+        footer_copy: `© ${new Date().getFullYear()} RAJ CONSULTANCY (Loan & Insurance Assistance) · 102, Mena Mansion, Shiv Sena Galli, Bhayander West, 401101`,
         footer_hrs: "Mon–Sat: 11:00 AM – 7:00 PM"
       },
       hi: {
         toggle_btn: "🌐 Change language to English",
-        topbar_info: "मीरा रोड और भयंदर में लोन सहायता • सोम–शनि: सुबह 11:00 – शाम 7:00",
+        mod_title: "📋 महत्वपूर्ण शुल्क और सेवा प्रकटीकरण",
+        mod_intro: "<strong>RAJ CONSULTANCY</strong> में आपका स्वागत है। पूर्ण पारदर्शिता के लिए, कृपया आगे बढ़ने से पहले हमारी शुल्क संरचना को ध्यान से पढ़ें:",
+        mod_loan_tag: "लोन सेवाएं",
+        mod_loan_txt: "लोन प्रोसेसिंग और समन्वय सेवा के लिए ग्राहक से केवल <strong>अंतिम वितरित (Disbursed) लोन राशि पर 1% से 2%</strong> तक परामर्श शुल्क लिया जाता है (यह केवल लोन स्वीकृत और वितरित होने पर ही देय है)।",
+        mod_ins_tag: "बीमा सेवाएं",
+        mod_ins_txt: "<strong>ग्राहक से शून्य कमीशन (₹0):</strong> हेल्थ, मोटर या लाइफ इंश्योरेंस पॉलिसियों के लिए हम ग्राहकों से कोई कमीशन या परामर्श शुल्क नहीं लेते हैं।",
+        mod_note: "RAJ CONSULTANCY केवल एक स्वतंत्र लोन और बीमा सुविधा प्रदाता के रूप में कार्य करता है; अंतिम स्वीकृति, ब्याज दर और पॉलिसी जारी करना संबंधित बैंक, NBFC या बीमा कंपनी के निर्णय पर निर्भर है।",
+        mod_btn: "मैं सहमत हूँ और आगे बढ़ें",
+        reopen_modal: "शुल्क और सेवा प्रकटीकरण पॉपअप पुनः देखें",
+        topbar_info: "मीरा रोड और भयंदर में लोन व बीमा सहायता • सोम–शनि: सुबह 11:00 – शाम 7:00",
         topbar_call: "कॉल करें: +91 97027 28095",
-        brand_sub: "लोन सहायता केंद्र",
+        brand_sub: "लोन एवं बीमा सहायता केंद्र",
         nav_calc: "EMI कैलकुलेटर",
-        nav_services: "सेवाएं",
+        nav_services: "लोन सेवाएं",
+        nav_insurance: "बीमा (Insurance)",
         nav_process: "प्रक्रिया",
         nav_contact: "संपर्क करें",
-        hero_eyebrow: "स्पष्ट मार्गदर्शन • आवेदन सहायता",
-        hero_title: "लोन की प्रक्रिया, अब और भी आसान।",
-        hero_desc: "लोन विकल्पों को जानें, स्मार्ट प्री-पेमेंट से ब्याज की बचत की गणना करें और आवेदन प्रक्रिया में पूरी सहायता पाएं।",
+        hero_eyebrow: "लोन • हेल्थ, मोटर और लाइफ इंश्योरेंस",
+        hero_title: "लोन और बीमा मार्गदर्शन, अब और भी आसान।",
+        hero_desc: "लोन विकल्पों को जानें, स्मार्ट प्री-पेमेंट से ब्याज बचत की गणना करें, और हेल्थ, मोटर व लाइफ इंश्योरेंस पर शून्य-कमीशन मार्गदर्शन पाएं।",
         btn_calc: "EMI और बचत कैलकुलेटर",
         btn_wa: "WhatsApp पर पूछताछ करें",
         hl_1: "जरूरत को समझना",
-        hl_2: "पात्रता पर चर्चा",
-        hl_3: "सुव्यवस्थित प्रक्रिया",
-        hl_4: "बैंक/लेंडर के अगले चरण",
+        hl_2: "लोन व बीमा विकल्पों की तुलना",
+        hl_3: "दस्तावेज़ समन्वय",
+        hl_4: "लोन वितरण / पॉलिसी जारी",
         calc_title: "EMI ऑप्टिमाइज़ेशन और प्री-पेमेंट कैलकुलेटर",
         calc_sub: "अपनी मासिक EMI की गणना करें और ब्याज बचाने के वैकल्पिक तरीके देखें",
         calc_inp_hdr: "बुनियादी लोन विवरण",
@@ -1478,7 +1662,7 @@
         calc_cta_txt: "क्या आप इस लोन योजना पर हमारे सलाहकार से चर्चा करना चाहते हैं?",
         calc_cta_btn: "WhatsApp पर योजना भेजें",
         srv_title: "लोन सहायता सेवाएं",
-        srv_sub: "आपकी सभी वित्तीय और लोन जरूरतों के लिए सहयोग",
+        srv_sub: "आपकी सभी वित्तीय जरूरतों के लिए सहयोग (वितरित राशि पर 1%–2% परामर्श शुल्क)",
         s1_title: "होम लोन (Home Loan)",
         s1_desc: "नए घर के लोन की पूछताछ, दस्तावेज़ तैयार करने और आवेदन समन्वय में सहायता।",
         s2_title: "पर्सनल लोन (Personal Loan)",
@@ -1491,21 +1675,30 @@
         s5_desc: "मौजूदा होम लोन के बैलेंस ट्रांसफर की समीक्षा और आवश्यक कागजी कार्रवाई में मदद।",
         s6_title: "दस्तावेज़ सहायता (Documentation Support)",
         s6_desc: "लोन आवेदन में लगने वाले सामान्य दस्तावेज़ों और हर चरण की स्पष्ट समझ।",
+        ins_title: "बीमा सलाहकार सेवाएं (Insurance)",
+        ins_sub: "ग्राहक से शून्य कमीशन पर अपने परिवार और संपत्ति की सुरक्षा के लिए सही पॉलिसी चुनें",
+        i1_title: "हेल्थ इंश्योरेंस (Health Insurance)",
+        i1_desc: "अस्पताल के खर्चों से सुरक्षा के लिए व्यक्तिगत, फैमिली फ्लोटर और वरिष्ठ नागरिक स्वास्थ्य बीमा विकल्प।",
+        i2_title: "मोटर इंश्योरेंस (Motor Insurance)",
+        i2_desc: "कार और दोपहिया वाहनों के लिए कॉम्प्रिहेंसिव व थर्ड-पार्टी बीमा, नवीनीकरण और ऐड-ऑन कवर मार्गदर्शन।",
+        i3_title: "लाइफ इंश्योरेंस (Life Insurance)",
+        i3_desc: "आपके परिवार की दीर्घकालिक वित्तीय सुरक्षा के लिए टर्म इंश्योरेंस और बचत जीवन बीमा योजनाएं।",
+        ins_zero_badge: "✓ ग्राहक से शून्य कमीशन",
         proc_title: "यह कैसे काम करता है",
         proc_sub: "एक सरल और पारदर्शी पूछताछ व आवेदन-सहायता प्रक्रिया",
         st1_num: "चरण 01",
         st1_title: "जरूरत साझा करें",
-        st1_desc: "हमें बताएं कि आप किस प्रकार का लोन और लगभग कितनी राशि चाहते हैं।",
+        st1_desc: "हमें बताएं कि आप किस प्रकार का लोन या बीमा कवर और लगभग कितनी राशि चाहते हैं।",
         st2_num: "चरण 02",
         st2_title: "प्रारंभिक चर्चा",
-        st2_desc: "अपनी प्रोफ़ाइल, सामान्य पात्रता और दस्तावेज़ों की सूची पर चर्चा करें।",
+        st2_desc: "अपनी प्रोफ़ाइल, सामान्य पात्रता, पॉलिसी की विशेषताओं और दस्तावेज़ों की सूची पर चर्चा करें।",
         st3_num: "चरण 03",
         st3_title: "आवेदन सहायता",
-        st3_desc: "आगे बढ़ने का निर्णय लेने पर संबंधित बैंक या प्लेटफॉर्म के माध्यम से आवेदन समन्वय किया जाता है।",
+        st3_desc: "आगे बढ़ने का निर्णय लेने पर संबंधित बैंक या बीमा कंपनी के माध्यम से आवेदन समन्वय किया जाता है।",
         st4_num: "चरण 04",
-        st4_title: "लेंडर का निर्णय",
-        st4_desc: "बैंक या वित्तीय संस्थान आवेदन की समीक्षा करता है और स्वीकृति, ब्याज दर व शर्तों पर स्वतंत्र निर्णय लेता है।",
-        cnt_title: "लोन से जुड़ा कोई प्रश्न है?",
+        st4_title: "स्वीकृति और पॉलिसी जारी",
+        st4_desc: "बैंक या बीमा कंपनी आवेदन की समीक्षा करती है और स्वीकृति, ब्याज दर, शर्तों व पॉलिसी जारी करने पर निर्णय लेती है।",
+        cnt_title: "लोन या बीमा से जुड़ा कोई प्रश्न है?",
         cnt_sub: "प्रारंभिक चर्चा के लिए RAJ CONSULTANCY से संपर्क करें या हमारे कार्यालय आएं।",
         cnt_phone_lbl: "फ़ोन / WhatsApp:",
         cnt_email_lbl: "ईमेल:",
@@ -1518,8 +1711,8 @@
         act_wa: "WhatsApp पर चैट करें",
         act_call: "अभी कॉल करें",
         act_email: "ईमेल भेजें",
-        disclaimer: "<strong>महत्वपूर्ण जानकारी:</strong> RAJ CONSULTANCY केवल लोन-सहायता और आवेदन-समन्वय सेवाएं प्रदान करता है; यह स्वयं कोई बैंक, NBFC या ऋणदाता नहीं है। लोन की स्वीकृति, ब्याज दर, शुल्क, राशि, अवधि और वितरण पूरी तरह से संबंधित बैंक/लेंडर की नीतियों और मूल्यांकन पर निर्भर करता है। किसी भी लोन की स्वीकृति या निश्चित दर की गारंटी नहीं दी जाती है। किसी भी प्रस्ताव को स्वीकार करने से पहले ग्राहक को लेंडर के Key Facts Statement, शुल्क और लोन समझौते की समीक्षा करनी चाहिए। कृपया व्यक्तिगत और वित्तीय दस्तावेज़ केवल लेंडर या अधिकृत प्लेटफॉर्म के सुरक्षित माध्यमों से ही साझा करें।",
-        footer_copy: `© ${new Date().getFullYear()} RAJ CONSULTANCY (लोन सहायता) · 102, मीना मेंशन, शिवसेना गली, भयंदर पश्चिम, 401101`,
+        disclaimer: "<strong>महत्वपूर्ण प्रकटीकरण और शुल्क पारदर्शिता:</strong> RAJ CONSULTANCY केवल लोन-प्रोसेसिंग समन्वय तथा हेल्थ, मोटर और लाइफ इंश्योरेंस सलाहकार सहायता प्रदान करता है; यह स्वयं कोई बैंक, NBFC या बीमा कंपनी नहीं है। लोन प्रोसेसिंग सेवाओं के लिए ग्राहक से केवल <strong>अंतिम वितरित (Disbursed) लोन राशि पर 1% से 2%</strong> तक परामर्श शुल्क लिया जाता है। <strong>बीमा सेवाओं के लिए ग्राहकों से कोई कमीशन या परामर्श शुल्क नहीं लिया जाता है।</strong> अंतिम लोन स्वीकृति, ब्याज दर, शुल्क, अवधि और बीमा पॉलिसी जारी करना पूरी तरह से संबंधित बैंक या बीमा कंपनी पर निर्भर करता है।",
+        footer_copy: `© ${new Date().getFullYear()} RAJ CONSULTANCY (लोन एवं बीमा सहायता) · 102, मीना मेंशन, शिवसेना गली, भयंदर पश्चिम, 401101`,
         footer_hrs: "सोम–शनि: सुबह 11:00 – शाम 7:00"
       }
     };
