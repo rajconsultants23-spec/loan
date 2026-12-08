@@ -43,7 +43,6 @@
       color: inherit;
     }
     
-    /* Fade-in & Rise page load animation */
     @keyframes fadeInUp {
       from {
         opacity: 0;
@@ -62,7 +61,7 @@
     .topbar {
       background: var(--navy);
       color: #fff;
-      padding: 12px 5%;
+      padding: 10px 5%;
       display: flex;
       justify-content: space-between;
       gap: 12px;
@@ -89,7 +88,29 @@
     .topbar-links {
       display: flex;
       gap: 16px;
+      align-items: center;
       flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      background: var(--gold);
+      color: #182534;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .lang-btn:hover {
+      background: var(--gold-hover);
+      transform: translateY(-1px);
     }
     
     header {
@@ -140,6 +161,7 @@
       gap: 24px;
       font-size: 14px;
       font-weight: 600;
+      align-items: center;
     }
     
     nav a {
@@ -175,7 +197,7 @@
     
     h1 {
       font-size: clamp(34px, 5vw, 56px);
-      line-height: 1.12;
+      line-height: 1.15;
       margin: 14px 0 18px;
       font-weight: 800;
       letter-spacing: -0.5px;
@@ -229,7 +251,6 @@
       transform: translateY(-2px);
     }
     
-    /* Responsive custom-built picture frame & dynamic b-roll setup */
     .hero-media-wrapper {
       position: relative;
       border-radius: 16px;
@@ -262,7 +283,6 @@
       z-index: 5;
     }
     
-    /* Quick assist checklist banner (promoted to card-bar setup) */
     .highlight-strip {
       background: #fff;
       border-radius: 16px;
@@ -480,7 +500,7 @@
       border: 1px solid #eef2f6;
       border-radius: 12px;
       padding: 20px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
     
     footer {
@@ -501,13 +521,6 @@
     
     footer a:hover {
       color: var(--gold);
-    }
-    
-    .hindi {
-      color: #d7e1ea;
-      font-size: 14.5px;
-      margin-top: 8px;
-      font-style: italic;
     }
     
     @media(max-width: 760px) {
@@ -565,30 +578,32 @@
 </head>
 <body class="fade-in-section">
   <div class="topbar">
-    <span>Loan assistance in Mira Road &amp; Bhayandar • Mon–Sat: 11:00 AM – 7:00 PM</span>
+    <span data-i18n="topbar_info">Loan assistance in Mira Road &amp; Bhayandar • Mon–Sat: 11:00 AM – 7:00 PM</span>
     <div class="topbar-links">
-      <a href="tel:+919702728095">Call: +91 97027 28095</a>
+      <a href="tel:+919702728095" data-i18n="topbar_call">Call: +91 97027 28095</a>
       <a href="https://wa.me/919702728095" target="_blank" rel="noopener">WhatsApp</a>
       <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a>
+      <button id="langToggle" class="lang-btn" onclick="toggleLanguage()" aria-label="Switch Language">🌐 Change language to Hindi</button>
     </div>
   </div>
   
   <header>
     <nav>
-      <div class="brand">RAJ CONSULTANCY<small>LOAN ASSISTANCE</small></div>
+      <div class="brand">RAJ CONSULTANCY<small data-i18n="brand_sub">LOAN ASSISTANCE</small></div>
       <div class="navlinks">
-        <a href="#services">Services</a><a href="#process">How it works</a><a href="#contact">Contact</a>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#process" data-i18n="nav_process">How it works</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
       </div>
     </nav>
     <div class="hero">
       <div>
-        <div class="eyebrow">Clear guidance • Application support</div>
-        <h1>Loan assistance, made simpler.</h1>
-        <p>Explore loan options and get help understanding eligibility, documents and the application process.</p>
-        <div class="hindi">लोन के विकल्प, पात्रता और दस्तावेज़ों की प्रक्रिया में सहायता।</div>
+        <div class="eyebrow" data-i18n="hero_eyebrow">Clear guidance • Application support</div>
+        <h1 data-i18n="hero_title">Loan assistance, made simpler.</h1>
+        <p data-i18n="hero_desc">Explore loan options and get help understanding eligibility, documents and the application process.</p>
         <div class="actions">
-          <a class="btn btn-gold" href="https://wa.me/919702728095?text=Hello%20RAJ%20CONSULTANCY%2C%20I%20need%20loan%20assistance." target="_blank" rel="noopener">Enquire on WhatsApp</a>
-          <a class="btn btn-outline" href="tel:+919702728095">Call +91 97027 28095</a>
+          <a class="btn btn-gold" href="https://wa.me/919702728095?text=Hello%20RAJ%20CONSULTANCY%2C%20I%20need%20loan%20assistance." target="_blank" rel="noopener" data-i18n="btn_wa">Enquire on WhatsApp</a>
+          <a class="btn btn-outline" href="tel:+919702728095" data-i18n="btn_call">Call +91 97027 28095</a>
         </div>
       </div>
       <div class="hero-media-wrapper">
@@ -601,82 +616,268 @@
     <div class="highlight-strip">
       <div class="highlight-item">
         <div class="highlight-icon">1</div>
-        <div class="highlight-text">Understand requirement</div>
+        <div class="highlight-text" data-i18n="hl_1">Understand requirement</div>
       </div>
       <div class="highlight-item">
         <div class="highlight-icon">2</div>
-        <div class="highlight-text">Discuss eligibility</div>
+        <div class="highlight-text" data-i18n="hl_2">Discuss eligibility</div>
       </div>
       <div class="highlight-item">
         <div class="highlight-icon">3</div>
-        <div class="highlight-text">Coordinated process</div>
+        <div class="highlight-text" data-i18n="hl_3">Coordinated process</div>
       </div>
       <div class="highlight-item">
         <div class="highlight-icon">4</div>
-        <div class="highlight-text">Lender's next steps</div>
+        <div class="highlight-text" data-i18n="hl_4">Lender's next steps</div>
       </div>
     </div>
 
     <section id="services">
       <div class="section-title">
-        <h2>Loan assistance services</h2>
-        <p>Support for common borrowing requirements</p>
+        <h2 data-i18n="srv_title">Loan assistance services</h2>
+        <p data-i18n="srv_sub">Support for common borrowing requirements</p>
       </div>
       <div class="grid">
-        <article class="service"><div class="symbol">🏠</div><h3>Home Loan</h3><p>Assistance with home-loan enquiries, documentation and application coordination.</p></article>
-        <article class="service"><div class="symbol">👤</div><h3>Personal Loan</h3><p>Understand available options and the documents generally required for an application.</p></article>
-        <article class="service"><div class="symbol">🏢</div><h3>Business Loan</h3><p>Guidance for business-funding enquiries, subject to lender criteria.</p></article>
-        <article class="service"><div class="symbol">🏡</div><h3>Loan Against Property</h3><p>Application assistance for eligible property owners exploring secured finance.</p></article>
-        <article class="service"><div class="symbol">🔄</div><h3>Balance Transfer</h3><p>Help reviewing a possible home-loan balance transfer and the required paperwork.</p></article>
-        <article class="service"><div class="symbol">📋</div><h3>Documentation Support</h3><p>Understand the typical documents and steps involved in a loan application.</p></article>
+        <article class="service">
+          <div class="symbol">🏠</div>
+          <h3 data-i18n="s1_title">Home Loan</h3>
+          <p data-i18n="s1_desc">Assistance with home-loan enquiries, documentation and application coordination.</p>
+        </article>
+        <article class="service">
+          <div class="symbol">👤</div>
+          <h3 data-i18n="s2_title">Personal Loan</h3>
+          <p data-i18n="s2_desc">Understand available options and the documents generally required for an application.</p>
+        </article>
+        <article class="service">
+          <div class="symbol">🏢</div>
+          <h3 data-i18n="s3_title">Business Loan</h3>
+          <p data-i18n="s3_desc">Guidance for business-funding enquiries, subject to lender criteria.</p>
+        </article>
+        <article class="service">
+          <div class="symbol">🏡</div>
+          <h3 data-i18n="s4_title">Loan Against Property</h3>
+          <p data-i18n="s4_desc">Application assistance for eligible property owners exploring secured finance.</p>
+        </article>
+        <article class="service">
+          <div class="symbol">🔄</div>
+          <h3 data-i18n="s5_title">Balance Transfer</h3>
+          <p data-i18n="s5_desc">Help reviewing a possible home-loan balance transfer and the required paperwork.</p>
+        </article>
+        <article class="service">
+          <div class="symbol">📋</div>
+          <h3 data-i18n="s6_title">Documentation Support</h3>
+          <p data-i18n="s6_desc">Understand the typical documents and steps involved in a loan application.</p>
+        </article>
       </div>
     </section>
 
     <section id="process">
       <div class="section-title">
-        <h2>How it works</h2>
-        <p>A straightforward enquiry and application-support process</p>
+        <h2 data-i18n="proc_title">How it works</h2>
+        <p data-i18n="proc_sub">A straightforward enquiry and application-support process</p>
       </div>
       <div class="steps">
-        <div class="step"><strong>STEP 01</strong><h3>Share requirement</h3><p>Tell us the loan type and approximate amount you are considering.</p></div>
-        <div class="step"><strong>STEP 02</strong><h3>Initial discussion</h3><p>Discuss your profile, broad eligibility factors and document checklist.</p></div>
-        <div class="step"><strong>STEP 03</strong><h3>Application support</h3><p>If you choose to proceed, application coordination can be arranged through the relevant lender/platform process.</p></div>
-        <div class="step"><strong>STEP 04</strong><h3>Lender decision</h3><p>The lender reviews the application and independently decides approval, rate and terms.</p></div>
+        <div class="step">
+          <strong data-i18n="st1_num">STEP 01</strong>
+          <h3 data-i18n="st1_title">Share requirement</h3>
+          <p data-i18n="st1_desc">Tell us the loan type and approximate amount you are considering.</p>
+        </div>
+        <div class="step">
+          <strong data-i18n="st2_num">STEP 02</strong>
+          <h3 data-i18n="st2_title">Initial discussion</h3>
+          <p data-i18n="st2_desc">Discuss your profile, broad eligibility factors and document checklist.</p>
+        </div>
+        <div class="step">
+          <strong data-i18n="st3_num">STEP 03</strong>
+          <h3 data-i18n="st3_title">Application support</h3>
+          <p data-i18n="st3_desc">If you choose to proceed, application coordination can be arranged through the relevant lender/platform process.</p>
+        </div>
+        <div class="step">
+          <strong data-i18n="st4_num">STEP 04</strong>
+          <h3 data-i18n="st4_title">Lender decision</h3>
+          <p data-i18n="st4_desc">The lender reviews the application and independently decides approval, rate and terms.</p>
+        </div>
       </div>
     </section>
 
     <section>
       <div class="contact" id="contact">
         <div>
-          <h2>Have a loan-related question?</h2>
-          <p>Contact RAJ CONSULTANCY for an initial discussion or visit our office.</p>
-          <p class="hindi">लोन से जुड़ी जानकारी के लिए WhatsApp, कॉल या ईमेल पर संपर्क करें।</p>
+          <h2 data-i18n="cnt_title">Have a loan-related question?</h2>
+          <p data-i18n="cnt_sub">Contact RAJ CONSULTANCY for an initial discussion or visit our office.</p>
           <div class="contact-details">
-            <div class="contact-item"><span>📞</span><span><strong>Phone / WhatsApp:</strong> <a href="tel:+919702728095">+91 97027 28095</a></span></div>
-            <div class="contact-item"><span>✉️</span><span><strong>Email:</strong> <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a></span></div>
-            <div class="contact-item"><span>📍</span><span><strong>Office Address:</strong> <a href="https://maps.google.com/?q=102,+Mena+Mansion,+Shiv+Sena+Galli,+Bhayander+West,+401101" target="_blank" rel="noopener">102, Mena Mansion, Shiv Sena Galli, Bhayander West, 401101</a></span></div>
-            <div class="contact-item"><span>🕒</span><span><strong>Working Hours:</strong> Monday to Saturday, 11:00 AM – 7:00 PM (Sunday Closed)</span></div>
+            <div class="contact-item"><span>📞</span><span><strong data-i18n="cnt_phone_lbl">Phone / WhatsApp:</strong> <a href="tel:+919702728095">+91 97027 28095</a></span></div>
+            <div class="contact-item"><span>✉️</span><span><strong data-i18n="cnt_email_lbl">Email:</strong> <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a></span></div>
+            <div class="contact-item"><span>📍</span><span><strong data-i18n="cnt_addr_lbl">Office Address:</strong> <a href="https://maps.google.com/?q=102,+Mena+Mansion,+Shiv+Sena+Galli,+Bhayander+West,+401101" target="_blank" rel="noopener" data-i18n="cnt_addr_val">102, Mena Mansion, Shiv Sena Galli, Bhayander West, 401101</a></span></div>
+            <div class="contact-item"><span>🕒</span><span><strong data-i18n="cnt_hrs_lbl">Working Hours:</strong> <span data-i18n="cnt_hrs_val">Monday to Saturday, 11:00 AM – 7:00 PM (Sunday Closed)</span></span></div>
           </div>
         </div>
         <div class="contact-actions">
-          <h3>Connect with us</h3>
-          <p>Reach out directly during working hours for assistance.</p>
-          <a class="btn btn-gold" href="https://wa.me/919702728095?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20loan%20requirement." target="_blank" rel="noopener">Chat on WhatsApp</a>
-          <a class="btn btn-outline" href="tel:+919702728095">Call Now</a>
-          <a class="btn btn-outline" href="mailto:rajconsultants23@gmail.com?subject=Loan%20Enquiry%20-%20RAJ%20CONSULTANCY">Send Email</a>
+          <h3 data-i18n="act_title">Connect with us</h3>
+          <p data-i18n="act_sub">Reach out directly during working hours for assistance.</p>
+          <a class="btn btn-gold" href="https://wa.me/919702728095?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20loan%20requirement." target="_blank" rel="noopener" data-i18n="act_wa">Chat on WhatsApp</a>
+          <a class="btn btn-outline" href="tel:+919702728095" data-i18n="act_call">Call Now</a>
+          <a class="btn btn-outline" href="mailto:rajconsultants23@gmail.com?subject=Loan%20Enquiry%20-%20RAJ%20CONSULTANCY" data-i18n="act_email">Send Email</a>
         </div>
       </div>
     </section>
 
-    <div class="disclaimer">
+    <div class="disclaimer" data-i18n="disclaimer">
       <strong>Important information:</strong> RAJ CONSULTANCY provides loan-assistance and application-coordination support; it is not itself a bank, NBFC or lender. Loan approval, interest rate, fees, amount, tenure and disbursement are solely determined by the relevant lender under its policies and assessment. No loan approval or rate is guaranteed. Any application is subject to the lender's terms, eligibility checks and documentation. Customers should review the lender's Key Facts Statement, charges and loan agreement before accepting an offer. Please share personal and financial documents only through the lender's or authorised platform's approved secure channels.
     </div>
   </main>
   
   <footer>
-    © <span id="year"></span> RAJ CONSULTANCY (Loan Assistance) · 102, Mena Mansion, Shiv Sena Galli, Bhayander West, 401101<br>
-    <a href="tel:+919702728095">+91 97027 28095</a> · <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a> · Mon–Sat: 11:00 AM – 7:00 PM
+    <span data-i18n="footer_copy">© <span id="year"></span> RAJ CONSULTANCY (Loan Assistance) · 102, Mena Mansion, Shiv Sena Galli, Bhayander West, 401101</span><br>
+    <a href="tel:+919702728095">+91 97027 28095</a> · <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a> · <span data-i18n="footer_hrs">Mon–Sat: 11:00 AM – 7:00 PM</span>
   </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const translations = {
+      en: {
+        toggle_btn: "🌐 Change language to Hindi",
+        topbar_info: "Loan assistance in Mira Road & Bhayandar • Mon–Sat: 11:00 AM – 7:00 PM",
+        topbar_call: "Call: +91 97027 28095",
+        brand_sub: "LOAN ASSISTANCE",
+        nav_services: "Services",
+        nav_process: "How it works",
+        nav_contact: "Contact",
+        hero_eyebrow: "Clear guidance • Application support",
+        hero_title: "Loan assistance, made simpler.",
+        hero_desc: "Explore loan options and get help understanding eligibility, documents and the application process.",
+        btn_wa: "Enquire on WhatsApp",
+        btn_call: "Call +91 97027 28095",
+        hl_1: "Understand requirement",
+        hl_2: "Discuss eligibility",
+        hl_3: "Coordinated process",
+        hl_4: "Lender's next steps",
+        srv_title: "Loan assistance services",
+        srv_sub: "Support for common borrowing requirements",
+        s1_title: "Home Loan",
+        s1_desc: "Assistance with home-loan enquiries, documentation and application coordination.",
+        s2_title: "Personal Loan",
+        s2_desc: "Understand available options and the documents generally required for an application.",
+        s3_title: "Business Loan",
+        s3_desc: "Guidance for business-funding enquiries, subject to lender criteria.",
+        s4_title: "Loan Against Property",
+        s4_desc: "Application assistance for eligible property owners exploring secured finance.",
+        s5_title: "Balance Transfer",
+        s5_desc: "Help reviewing a possible home-loan balance transfer and the required paperwork.",
+        s6_title: "Documentation Support",
+        s6_desc: "Understand the typical documents and steps involved in a loan application.",
+        proc_title: "How it works",
+        proc_sub: "A straightforward enquiry and application-support process",
+        st1_num: "STEP 01",
+        st1_title: "Share requirement",
+        st1_desc: "Tell us the loan type and approximate amount you are considering.",
+        st2_num: "STEP 02",
+        st2_title: "Initial discussion",
+        st2_desc: "Discuss your profile, broad eligibility factors and document checklist.",
+        st3_num: "STEP 03",
+        st3_title: "Application support",
+        st3_desc: "If you choose to proceed, application coordination can be arranged through the relevant lender/platform process.",
+        st4_num: "STEP 04",
+        st4_title: "Lender decision",
+        st4_desc: "The lender reviews the application and independently decides approval, rate and terms.",
+        cnt_title: "Have a loan-related question?",
+        cnt_sub: "Contact RAJ CONSULTANCY for an initial discussion or visit our office.",
+        cnt_phone_lbl: "Phone / WhatsApp:",
+        cnt_email_lbl: "Email:",
+        cnt_addr_lbl: "Office Address:",
+        cnt_addr_val: "102, Mena Mansion, Shiv Sena Galli, Bhayander West, 401101",
+        cnt_hrs_lbl: "Working Hours:",
+        cnt_hrs_val: "Monday to Saturday, 11:00 AM – 7:00 PM (Sunday Closed)",
+        act_title: "Connect with us",
+        act_sub: "Reach out directly during working hours for assistance.",
+        act_wa: "Chat on WhatsApp",
+        act_call: "Call Now",
+        act_email: "Send Email",
+        disclaimer: "<strong>Important information:</strong> RAJ CONSULTANCY provides loan-assistance and application-coordination support; it is not itself a bank, NBFC or lender. Loan approval, interest rate, fees, amount, tenure and disbursement are solely determined by the relevant lender under its policies and assessment. No loan approval or rate is guaranteed. Any application is subject to the lender's terms, eligibility checks and documentation. Customers should review the lender's Key Facts Statement, charges and loan agreement before accepting an offer. Please share personal and financial documents only through the lender's or authorised platform's approved secure channels.",
+        footer_copy: `© ${new Date().getFullYear()} RAJ CONSULTANCY (Loan Assistance) · 102, Mena Mansion, Shiv Sena Galli, Bhayander West, 401101`,
+        footer_hrs: "Mon–Sat: 11:00 AM – 7:00 PM"
+      },
+      hi: {
+        toggle_btn: "🌐 Change language to English",
+        topbar_info: "मीरा रोड और भयंदर में लोन सहायता • सोम–शनि: सुबह 11:00 – शाम 7:00",
+        topbar_call: "कॉल करें: +91 97027 28095",
+        brand_sub: "लोन सहायता केंद्र",
+        nav_services: "सेवाएं",
+        nav_process: "प्रक्रिया",
+        nav_contact: "संपर्क करें",
+        hero_eyebrow: "स्पष्ट मार्गदर्शन • आवेदन सहायता",
+        hero_title: "लोन की प्रक्रिया, अब और भी आसान।",
+        hero_desc: "विभिन्न लोन विकल्पों को जानें और पात्रता, आवश्यक दस्तावेज़ों व आवेदन प्रक्रिया में पूरी सहायता प्राप्त करें।",
+        btn_wa: "WhatsApp पर पूछताछ करें",
+        btn_call: "कॉल करें +91 97027 28095",
+        hl_1: "जरूरत को समझना",
+        hl_2: "पात्रता पर चर्चा",
+        hl_3: "सुव्यवस्थित प्रक्रिया",
+        hl_4: "बैंक/लेंडर के अगले चरण",
+        srv_title: "लोन सहायता सेवाएं",
+        srv_sub: "आपकी सभी वित्तीय और लोन जरूरतों के लिए सहयोग",
+        s1_title: "होम लोन (Home Loan)",
+        s1_desc: "नए घर के लोन की पूछताछ, दस्तावेज़ तैयार करने और आवेदन समन्वय में सहायता।",
+        s2_title: "पर्सनल लोन (Personal Loan)",
+        s2_desc: "उपलब्ध विकल्पों और आवेदन के लिए आमतौर पर आवश्यक दस्तावेज़ों की पूरी जानकारी।",
+        s3_title: "बिज़नेस लोन (Business Loan)",
+        s3_desc: "व्यापार विस्तार और पूंजी की जरूरतों के लिए बैंक/लेंडर मानदंडों के अनुसार मार्गदर्शन।",
+        s4_title: "प्रॉपर्टी पर लोन (Loan Against Property)",
+        s4_desc: "संपत्ति मालिकों के लिए सुरक्षित लोन विकल्पों हेतु आवेदन सहायता।",
+        s5_title: "बैलेंस ट्रांसफर (Balance Transfer)",
+        s5_desc: "मौजूदा होम लोन के बैलेंस ट्रांसफर की समीक्षा और आवश्यक कागजी कार्रवाई में मदद।",
+        s6_title: "दस्तावेज़ सहायता (Documentation Support)",
+        s6_desc: "लोन आवेदन में लगने वाले सामान्य दस्तावेज़ों और हर चरण की स्पष्ट समझ।",
+        proc_title: "यह कैसे काम करता है",
+        proc_sub: "एक सरल और पारदर्शी पूछताछ व आवेदन-सहायता प्रक्रिया",
+        st1_num: "चरण 01",
+        st1_title: "जरूरत साझा करें",
+        st1_desc: "हमें बताएं कि आप किस प्रकार का लोन और लगभग कितनी राशि चाहते हैं।",
+        st2_num: "चरण 02",
+        st2_title: "प्रारंभिक चर्चा",
+        st2_desc: "अपनी प्रोफ़ाइल, सामान्य पात्रता और दस्तावेज़ों की सूची पर चर्चा करें।",
+        st3_num: "चरण 03",
+        st3_title: "आवेदन सहायता",
+        st3_desc: "आगे बढ़ने का निर्णय लेने पर संबंधित बैंक या प्लेटफॉर्म के माध्यम से आवेदन समन्वय किया जाता है।",
+        st4_num: "चरण 04",
+        st4_title: "लेंडर का निर्णय",
+        st4_desc: "बैंक या वित्तीय संस्थान आवेदन की समीक्षा करता है और स्वीकृति, ब्याज दर व शर्तों पर स्वतंत्र निर्णय लेता है।",
+        cnt_title: "लोन से जुड़ा कोई प्रश्न है?",
+        cnt_sub: "प्रारंभिक चर्चा के लिए RAJ CONSULTANCY से संपर्क करें या हमारे कार्यालय आएं।",
+        cnt_phone_lbl: "फ़ोन / WhatsApp:",
+        cnt_email_lbl: "ईमेल:",
+        cnt_addr_lbl: "कार्यालय का पता:",
+        cnt_addr_val: "102, मीना मेंशन, शिवसेना गली, भयंदर पश्चिम, 401101",
+        cnt_hrs_lbl: "कार्य समय:",
+        cnt_hrs_val: "सोमवार से शनिवार, सुबह 11:00 से शाम 7:00 बजे तक (रविवार बंद)",
+        act_title: "हमसे जुड़ें",
+        act_sub: "सहायता के लिए कार्य समय के दौरान सीधे संपर्क करें।",
+        act_wa: "WhatsApp पर चैट करें",
+        act_call: "अभी कॉल करें",
+        act_email: "ईमेल भेजें",
+        disclaimer: "<strong>महत्वपूर्ण जानकारी:</strong> RAJ CONSULTANCY केवल लोन-सहायता और आवेदन-समन्वय सेवाएं प्रदान करता है; यह स्वयं कोई बैंक, NBFC या ऋणदाता नहीं है। लोन की स्वीकृति, ब्याज दर, शुल्क, राशि, अवधि और वितरण पूरी तरह से संबंधित बैंक/लेंडर की नीतियों और मूल्यांकन पर निर्भर करता है। किसी भी लोन की स्वीकृति या निश्चित दर की गारंटी नहीं दी जाती है। किसी भी प्रस्ताव को स्वीकार करने से पहले ग्राहक को लेंडर के Key Facts Statement, शुल्क और लोन समझौते की समीक्षा करनी चाहिए। कृपया व्यक्तिगत और वित्तीय दस्तावेज़ केवल लेंडर या अधिकृत प्लेटफॉर्म के सुरक्षित माध्यमों से ही साझा करें।",
+        footer_copy: `© ${new Date().getFullYear()} RAJ CONSULTANCY (लोन सहायता) · 102, मीना मेंशन, शिवसेना गली, भयंदर पश्चिम, 401101`,
+        footer_hrs: "सोम–शनि: सुबह 11:00 – शाम 7:00"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      document.documentElement.lang = currentLang;
+      const data = translations[currentLang];
+
+      document.getElementById('langToggle').textContent = data.toggle_btn;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (data[key]) {
+          el.innerHTML = data[key];
+        }
+      });
+    }
+  </script>
 </body>
 </html>
