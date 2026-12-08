@@ -12,13 +12,13 @@
   <meta property="og:title" content="RAJ CONSULTANCY | Loan Assistance & Zero-Commission Insurance">
   <meta property="og:description" content="Calculate EMI & interest savings, explore Home, Personal & Business Loans, and compare Health, Motor & Life Insurance in Mira Road & Bhayandar.">
   <meta property="og:url" content="https://rajconsultants23-spec.github.io/loan/">
-  <meta property="og:image" content="https://rajconsultants23-spec.github.io/loan/image_10.png">
+  <meta property="og:image" content="https://rajconsultants23-spec.github.io/loan/image_12.png">
 
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RAJ CONSULTANCY | Loan Assistance & Zero-Commission Insurance">
   <meta name="twitter:description" content="Calculate EMI & interest savings, explore Loans, and get zero-commission Health, Motor & Life Insurance guidance.">
-  <meta name="twitter:image" content="https://rajconsultants23-spec.github.io/loan/image_10.png">
+  <meta name="twitter:image" content="https://rajconsultants23-spec.github.io/loan/image_12.png">
 
   <!-- Custom SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310243a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23d7ad62'%3ERC%3C/text%3E%3C/svg%3E">
@@ -257,9 +257,9 @@
     .lang-btn:hover { background: var(--gold-hover); transform: translateY(-1px); }
 
     header {
-      background: linear-gradient(135deg, #0d1e30, #1b4566);
+      background: linear-gradient(135deg, #21201D 0%, #2D2825 58%, #1C2733 100%);
       color: #fff;
-      padding: 18px 5% 85px;
+      padding: 18px 5% 68px;
       position: relative;
       overflow: hidden;
       width: 100%;
@@ -268,7 +268,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 80% 20%, rgba(215, 173, 98, 0.08), transparent 50%);
+      background: radial-gradient(circle at 22% 45%, rgba(63, 164, 220, 0.14), transparent 55%);
       pointer-events: none;
     }
     nav {
@@ -278,12 +278,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      position: relative;
+      z-index: 2;
     }
     .brand {
       font-size: 22px;
       font-weight: 800;
       letter-spacing: .6px;
-      background: linear-gradient(to right, #fff, #f0df91);
+      background: linear-gradient(to right, #fff, #7DD3FC);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -292,12 +294,12 @@
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 2.5px;
-      color: #d9e4ee;
-      -webkit-text-fill-color: #d9e4ee;
+      color: #cbd5e1;
+      -webkit-text-fill-color: #cbd5e1;
     }
     nav .navlinks { display: flex; gap: 20px; font-size: 14px; font-weight: 600; align-items: center; }
-    nav a { text-decoration: none; opacity: 0.85; transition: var(--transition); }
-    nav a:hover { opacity: 1; color: var(--gold); transform: translateY(-1px); }
+    nav a { text-decoration: none; opacity: 0.88; transition: var(--transition); }
+    nav a:hover { opacity: 1; color: #3FA4DC; transform: translateY(-1px); }
 
     /* Compact Mobile Quick-Jump Strip (Visible on <=760px) */
     .mobile-jump-bar {
@@ -309,11 +311,13 @@
       -webkit-overflow-scrolling: touch;
       padding-bottom: 4px;
       scrollbar-width: none;
+      position: relative;
+      z-index: 2;
     }
     .mobile-jump-bar::-webkit-scrollbar { display: none; }
     .mobile-jump-bar a {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(63, 164, 220, 0.35);
       color: #fff;
       text-decoration: none;
       font-size: 12.5px;
@@ -324,39 +328,131 @@
       transition: var(--transition);
     }
     .mobile-jump-bar a:hover, .mobile-jump-bar a:active {
-      background: var(--gold);
-      color: #182534;
-      border-color: var(--gold);
+      background: #3FA4DC;
+      color: #fff;
+      border-color: #3FA4DC;
     }
 
+    /* Reference-Inspired Split Hero: Full Photo on Left, Headline + Consultation Input on Right */
     .hero {
       max-width: 1120px;
-      margin: 40px auto 0;
+      margin: 32px auto 0;
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-      gap: 36px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 38px;
       align-items: center;
+      position: relative;
+      z-index: 2;
     }
     .hero > div { min-width: 0; }
+    .hero-media-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(63, 164, 220, 0.28);
+      width: 100%;
+      background: #21201D;
+    }
+    .hero-media-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .hero-media-wrapper:hover img { transform: scale(1.02); }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
     .eyebrow {
-      color: var(--gold);
+      color: #7DD3FC;
       text-transform: uppercase;
       letter-spacing: 2px;
       font-size: 11px;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       display: inline-block;
     }
-    h1 { font-size: clamp(28px, 5vw, 50px); line-height: 1.15; margin: 10px 0 14px; font-weight: 800; word-wrap: break-word; }
-    .hero p { font-size: clamp(15px, 2.2vw, 17.5px); color: #e2eaf1; max-width: 620px; margin-bottom: 12px; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    h1 {
+      font-size: clamp(27px, 4.2vw, 44px);
+      line-height: 1.15;
+      margin: 6px 0 12px;
+      font-weight: 800;
+      color: #FFFFFF;
+      word-wrap: break-word;
+    }
+    .hero-sub-sky {
+      font-size: clamp(14.5px, 2vw, 16.5px);
+      color: #3FA4DC;
+      font-weight: 600;
+      line-height: 1.5;
+      margin: 0 0 22px;
+    }
+
+    /* Inline "Get a free consultation" Phone Bar (Inspired by Reference Header) */
+    .hero-consult-box {
+      margin-bottom: 18px;
+    }
+    .hero-consult-label {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+    .hero-phone-form {
+      display: flex;
+      align-items: stretch;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    }
+    .hero-phone-form input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      padding: 13px 15px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #182534;
+      background: #FFFFFF;
+      outline: none;
+    }
+    .hero-phone-form input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    .hero-phone-submit {
+      background: #3975BD;
+      color: #FFFFFF;
+      border: none;
+      padding: 0 20px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .hero-phone-submit:hover {
+      background: #2b62a6;
+    }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
     .btn {
       display: inline-block;
-      padding: 13px 20px;
+      padding: 12px 18px;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: 14px;
       transition: var(--transition);
       cursor: pointer;
       border: none;
@@ -364,20 +460,8 @@
     }
     .btn-gold { background: var(--gold); color: #182534; box-shadow: 0 4px 14px rgba(215, 173, 98, 0.25); }
     .btn-gold:hover { background: var(--gold-hover); transform: translateY(-2px); }
-    .btn-outline { border: 1.5px solid #b8c9d8; color: #fff; background: transparent; }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); border-color: #fff; transform: translateY(-2px); }
-
-    .hero-media-wrapper {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow-hover);
-      transform: perspective(800px) rotateY(-4deg);
-      transition: var(--transition);
-      width: 100%;
-    }
-    .hero-media-wrapper:hover { transform: perspective(800px) rotateY(0deg) translateY(-4px); }
-    .hero-media-wrapper img { width: 100%; height: auto; display: block; transition: transform 0.6s ease; }
+    .btn-outline { border: 1.5px solid rgba(255, 255, 255, 0.35); color: #fff; background: rgba(255, 255, 255, 0.05); }
+    .btn-outline:hover { background: rgba(63, 164, 220, 0.16); border-color: #3FA4DC; transform: translateY(-2px); }
 
     main { max-width: 1120px; width: 100%; margin: -40px auto 0; padding: 0 18px 55px; position: relative; z-index: 5; }
 
@@ -970,17 +1054,26 @@
     </div>
 
     <div class="hero">
-      <div>
+      <div class="hero-media-wrapper">
+        <img src="image_12.png" alt="Indian family welcoming their new home with RAJ CONSULTANCY" width="600" height="400">
+      </div>
+      <div class="hero-copy">
         <div class="eyebrow" data-i18n="hero_eyebrow">Loans • Health, Motor &amp; Life Insurance</div>
-        <h1 data-i18n="hero_title">Loan &amp; insurance guidance, made simpler.</h1>
-        <p data-i18n="hero_desc">Explore loan options, calculate how much interest you can save with smart prepayments, and get zero-commission guidance on Health, Motor, and Life Insurance.</p>
+        <h1 data-i18n="hero_title">Getting a loan &amp; insurance cover is simpler now.</h1>
+        <p class="hero-sub-sky" data-i18n="hero_desc">Free Eligibility Check, Smart EMI Prepayment Calculator &amp; Zero-Commission Health, Motor &amp; Life Insurance Guidance.</p>
+
+        <div class="hero-consult-box">
+          <label for="heroPhoneInput" class="hero-consult-label" data-i18n="hero_consult_lbl">Get a free consultation</label>
+          <form class="hero-phone-form" onsubmit="submitHeroConsult(event)">
+            <input type="tel" id="heroPhoneInput" required placeholder="Your Phone Number" data-i18n-placeholder="hero_phone_ph" pattern="[0-9+\s-]{10,15}">
+            <button type="submit" class="hero-phone-submit" aria-label="Request Consultation">→</button>
+          </form>
+        </div>
+
         <div class="actions">
           <a class="btn btn-gold" href="#calculator" data-i18n="btn_calc">Calculate EMI &amp; Savings</a>
           <a class="btn btn-outline" href="https://wa.me/919702728095?text=Hello%20RAJ%20CONSULTANCY%2C%20I%20need%20assistance%20with%20a%20loan%20or%20insurance." target="_blank" rel="noopener" data-i18n="btn_wa">Enquire on WhatsApp</a>
         </div>
-      </div>
-      <div class="hero-media-wrapper">
-        <img src="image_10.png" alt="Loan and insurance consultation with RAJ CONSULTANCY" width="450" height="300">
       </div>
     </div>
   </header>
@@ -1400,6 +1493,17 @@
     }
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
+
+    // Hero Quick Consultation Phone Handler
+    function submitHeroConsult(e) {
+      e.preventDefault();
+      const phone = document.getElementById('heroPhoneInput').value.trim();
+      if (!phone) return;
+      const msg = encodeURIComponent(
+        `Hello RAJ CONSULTANCY, I would like a free consultation regarding a Loan or Insurance.\n• My Phone Number: ${phone}`
+      );
+      window.open(`https://wa.me/919702728095?text=${msg}`, '_blank', 'noopener');
+    }
 
     // Callback / Quote Form Handlers
     function submitCallbackForm(e) {
@@ -1952,8 +2056,10 @@ Thank you.`
         nav_callback: "कॉलबैक अनुरोध",
         nav_contact: "संपर्क करें",
         hero_eyebrow: "लोन • हेल्थ, मोटर और लाइफ इंश्योरेंस",
-        hero_title: "लोन और बीमा मार्गदर्शन, अब और भी आसान।",
-        hero_desc: "लोन विकल्पों को जानें, स्मार्ट प्री-पेमेंट से ब्याज बचत की गणना करें, और हेल्थ, मोटर व लाइफ इंश्योरेंस पर शून्य-कमीशन मार्गदर्शन पाएं।",
+        hero_title: "लोन और बीमा कवर पाना अब और भी आसान है।",
+        hero_desc: "निःशुल्क पात्रता जांच, स्मार्ट EMI प्री-पेमेंट कैलकुलेटर और हेल्थ, मोटर व लाइफ इंश्योरेंस पर शून्य-कमीशन मार्गदर्शन।",
+        hero_consult_lbl: "निःशुल्क परामर्श प्राप्त करें",
+        hero_phone_ph: "आपका मोबाइल नंबर",
         btn_calc: "EMI और बचत कैलकुलेटर",
         btn_wa: "WhatsApp पर पूछताछ करें",
         hl_1: "जरूरत को समझना",
@@ -2076,6 +2182,13 @@ Thank you.`
         const key = el.getAttribute('data-i18n');
         if (data[key]) {
           el.innerHTML = data[key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (data[key]) {
+          el.setAttribute('placeholder', data[key]);
         }
       });
 
