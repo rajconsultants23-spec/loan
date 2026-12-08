@@ -253,6 +253,10 @@
       background: #fff;
       transition: var(--transition);
     }
+    .form-group input[type="number"]::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
     .form-group input[type="number"]:focus,
     .form-group select:focus {
       outline: none;
@@ -266,31 +270,62 @@
       cursor: pointer;
     }
 
-    .target-box {
-      margin-top: 18px;
-      padding-top: 16px;
+    /* Optional Prepayment Opt-In Section */
+    .opt-in-box {
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px dashed #cbd5e1;
     }
-    .target-box h4 {
-      margin: 0 0 10px;
-      font-size: 14px;
+    .opt-in-header {
+      font-size: 13.5px;
+      font-weight: 800;
       color: var(--navy);
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
-    .target-suggestions {
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       background: #fff;
-      border: 1px solid #d1fae5;
-      border-left: 4px solid var(--green);
+      border: 1px solid #e2e8f0;
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .toggle-row:hover { border-color: var(--gold); }
+    .toggle-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      margin: 0;
+      width: 100%;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+    .opt-panel {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid var(--gold);
       border-radius: 8px;
       padding: 12px;
-      font-size: 12.5px;
-      margin-top: 10px;
+      margin-bottom: 12px;
     }
-    .target-suggestions div { margin: 4px 0; }
+    .hidden { display: none !important; }
 
-    .calc-results { display: flex; flex-direction: column; gap: 20px; }
+    .calc-results { display: flex; flex-direction: column; gap: 18px; }
 
     .kpi-grid {
       display: grid;
@@ -325,15 +360,55 @@
     }
     .kpi-card.highlight strong { color: var(--green); }
 
-    .insight-banner {
+    /* Smart Tips Section */
+    .tips-box {
       background: linear-gradient(135deg, #10243a, #1b4566);
       color: #fff;
-      padding: 14px 18px;
-      border-radius: 12px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border-left: 5px solid var(--gold);
+      box-shadow: var(--shadow);
+    }
+    .tips-box h4 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tips-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
       font-size: 13.5px;
       line-height: 1.5;
-      border-left: 4px solid var(--gold);
     }
+    .tips-list li {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 9px 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tip-apply-btn {
+      background: var(--gold);
+      color: #182534;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+    .tip-apply-btn:hover { background: var(--gold-hover); transform: translateY(-1px); }
 
     .table-responsive {
       overflow-x: auto;
@@ -554,14 +629,14 @@
     <section id="calculator">
       <div class="section-title">
         <h2 data-i18n="calc_title">EMI Optimization &amp; Prepayment Calculator</h2>
-        <p data-i18n="calc_sub">See how annual EMI step-ups and lump-sum prepayments reduce your interest and loan tenure</p>
+        <p data-i18n="calc_sub">Calculate your monthly EMI and explore optional ways to save interest</p>
       </div>
 
       <div class="calc-wrapper">
         <div class="calc-grid">
           <!-- LEFT COLUMN: INPUTS -->
           <div class="calc-inputs">
-            <h3 data-i18n="calc_inp_hdr">Loan &amp; Prepayment Inputs</h3>
+            <h3 data-i18n="calc_inp_hdr">Basic Loan Details</h3>
 
             <div class="form-group">
               <label><span data-i18n="lbl_amount">Loan Amount (₹)</span> <span class="val-badge" id="disp_amount">₹50,00,000</span></label>
@@ -604,62 +679,81 @@
               </div>
             </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label><span data-i18n="lbl_stepup">Annual EMI Increase (%)</span></label>
-                <input type="number" id="emiStepUp" value="10" min="0" max="50" step="1">
-              </div>
-              <div class="form-group">
-                <label><span data-i18n="lbl_lump">Annual Lump Sum (₹)</span></label>
-                <input type="number" id="lumpSum" value="100000" min="0" max="50000000" step="10000">
-              </div>
-            </div>
+            <!-- OPTIONAL PREPAYMENT & EXTRA EMI SECTION (BLANK BY DEFAULT) -->
+            <div class="opt-in-box">
+              <div class="opt-in-header" data-i18n="opt_hdr">⚡ Optional: Pay Extra EMI or Lump Sum</div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label><span data-i18n="lbl_lump_m">Lump Sum Month</span></label>
-                <select id="lumpMonth">
-                  <option value="1">January</option>
-                  <option value="2">February</option>
-                  <option value="3">March</option>
-                  <option value="4">April</option>
-                  <option value="5">May</option>
-                  <option value="6">June</option>
-                  <option value="7">July</option>
-                  <option value="8">August</option>
-                  <option value="9">September</option>
-                  <option value="10">October</option>
-                  <option value="11">November</option>
-                  <option value="12" selected>December</option>
-                </select>
+              <!-- Toggle 1: Extra Monthly EMI -->
+              <div class="toggle-row">
+                <label>
+                  <input type="checkbox" id="chkExtraEmi">
+                  <span data-i18n="chk_extra_emi">Pay Extra Monthly EMI (₹)</span>
+                </label>
               </div>
-              <div class="form-group">
-                <label><span data-i18n="lbl_treat">Prepayment Option</span></label>
-                <select id="prepayOption">
-                  <option value="tenure" selected>Option 1: Reduce Tenure</option>
-                  <option value="emi">Option 2: Reduce EMI</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Target Closure Age Planner -->
-            <div class="target-box">
-              <h4 data-i18n="tgt_hdr">🎯 Target Loan Closure Age Planner</h4>
-              <div class="form-row">
+              <div id="panelExtraEmi" class="opt-panel hidden">
                 <div class="form-group" style="margin-bottom:0">
-                  <label><span data-i18n="lbl_cur_age">Current Age</span></label>
-                  <input type="number" id="currentAge" value="30" min="18" max="75">
-                </div>
-                <div class="form-group" style="margin-bottom:0">
-                  <label><span data-i18n="lbl_tgt_age">Target Closure Age</span></label>
-                  <input type="number" id="targetAge" value="42" min="19" max="80">
+                  <label><span data-i18n="lbl_extra_emi">Extra EMI Amount per Month (₹)</span></label>
+                  <input type="number" id="extraMonthlyEmi" placeholder="e.g. 5000" min="0" max="10000000" step="500">
                 </div>
               </div>
-              <div class="target-suggestions" id="targetSuggestions"></div>
+
+              <!-- Toggle 2: Annual EMI Step-Up % -->
+              <div class="toggle-row">
+                <label>
+                  <input type="checkbox" id="chkStepUp">
+                  <span data-i18n="chk_stepup">Increase EMI Every Year (%)</span>
+                </label>
+              </div>
+              <div id="panelStepUp" class="opt-panel hidden">
+                <div class="form-group" style="margin-bottom:0">
+                  <label><span data-i18n="lbl_stepup">Annual EMI Increase (%)</span></label>
+                  <input type="number" id="emiStepUp" placeholder="e.g. 10" min="0" max="50" step="1">
+                </div>
+              </div>
+
+              <!-- Toggle 3: Annual Lump Sum Payment -->
+              <div class="toggle-row">
+                <label>
+                  <input type="checkbox" id="chkLumpSum">
+                  <span data-i18n="chk_lump">Make Annual Lump Sum Prepayment (₹)</span>
+                </label>
+              </div>
+              <div id="panelLumpSum" class="opt-panel hidden">
+                <div class="form-group">
+                  <label><span data-i18n="lbl_lump">Annual Lump Sum Amount (₹)</span></label>
+                  <input type="number" id="lumpSum" placeholder="e.g. 100000" min="0" max="50000000" step="10000">
+                </div>
+                <div class="form-row">
+                  <div class="form-group" style="margin-bottom:0">
+                    <label><span data-i18n="lbl_lump_m">Payment Month</span></label>
+                    <select id="lumpMonth">
+                      <option value="1">January</option>
+                      <option value="2">February</option>
+                      <option value="3">March</option>
+                      <option value="4">April</option>
+                      <option value="5">May</option>
+                      <option value="6">June</option>
+                      <option value="7">July</option>
+                      <option value="8">August</option>
+                      <option value="9">September</option>
+                      <option value="10">October</option>
+                      <option value="11">November</option>
+                      <option value="12" selected>December</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0">
+                    <label><span data-i18n="lbl_treat">Prepayment Option</span></label>
+                    <select id="prepayOption">
+                      <option value="tenure" selected>Option 1: Reduce Tenure</option>
+                      <option value="emi">Option 2: Reduce EMI</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- RIGHT COLUMN: KPI CARDS, COMPARISON TABLE & CHART -->
+          <!-- RIGHT COLUMN: KPI CARDS, SMART TIPS, COMPARISON TABLE & CHART -->
           <div class="calc-results">
             <div class="kpi-grid">
               <div class="kpi-card">
@@ -671,24 +765,28 @@
                 <strong id="kpiStdInt">₹54,13,879</strong>
               </div>
               <div class="kpi-card highlight">
-                <small data-i18n="kpi_best_int">Best Scenario Interest</small>
-                <strong id="kpiBestInt">₹22,15,400</strong>
+                <small data-i18n="kpi_your_int">Your Plan Interest</small>
+                <strong id="kpiYourInt">₹54,13,879</strong>
               </div>
               <div class="kpi-card highlight">
-                <small data-i18n="kpi_saved_int">Max Interest Saved</small>
-                <strong id="kpiSavedInt">₹31,98,479</strong>
+                <small data-i18n="kpi_saved_int">Interest Saved</small>
+                <strong id="kpiSavedInt">₹0</strong>
               </div>
               <div class="kpi-card highlight">
                 <small data-i18n="kpi_saved_mos">Tenure Saved</small>
-                <strong id="kpiSavedMos">118 Mos (9.8 Yrs)</strong>
+                <strong id="kpiSavedMos">0 Mos (0.0 Yrs)</strong>
               </div>
               <div class="kpi-card">
-                <small data-i18n="kpi_close_dt">Fastest Closure Date</small>
-                <strong id="kpiCloseDt">Feb 2036</strong>
+                <small data-i18n="kpi_close_dt">Loan Closure Date</small>
+                <strong id="kpiCloseDt">Dec 2045</strong>
               </div>
             </div>
 
-            <div class="insight-banner" id="insightBanner"></div>
+            <!-- DYNAMIC SMART SAVINGS TIPS SECTION -->
+            <div class="tips-box">
+              <h4 data-i18n="tips_hdr">💡 Smart Interest-Saving Tips for Your Loan</h4>
+              <ul class="tips-list" id="smartTipsList"></ul>
+            </div>
 
             <!-- 4-SCENARIO COMPARISON TABLE -->
             <div class="table-responsive">
@@ -709,13 +807,8 @@
             <!-- INTERACTIVE SVG OUTSTANDING BALANCE TREND CHART -->
             <div class="chart-card">
               <div class="chart-header">
-                <h4 data-i18n="chart_title">Outstanding Loan Balance Trend (All 4 Scenarios)</h4>
-                <div class="chart-legend">
-                  <span><i class="legend-dot" style="background:#dc2626"></i>S1: Normal</span>
-                  <span><i class="legend-dot" style="background:#2563eb"></i>S2: Step-Up</span>
-                  <span><i class="legend-dot" style="background:#16a34a"></i>S3: Both</span>
-                  <span><i class="legend-dot" style="background:#d97706"></i>S4: Lump Sum</span>
-                </div>
+                <h4 data-i18n="chart_title">Outstanding Loan Balance Trend</h4>
+                <div class="chart-legend" id="chartLegend"></div>
               </div>
               <svg id="balanceChart" viewBox="0 0 600 220" preserveAspectRatio="none"></svg>
             </div>
@@ -833,7 +926,6 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Formatting Helpers (Indian Numbering System)
     function formatINR(num) {
       if (!isFinite(num)) return "₹0";
       return "₹" + Math.round(num).toLocaleString("en-IN");
@@ -847,17 +939,16 @@
       return monthNamesShort[m] + " " + y;
     }
 
-    // Core Amortization Simulation Engine (Matches all 4 Scenarios)
-    function simulateScenario(P, annualRate, tenureYears, startMonth, startYear, stepUpPct, lumpSumAmt, lumpMonth, prepayOption) {
+    // Core Amortization Simulation Engine
+    function simulateScenario(P, annualRate, tenureYears, startMonth, startYear, extraEmiAmt, stepUpPct, lumpSumAmt, lumpMonth, prepayOption) {
       const r = annualRate / 12 / 100;
       const n = tenureYears * 12;
       const stdEmi = r > 0 ? (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : P / n;
 
       let balance = P;
-      let currentEmi = stdEmi;
+      let currentEmi = stdEmi + extraEmiAmt;
       let totalInterest = 0;
       let totalPrincipal = 0;
-      let totalLump = 0;
       let months = 0;
       const yearlyBalances = [P];
 
@@ -865,7 +956,7 @@
         if (balance <= 0.5) break;
         months = m;
 
-        // Annual EMI Step-up at start of Year 2, 3, 4... (m = 13, 25, 37...)
+        // Annual EMI Step-up at start of Year 2, 3, 4...
         if (m > 1 && (m - 1) % 12 === 0 && stepUpPct > 0) {
           currentEmi = currentEmi * (1 + stepUpPct / 100);
         }
@@ -877,28 +968,25 @@
         totalInterest += interest;
         totalPrincipal += principal;
 
-        // Check calendar month for Annual Lump Sum
+        // Annual Lump Sum in chosen month
         const calMonth = ((startMonth - 1 + (m - 1)) % 12) + 1;
-        let lumpPaid = 0;
         if (lumpSumAmt > 0 && calMonth === lumpMonth && balance > 0.5) {
-          lumpPaid = Math.min(balance, lumpSumAmt);
+          const lumpPaid = Math.min(balance, lumpSumAmt);
           balance -= lumpPaid;
-          totalLump += lumpPaid;
           totalPrincipal += lumpPaid;
 
-          // If Option 2 = Reduce EMI, recalculate remaining EMI over remaining original tenure
           if (prepayOption === "emi" && balance > 0.5) {
             const remMonths = Math.max(1, n - m);
-            currentEmi = r > 0 ? (balance * r * Math.pow(1 + r, remMonths)) / (Math.pow(1 + r, remMonths) - 1) : balance / remMonths;
+            const baseRecalc = r > 0 ? (balance * r * Math.pow(1 + r, remMonths)) / (Math.pow(1 + r, remMonths) - 1) : balance / remMonths;
+            currentEmi = baseRecalc + extraEmiAmt;
           }
         }
 
-        if (m % 12 === 0 || balance <= 0.5) {
-          if (m % 12 === 0) yearlyBalances.push(Math.max(0, balance));
+        if (m % 12 === 0) {
+          yearlyBalances.push(Math.max(0, balance));
         }
       }
 
-      // Pad yearlyBalances up to original tenureYears for aligned chart plotting
       while (yearlyBalances.length <= tenureYears) {
         yearlyBalances.push(0);
       }
@@ -913,119 +1001,213 @@
       };
     }
 
+    // One-click helpers to apply smart tips
+    function applyTip(type, val) {
+      if (type === "extraEmi") {
+        document.getElementById("chkExtraEmi").checked = true;
+        document.getElementById("panelExtraEmi").classList.remove("hidden");
+        document.getElementById("extraMonthlyEmi").value = val;
+      } else if (type === "stepUp") {
+        document.getElementById("chkStepUp").checked = true;
+        document.getElementById("panelStepUp").classList.remove("hidden");
+        document.getElementById("emiStepUp").value = val;
+      } else if (type === "lumpSum") {
+        document.getElementById("chkLumpSum").checked = true;
+        document.getElementById("panelLumpSum").classList.remove("hidden");
+        document.getElementById("lumpSum").value = val;
+      }
+      updateCalculator();
+    }
+
     function updateCalculator() {
       const P = Math.max(10000, parseFloat(document.getElementById("loanAmount").value) || 5000000);
       const rate = Math.max(0.1, parseFloat(document.getElementById("interestRate").value) || 8.5);
       const years = Math.min(30, Math.max(1, parseInt(document.getElementById("loanTenure").value) || 20));
       const startMonth = parseInt(document.getElementById("startMonth").value) || 1;
       const startYear = parseInt(document.getElementById("startYear").value) || 2026;
-      const stepUp = Math.max(0, parseFloat(document.getElementById("emiStepUp").value) || 0);
-      const lumpSum = Math.max(0, parseFloat(document.getElementById("lumpSum").value) || 0);
+
+      // Read user's optional selections (0 if unchecked or left blank)
+      const useExtraEmi = document.getElementById("chkExtraEmi").checked;
+      const useStepUp = document.getElementById("chkStepUp").checked;
+      const useLumpSum = document.getElementById("chkLumpSum").checked;
+
+      const userExtraEmi = useExtraEmi ? Math.max(0, parseFloat(document.getElementById("extraMonthlyEmi").value) || 0) : 0;
+      const userStepUp = useStepUp ? Math.max(0, parseFloat(document.getElementById("emiStepUp").value) || 0) : 0;
+      const userLumpSum = useLumpSum ? Math.max(0, parseFloat(document.getElementById("lumpSum").value) || 0) : 0;
       const lumpMonth = parseInt(document.getElementById("lumpMonth").value) || 12;
       const prepayOption = document.getElementById("prepayOption").value;
 
       document.getElementById("disp_amount").textContent = formatINR(P);
 
-      // Simulate all 4 Scenarios
-      const s1 = simulateScenario(P, rate, years, startMonth, startYear, 0, 0, lumpMonth, "tenure");
-      const s2 = simulateScenario(P, rate, years, startMonth, startYear, stepUp, 0, lumpMonth, "tenure");
-      const s3 = simulateScenario(P, rate, years, startMonth, startYear, stepUp, lumpSum, lumpMonth, prepayOption);
-      const s4 = simulateScenario(P, rate, years, startMonth, startYear, 0, lumpSum, lumpMonth, prepayOption);
+      // Baseline Standard Loan (S1)
+      const s1 = simulateScenario(P, rate, years, startMonth, startYear, 0, 0, 0, lumpMonth, "tenure");
 
-      const scenarios = [
-        { id: "S1", nameEn: "S1: Normal EMI", nameHi: "S1: सामान्य EMI", data: s1, color: "#dc2626" },
-        { id: "S2", nameEn: `S2: +${stepUp}% EMI/Yr`, nameHi: `S2: +${stepUp}% वार्षिक EMI`, data: s2, color: "#2563eb" },
-        { id: "S3", nameEn: `S3: Step-Up + Lump Sum`, nameHi: `S3: Step-Up + एकमुश्त`, data: s3, color: "#16a34a" },
-        { id: "S4", nameEn: `S4: Lump Sum Only`, nameHi: `S4: केवल एकमुश्त राशि`, data: s4, color: "#d97706" }
-      ];
+      // User's Selected Custom Plan
+      const userPlan = simulateScenario(P, rate, years, startMonth, startYear, userExtraEmi, userStepUp, userLumpSum, lumpMonth, prepayOption);
 
-      // Identify best scenario (lowest total interest)
-      let best = scenarios[0];
-      scenarios.forEach(sc => { if (sc.data.totalInterest < best.data.totalInterest) best = sc; });
+      // Suggested Benchmark Values for Tips (when user hasn't entered/opted for them)
+      const tipExtraAmt = Math.max(2000, Math.round((s1.stdEmi * 0.15) / 500) * 500);
+      const tipStepPct = 10;
+      const tipLumpAmt = Math.max(25000, Math.round((P * 0.02) / 5000) * 5000);
 
-      const maxSavedInt = Math.max(0, s1.totalInterest - best.data.totalInterest);
-      const maxSavedMos = Math.max(0, s1.months - best.data.months);
-      const maxSavedYrs = (maxSavedMos / 12).toFixed(1);
+      // Simulate Benchmark Scenarios for Comparison Table & Tips
+      const simExtraOnly = simulateScenario(P, rate, years, startMonth, startYear, userExtraEmi > 0 ? userExtraEmi : tipExtraAmt, 0, 0, lumpMonth, "tenure");
+      const simStepOnly = simulateScenario(P, rate, years, startMonth, startYear, 0, userStepUp > 0 ? userStepUp : tipStepPct, 0, lumpMonth, "tenure");
+      const simLumpOnly = simulateScenario(P, rate, years, startMonth, startYear, 0, 0, userLumpSum > 0 ? userLumpSum : tipLumpAmt, lumpMonth, prepayOption);
+      const simComboAll = simulateScenario(
+        P, rate, years, startMonth, startYear,
+        userExtraEmi,
+        userStepUp > 0 ? userStepUp : tipStepPct,
+        userLumpSum > 0 ? userLumpSum : tipLumpAmt,
+        lumpMonth, prepayOption
+      );
 
-      // Update KPI Cards
+      // Update KPI Cards based on User's Active Plan
+      const savedInt = Math.max(0, s1.totalInterest - userPlan.totalInterest);
+      const savedMos = Math.max(0, s1.months - userPlan.months);
+      const savedYrs = (savedMos / 12).toFixed(1);
+
       document.getElementById("kpiStdEmi").textContent = formatINR(s1.stdEmi);
       document.getElementById("kpiStdInt").textContent = formatINR(s1.totalInterest);
-      document.getElementById("kpiBestInt").textContent = formatINR(best.data.totalInterest);
-      document.getElementById("kpiSavedInt").textContent = formatINR(maxSavedInt);
+      document.getElementById("kpiYourInt").textContent = formatINR(userPlan.totalInterest);
+      document.getElementById("kpiSavedInt").textContent = formatINR(savedInt);
       document.getElementById("kpiSavedMos").textContent = currentLang === "hi"
-        ? `${maxSavedMos} माह (${maxSavedYrs} वर्ष)`
-        : `${maxSavedMos} Mos (${maxSavedYrs} Yrs)`;
-      document.getElementById("kpiCloseDt").textContent = best.data.closureDate;
+        ? `${savedMos} माह (${savedYrs} वर्ष)`
+        : `${savedMos} Mos (${savedYrs} Yrs)`;
+      document.getElementById("kpiCloseDt").textContent = userPlan.closureDate;
 
-      // Update Executive Insight Banner
-      const lakhsSaved = (maxSavedInt / 100000).toFixed(2);
-      document.getElementById("insightBanner").innerHTML = currentLang === "hi"
-        ? `💡 <strong>सुझाव:</strong> हर साल EMI में <strong>${stepUp}%</strong> की वृद्धि और <strong>${formatINR(lumpSum)}</strong> वार्षिक एकमुश्त भुगतान करने से आपका लोन <strong>${(Math.max(0, s1.months - s3.months)/12).toFixed(1)} वर्ष पहले</strong> बंद होगा और सामान्य EMI की तुलना में <strong>₹${((s1.totalInterest - s3.totalInterest)/100000).toFixed(2)} लाख</strong> ब्याज की बचत होगी।`
-        : `💡 <strong>Key Insight:</strong> By increasing EMI by <strong>${stepUp}%</strong> annually and paying <strong>${formatINR(lumpSum)}</strong> lump sum every year, your loan closes <strong>${(Math.max(0, s1.months - s3.months)/12).toFixed(1)} years earlier</strong> and saves <strong>₹${((s1.totalInterest - s3.totalInterest)/100000).toFixed(2)} lakh</strong> of interest compared to regular EMI.`;
+      // Build Smart Tips dynamically for options the user has NOT opted for yet
+      const tipsList = document.getElementById("smartTipsList");
+      tipsList.innerHTML = "";
+      const tips = [];
 
-      // Populate Comparison Table
+      if (userStepUp === 0) {
+        const saveStep = Math.max(0, s1.totalInterest - simStepOnly.totalInterest);
+        const mosStep = Math.max(0, s1.months - simStepOnly.months);
+        tips.push({
+          text: currentLang === "hi"
+            ? `यदि आप हर साल EMI में <strong>${tipStepPct}% की वृद्धि</strong> करते हैं, तो आप <strong>${formatINR(saveStep)}</strong> ब्याज और <strong>${(mosStep/12).toFixed(1)} वर्ष</strong> बचा सकते हैं।`
+            : `If you increase your EMI by <strong>${tipStepPct}% yearly</strong>, you will save <strong>${formatINR(saveStep)}</strong> in interest and close <strong>${(mosStep/12).toFixed(1)} yrs</strong> early.`,
+          type: "stepUp",
+          val: tipStepPct
+        });
+      }
+
+      if (userExtraEmi === 0) {
+        const saveEx = Math.max(0, s1.totalInterest - simExtraOnly.totalInterest);
+        const mosEx = Math.max(0, s1.months - simExtraOnly.months);
+        tips.push({
+          text: currentLang === "hi"
+            ? `यदि आप हर महीने <strong>${formatINR(tipExtraAmt)} अतिरिक्त EMI</strong> देते हैं, तो आप <strong>${formatINR(saveEx)}</strong> ब्याज और <strong>${mosEx} माह</strong> बचा सकते हैं।`
+            : `If you pay <strong>${formatINR(tipExtraAmt)} extra EMI</strong> every month, you will save <strong>${formatINR(saveEx)}</strong> in interest and <strong>${mosEx} months</strong>.`,
+          type: "extraEmi",
+          val: tipExtraAmt
+        });
+      }
+
+      if (userLumpSum === 0) {
+        const saveLp = Math.max(0, s1.totalInterest - simLumpOnly.totalInterest);
+        const mosLp = Math.max(0, s1.months - simLumpOnly.months);
+        tips.push({
+          text: currentLang === "hi"
+            ? `यदि आप हर साल <strong>${formatINR(tipLumpAmt)} एकमुश्त (Lump Sum)</strong> जमा करते हैं, तो आप <strong>${formatINR(saveLp)}</strong> ब्याज और <strong>${(mosLp/12).toFixed(1)} वर्ष</strong> बचा सकते हैं।`
+            : `If you pay <strong>${formatINR(tipLumpAmt)} annual lump sum</strong>, you will save <strong>${formatINR(saveLp)}</strong> in interest and <strong>${(mosLp/12).toFixed(1)} yrs</strong>.`,
+          type: "lumpSum",
+          val: tipLumpAmt
+        });
+      }
+
+      if (tips.length === 0) {
+        const li = document.createElement("li");
+        li.innerHTML = currentLang === "hi"
+          ? `🎉 <strong>बधाई हो!</strong> आपने सभी बचत विकल्प सक्रिय कर लिए हैं और आप कुल <strong>${formatINR(savedInt)}</strong> ब्याज व <strong>${savedYrs} वर्ष</strong> बचा रहे हैं।`
+          : `🎉 <strong>Great job!</strong> You have activated all prepayment options and are saving <strong>${formatINR(savedInt)}</strong> in interest and <strong>${savedYrs} years</strong>!`;
+        tipsList.appendChild(li);
+      } else {
+        tips.forEach(t => {
+          const li = document.createElement("li");
+          const btnLabel = currentLang === "hi" ? "लागू करें" : "Try This";
+          li.innerHTML = `<span>${t.text}</span><button type="button" class="tip-apply-btn" onclick="applyTip('${t.type}', ${t.val})">${btnLabel}</button>`;
+          tipsList.appendChild(li);
+        });
+      }
+
+      // Build Comparison Table Rows
+      const tableRows = [
+        {
+          id: "S1",
+          nameEn: "S1: Normal EMI",
+          nameHi: "S1: सामान्य EMI",
+          data: s1,
+          color: "#dc2626",
+          isUser: (userExtraEmi === 0 && userStepUp === 0 && userLumpSum === 0)
+        },
+        {
+          id: "S2",
+          nameEn: userStepUp > 0 ? `S2: Your +${userStepUp}% Step-Up` : `S2: +${tipStepPct}% Step-Up (Tip)`,
+          nameHi: userStepUp > 0 ? `S2: आपकी +${userStepUp}% वृद्धि` : `S2: +${tipStepPct}% वृद्धि (सुझाव)`,
+          data: simStepOnly,
+          color: "#2563eb",
+          isUser: (userStepUp > 0 && userExtraEmi === 0 && userLumpSum === 0)
+        },
+        {
+          id: "S3",
+          nameEn: userLumpSum > 0 ? `S3: Your Lump Sum (${formatINR(userLumpSum)})` : `S3: Lump Sum ${formatINR(tipLumpAmt)} (Tip)`,
+          nameHi: userLumpSum > 0 ? `S3: आपकी एकमुश्त (${formatINR(userLumpSum)})` : `S3: एकमुश्त ${formatINR(tipLumpAmt)} (सुझाव)`,
+          data: simLumpOnly,
+          color: "#d97706",
+          isUser: (userLumpSum > 0 && userStepUp === 0 && userExtraEmi === 0)
+        },
+        {
+          id: "S4",
+          nameEn: "S4: Combined Step-Up + Lump Sum",
+          nameHi: "S4: Step-Up + एकमुश्त संयोजन",
+          data: simComboAll,
+          color: "#16a34a",
+          isUser: (userStepUp > 0 && userLumpSum > 0 && userExtraEmi === 0)
+        }
+      ];
+
+      // If user configured a custom combination (e.g. Extra Monthly EMI), show "Your Custom Plan" prominently
+      const hasCustom = (userExtraEmi > 0 || userStepUp > 0 || userLumpSum > 0);
+      if (hasCustom && !tableRows.some(r => r.isUser)) {
+        tableRows.splice(1, 0, {
+          id: "USER",
+          nameEn: "★ Your Custom Plan",
+          nameHi: "★ आपकी कस्टम योजना",
+          data: userPlan,
+          color: "#7c3aed",
+          isUser: true
+        });
+      }
+
       const tbody = document.getElementById("scenarioTableBody");
       tbody.innerHTML = "";
-      scenarios.forEach(sc => {
-        const isBest = sc.id === best.id && maxSavedInt > 0;
-        const saved = Math.max(0, s1.totalInterest - sc.data.totalInterest);
+      tableRows.forEach(row => {
+        const saved = Math.max(0, s1.totalInterest - row.data.totalInterest);
         const pctSaved = s1.totalInterest > 0 ? ((saved / s1.totalInterest) * 100).toFixed(0) : 0;
         const tr = document.createElement("tr");
-        if (isBest) tr.className = "best-row";
-        const label = currentLang === "hi" ? sc.nameHi : sc.nameEn;
-        const bestTag = isBest ? `<span class="badge-best">${currentLang === "hi" ? "सर्वश्रेष्ठ" : "BEST"}</span>` : "";
+        if (row.isUser) tr.className = "best-row";
+        const label = currentLang === "hi" ? row.nameHi : row.nameEn;
+        const activeTag = row.isUser ? `<span class="badge-best">${currentLang === "hi" ? "आपकी योजना" : "ACTIVE"}</span>` : "";
         tr.innerHTML = `
-          <td><strong>${label}</strong>${bestTag}</td>
-          <td>${sc.data.months} ${currentLang === "hi" ? "माह" : "mos"}</td>
-          <td>${sc.data.closureDate}</td>
-          <td>${formatINR(sc.data.totalInterest)}</td>
+          <td><strong>${label}</strong>${activeTag}</td>
+          <td>${row.data.months} ${currentLang === "hi" ? "माह" : "mos"}</td>
+          <td>${row.data.closureDate}</td>
+          <td>${formatINR(row.data.totalInterest)}</td>
           <td style="color:${saved > 0 ? '#15803d' : '#64748b'};font-weight:700;">${saved > 0 ? formatINR(saved) + ' (' + pctSaved + '%)' : '—'}</td>
         `;
         tbody.appendChild(tr);
       });
 
-      // Update Target Closure Age Planner
-      const curAge = parseInt(document.getElementById("currentAge").value) || 30;
-      const tgtAge = parseInt(document.getElementById("targetAge").value) || 42;
-      const targetYears = Math.max(1, tgtAge - curAge);
-      const targetMonths = Math.min(years * 12, targetYears * 12);
-      const r = rate / 12 / 100;
-      const suggDiv = document.getElementById("targetSuggestions");
+      // Update Legend & Draw Chart
+      const legendEl = document.getElementById("chartLegend");
+      legendEl.innerHTML = tableRows.map(r =>
+        `<span><i class="legend-dot" style="background:${r.color}"></i>${r.id}</span>`
+      ).join("");
+      drawBalanceChart(tableRows, years, P);
 
-      if (targetMonths >= years * 12) {
-        suggDiv.innerHTML = currentLang === "hi"
-          ? `✅ आपका सामान्य लोन पहले ही लक्ष्य आयु (${tgtAge} वर्ष) तक पूरा हो जाएगा।`
-          : `✅ Your standard loan already closes within your target age of <strong>${tgtAge}</strong>.`;
-      } else {
-        // Option 1: Required Annual Lump Sum Only
-        const pvStd = r > 0 ? s1.stdEmi * (1 - Math.pow(1 + r, -targetMonths)) / r : s1.stdEmi * targetMonths;
-        const rEff = Math.pow(1 + r, 12) - 1;
-        const reqLump = rEff > 0
-          ? Math.max(0, (P - pvStd) * (rEff / (1 - Math.pow(1 + r, -targetMonths))))
-          : Math.max(0, (P - pvStd) / (targetMonths / 12));
-
-        // Option 2: Required Annual Step-Up % Only
-        const pv1Yr = r > 0 ? s1.stdEmi * (1 - Math.pow(1 + r, -12)) / r : s1.stdEmi * 12;
-        const Y = targetMonths / 12;
-        const reqStep = Y > 1
-          ? Math.max(0, (Math.pow(P / (pv1Yr * Y), 2 / (Y - 1)) * Math.pow(1 + r, 12) - 1) * 100)
-          : 0;
-
-        suggDiv.innerHTML = currentLang === "hi"
-          ? `<strong>आयु ${tgtAge} (वर्ष ${startYear + targetYears}) तक लोन बंद करने के विकल्प:</strong>
-             <div>1️⃣ केवल वार्षिक EMI वृद्धि: <strong>${reqStep.toFixed(1)}% प्रति वर्ष</strong></div>
-             <div>2️⃣ केवल वार्षिक एकमुश्त भुगतान: <strong>${formatINR(reqLump)} प्रति वर्ष</strong></div>
-             <div>3️⃣ दोनों का संयोजन: <strong>${(reqStep * 0.5).toFixed(1)}% EMI वृद्धि + ${formatINR(reqLump * 0.5)} एकमुश्त</strong></div>`
-          : `<strong>To close loan by Age ${tgtAge} (Year ${startYear + targetYears}):</strong>
-             <div>1️⃣ Required Annual EMI Increase: <strong>${reqStep.toFixed(1)}% / yr</strong></div>
-             <div>2️⃣ Required Annual Lump Sum: <strong>${formatINR(reqLump)} / yr</strong></div>
-             <div>3️⃣ Combination of Both: <strong>${(reqStep * 0.5).toFixed(1)}% step-up + ${formatINR(reqLump * 0.5)} lump sum</strong></div>`;
-      }
-
-      // Draw SVG Line Chart
-      drawBalanceChart(scenarios, years, P);
-
-      // Update WhatsApp Share Link with User's Exact Loan Numbers
+      // Update WhatsApp Share Link
       const waMsg = encodeURIComponent(
         `Hello RAJ CONSULTANCY, I checked my loan plan on your website:
 ` +
@@ -1035,7 +1217,13 @@
 ` +
         `• Standard EMI: ${formatINR(s1.stdEmi)}
 ` +
-        `• Optimized Savings: ${formatINR(maxSavedInt)} (${maxSavedMos} mos saved)
+        (userExtraEmi > 0 ? `• Extra Monthly EMI: ${formatINR(userExtraEmi)}
+` : ``) +
+        (userStepUp > 0 ? `• Annual EMI Increase: ${userStepUp}%
+` : ``) +
+        (userLumpSum > 0 ? `• Annual Lump Sum: ${formatINR(userLumpSum)}
+` : ``) +
+        `• Interest Saved: ${formatINR(savedInt)} (${savedMos} mos saved)
 ` +
         `Please guide me on the best loan options.`
       );
@@ -1050,7 +1238,6 @@
       const plotH = H - padT - padB;
 
       let html = "";
-      // Horizontal grid lines & Y-axis labels
       for (let i = 0; i <= 4; i++) {
         const y = padT + (plotH * i) / 4;
         const val = maxP * (1 - i / 4);
@@ -1059,14 +1246,12 @@
         html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b" font-weight="600">₹${lbl}</text>`;
       }
 
-      // X-axis labels
       const stepX = Math.max(1, Math.ceil(years / 6));
       for (let yr = 0; yr <= years; yr += stepX) {
         const x = padL + (plotW * yr) / years;
         html += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">Yr ${yr}</text>`;
       }
 
-      // Plot polylines for all 4 scenarios
       scenarios.forEach(sc => {
         const pts = sc.data.yearlyBalances.map((bal, idx) => {
           const x = padL + (plotW * idx) / years;
@@ -1079,6 +1264,23 @@
       svg.innerHTML = html;
     }
 
+    // Checkbox Toggles (Reveal/Hide optional inputs & clear when unchecked)
+    document.getElementById("chkExtraEmi").addEventListener("change", e => {
+      document.getElementById("panelExtraEmi").classList.toggle("hidden", !e.target.checked);
+      if (!e.target.checked) document.getElementById("extraMonthlyEmi").value = "";
+      updateCalculator();
+    });
+    document.getElementById("chkStepUp").addEventListener("change", e => {
+      document.getElementById("panelStepUp").classList.toggle("hidden", !e.target.checked);
+      if (!e.target.checked) document.getElementById("emiStepUp").value = "";
+      updateCalculator();
+    });
+    document.getElementById("chkLumpSum").addEventListener("change", e => {
+      document.getElementById("panelLumpSum").classList.toggle("hidden", !e.target.checked);
+      if (!e.target.checked) document.getElementById("lumpSum").value = "";
+      updateCalculator();
+    });
+
     // Sync Slider & Number Input
     document.getElementById("loanAmount").addEventListener("input", e => {
       document.getElementById("loanAmountRange").value = e.target.value;
@@ -1089,7 +1291,7 @@
       updateCalculator();
     });
 
-    ["interestRate", "loanTenure", "startMonth", "startYear", "emiStepUp", "lumpSum", "lumpMonth", "prepayOption", "currentAge", "targetAge"]
+    ["interestRate", "loanTenure", "startMonth", "startYear", "extraMonthlyEmi", "emiStepUp", "lumpSum", "lumpMonth", "prepayOption"]
       .forEach(id => document.getElementById(id).addEventListener("input", updateCalculator));
 
     // Bilingual English / Hindi Translations
@@ -1113,32 +1315,35 @@
         hl_3: "Coordinated process",
         hl_4: "Lender's next steps",
         calc_title: "EMI Optimization & Prepayment Calculator",
-        calc_sub: "See how annual EMI step-ups and lump-sum prepayments reduce your interest and loan tenure",
-        calc_inp_hdr: "Loan & Prepayment Inputs",
+        calc_sub: "Calculate your monthly EMI and explore optional ways to save interest",
+        calc_inp_hdr: "Basic Loan Details",
         lbl_amount: "Loan Amount (₹)",
         lbl_rate: "Interest Rate (% p.a.)",
         lbl_tenure: "Tenure (Years)",
         lbl_start_m: "Start Month",
         lbl_start_y: "Start Year",
+        opt_hdr: "⚡ Optional: Pay Extra EMI or Lump Sum",
+        chk_extra_emi: "Pay Extra Monthly EMI (₹)",
+        lbl_extra_emi: "Extra EMI Amount per Month (₹)",
+        chk_stepup: "Increase EMI Every Year (%)",
         lbl_stepup: "Annual EMI Increase (%)",
-        lbl_lump: "Annual Lump Sum (₹)",
-        lbl_lump_m: "Lump Sum Month",
+        chk_lump: "Make Annual Lump Sum Prepayment (₹)",
+        lbl_lump: "Annual Lump Sum Amount (₹)",
+        lbl_lump_m: "Payment Month",
         lbl_treat: "Prepayment Option",
-        tgt_hdr: "🎯 Target Loan Closure Age Planner",
-        lbl_cur_age: "Current Age",
-        lbl_tgt_age: "Target Closure Age",
         kpi_emi: "Standard Monthly EMI",
         kpi_std_int: "Normal Total Interest",
-        kpi_best_int: "Best Scenario Interest",
-        kpi_saved_int: "Max Interest Saved",
+        kpi_your_int: "Your Plan Interest",
+        kpi_saved_int: "Interest Saved",
         kpi_saved_mos: "Tenure Saved",
-        kpi_close_dt: "Fastest Closure Date",
+        kpi_close_dt: "Loan Closure Date",
+        tips_hdr: "💡 Smart Interest-Saving Tips for Your Loan",
         th_scen: "Strategy / Scenario",
         th_ten: "Tenure",
         th_close: "Closure",
         th_int: "Total Interest",
         th_save: "Interest Saved",
-        chart_title: "Outstanding Loan Balance Trend (All 4 Scenarios)",
+        chart_title: "Outstanding Loan Balance Trend",
         calc_cta_txt: "Want to discuss this loan plan with our advisor?",
         calc_cta_btn: "Share Plan on WhatsApp",
         srv_title: "Loan assistance services",
@@ -1205,32 +1410,35 @@
         hl_3: "सुव्यवस्थित प्रक्रिया",
         hl_4: "बैंक/लेंडर के अगले चरण",
         calc_title: "EMI ऑप्टिमाइज़ेशन और प्री-पेमेंट कैलकुलेटर",
-        calc_sub: "जानें कि वार्षिक EMI वृद्धि और एकमुश्त भुगतान से आपका ब्याज और लोन अवधि कैसे कम होती है",
-        calc_inp_hdr: "लोन और प्री-पेमेंट विवरण",
+        calc_sub: "अपनी मासिक EMI की गणना करें और ब्याज बचाने के वैकल्पिक तरीके देखें",
+        calc_inp_hdr: "बुनियादी लोन विवरण",
         lbl_amount: "लोन राशि (₹)",
         lbl_rate: "ब्याज दर (% वार्षिक)",
         lbl_tenure: "अवधि (वर्ष)",
         lbl_start_m: "प्रारंभ माह",
         lbl_start_y: "प्रारंभ वर्ष",
+        opt_hdr: "⚡ वैकल्पिक: अतिरिक्त EMI या एकमुश्त भुगतान करें",
+        chk_extra_emi: "हर महीने अतिरिक्त EMI दें (₹)",
+        lbl_extra_emi: "प्रति माह अतिरिक्त EMI राशि (₹)",
+        chk_stepup: "हर साल EMI बढ़ाएं (%)",
         lbl_stepup: "वार्षिक EMI वृद्धि (%)",
-        lbl_lump: "वार्षिक एकमुश्त भुगतान (₹)",
-        lbl_lump_m: "एकमुश्त भुगतान माह",
+        chk_lump: "वार्षिक एकमुश्त (Lump Sum) भुगतान करें (₹)",
+        lbl_lump: "वार्षिक एकमुश्त राशि (₹)",
+        lbl_lump_m: "भुगतान माह",
         lbl_treat: "प्री-पेमेंट विकल्प",
-        tgt_hdr: "🎯 लक्ष्य लोन समाप्ति आयु योजनाकार",
-        lbl_cur_age: "वर्तमान आयु",
-        lbl_tgt_age: "लक्ष्य समाप्ति आयु",
         kpi_emi: "सामान्य मासिक EMI",
         kpi_std_int: "सामान्य कुल ब्याज",
-        kpi_best_int: "सर्वश्रेष्ठ विकल्प ब्याज",
-        kpi_saved_int: "अधिकतम ब्याज बचत",
+        kpi_your_int: "आपकी योजना का ब्याज",
+        kpi_saved_int: "कुल ब्याज बचत",
         kpi_saved_mos: "अवधि की बचत",
-        kpi_close_dt: "सबसे तेज़ समाप्ति तिथि",
+        kpi_close_dt: "लोन समाप्ति तिथि",
+        tips_hdr: "💡 आपके लोन पर ब्याज बचाने के स्मार्ट सुझाव",
         th_scen: "रणनीति / विकल्प",
         th_ten: "अवधि",
         th_close: "समाप्ति",
         th_int: "कुल ब्याज",
         th_save: "ब्याज बचत",
-        chart_title: "बकाया लोन राशि का ग्राफ़ (सभी 4 विकल्प)",
+        chart_title: "बकाया लोन राशि का ग्राफ़",
         calc_cta_txt: "क्या आप इस लोन योजना पर हमारे सलाहकार से चर्चा करना चाहते हैं?",
         calc_cta_btn: "WhatsApp पर योजना भेजें",
         srv_title: "लोन सहायता सेवाएं",
@@ -1299,7 +1507,6 @@
       updateCalculator();
     }
 
-    // Initial render
     updateCalculator();
   </script>
 </body>
