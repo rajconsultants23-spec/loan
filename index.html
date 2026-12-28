@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="description" content="RAJ CONSULTANCY provides loan assistance (1%–2% fee on disbursement) and zero-commission Health, Motor & Life Insurance advisory services.">
-  <meta name="theme-color" content="#10243a">
+  <meta name="theme-color" content="#1E3A8A">
 
   <!-- Open Graph / WhatsApp Link Preview Tags -->
   <meta property="og:type" content="website">
@@ -21,7 +21,12 @@
   <meta name="twitter:image" content="https://rajconsultants23-spec.github.io/loan/image_12.png">
 
   <!-- Custom SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310243a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23d7ad62'%3ERC%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A8A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF'%3ERC%3C/text%3E%3C/svg%3E">
+
+  <!-- Clean Bilingual Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <title>RAJ CONSULTANCY | Loan Assistance & Insurance Advisory</title>
 
@@ -57,49 +62,52 @@
 
   <style>
     :root {
-      --navy: #10243a;
-      --navy-light: #183350;
-      --blue: #174a72;
-      --gold: #d7ad62;
-      --gold-hover: #c59b4f;
-      --green: #1e7e34;
-      --green-bg: #e6f4ea;
-      --red: #b91c1c;
-      --ink: #182534;
-      --muted: #617184;
-      --paper: #f5f7fa;
-      --white: #fff;
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-      --shadow-hover: 0 12px 30px rgba(16, 36, 58, 0.12);
-      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --border-hover: #CBD5E1;
+      --ink: #0F172A;
+      --muted: #475569;
+      --muted-light: #64748B;
+      --primary: #1E3A8A;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --green-border: #A7F3D0;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
       width: 100%;
-      max-width: 100%;
       overflow-x: hidden;
     }
     body {
       margin: 0;
       padding: 0;
       width: 100%;
-      max-width: 100%;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
       color: var(--ink);
+      background: var(--bg);
       line-height: 1.6;
-      background: var(--paper);
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
     img, svg { max-width: 100%; height: auto; }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .fade-in-section { animation: fadeInUp 0.65s cubic-bezier(0.25, 0.8, 0.25, 1) both; }
+    .tabular { font-variant-numeric: tabular-nums; }
 
     /* ================= FEE & DISCLOSURE POPUP MODAL ================= */
     .modal-backdrop {
@@ -108,570 +116,505 @@
       width: 100vw;
       height: 100vh;
       height: 100dvh;
-      background: rgba(11, 26, 42, 0.82);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 99999;
       overflow-y: auto;
-      opacity: 1;
-      transition: opacity 0.25s ease;
     }
-    .modal-backdrop.hidden {
-      display: none !important;
-      opacity: 0;
-    }
+    .modal-backdrop.hidden { display: none !important; }
     .modal-card {
-      background: #fff;
+      background: var(--surface);
       color: var(--ink);
       width: 100%;
-      max-width: 500px;
-      max-height: 90vh;
+      max-width: 480px;
       max-height: 90dvh;
       display: flex;
       flex-direction: column;
-      border-radius: 18px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
-      border-top: 5px solid var(--gold);
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.24);
+      border: 1px solid var(--border);
       margin: auto;
-      animation: fadeInUp 0.3s ease-out both;
     }
     .modal-header {
-      background: var(--navy);
-      color: #fff;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
       flex-shrink: 0;
     }
     .modal-header h3 {
       margin: 0;
       font-size: 16px;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--gold);
+      color: var(--ink);
     }
     .modal-body {
-      padding: 18px 20px;
+      padding: 18px 22px;
       font-size: 13.5px;
       line-height: 1.6;
-      color: var(--ink);
+      color: var(--muted);
       overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
     }
     .fee-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin: 10px 0;
       display: grid;
       gap: 10px;
+      margin: 14px 0;
     }
     .fee-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 5px;
+      gap: 6px;
       font-size: 13px;
+      color: var(--ink);
     }
     .fee-badge-loan {
-      background: #fef3c7;
-      color: #92400e;
-      font-weight: 800;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      font-weight: 700;
       font-size: 10.5px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 99px;
+      width: fit-content;
     }
     .fee-badge-ins {
-      background: var(--green-bg);
+      background: var(--green-soft);
       color: var(--green);
-      font-weight: 800;
+      border: 1px solid var(--green-border);
+      font-weight: 700;
       font-size: 10.5px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 99px;
+      width: fit-content;
     }
-    .modal-note {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 8px 0 0;
-    }
+    .modal-note { font-size: 12px; color: var(--muted-light); margin: 8px 0 0; }
     .modal-footer {
-      padding: 12px 20px 18px;
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
+      padding: 14px 22px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
       flex-shrink: 0;
-      background: #fff;
-      border-top: 1px solid #f1f5f9;
     }
-    .modal-footer .btn {
-      width: 100%;
-      font-size: 14.5px;
-      padding: 12px 18px;
-    }
+    .modal-footer .btn { width: 100%; }
 
+    /* ================= TOPBAR & NAVBAR ================= */
     .topbar {
-      background: var(--navy);
-      color: #fff;
-      padding: 10px 4%;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
-      gap: 10px;
       align-items: center;
-      font-size: 13px;
+      gap: 12px;
       flex-wrap: wrap;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      position: relative;
-      z-index: 10;
-      width: 100%;
     }
-    .topbar a { text-decoration: none; color: #fff; transition: var(--transition); opacity: 0.9; word-break: break-word; }
-    .topbar a:hover { opacity: 1; color: var(--gold); }
-    .topbar-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
+    .topbar a { text-decoration: none; font-weight: 600; color: var(--ink); }
+    .topbar a:hover { color: var(--primary); }
+    .topbar-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 
     .lang-btn {
-      background: var(--gold);
-      color: #182534;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 12.5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      font-family: inherit;
     }
-    .lang-btn:hover { background: var(--gold-hover); transform: translateY(-1px); }
+    .lang-btn:hover { background: #DBEAFE; }
 
     header {
-      background: linear-gradient(135deg, #21201D 0%, #2D2825 58%, #1C2733 100%);
-      color: #fff;
-      padding: 18px 5% 68px;
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-    }
-    header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 22% 45%, rgba(63, 164, 220, 0.14), transparent 55%);
-      pointer-events: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
     nav {
-      max-width: 1120px;
-      margin: auto;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      position: relative;
-      z-index: 2;
     }
     .brand {
-      font-size: 22px;
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: .6px;
-      background: linear-gradient(to right, #fff, #7DD3FC);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.3px;
+      color: var(--primary);
+      text-decoration: none;
+      line-height: 1.1;
     }
     .brand small {
       display: block;
       font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      color: #cbd5e1;
-      -webkit-text-fill-color: #cbd5e1;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: var(--muted-light);
+      margin-top: 2px;
     }
-    nav .navlinks { display: flex; gap: 20px; font-size: 14px; font-weight: 600; align-items: center; }
-    nav a { text-decoration: none; opacity: 0.88; transition: var(--transition); }
-    nav a:hover { opacity: 1; color: #3FA4DC; transform: translateY(-1px); }
+    .navlinks { display: flex; gap: 24px; font-size: 13.5px; font-weight: 600; color: var(--muted); align-items: center; }
+    .navlinks a { text-decoration: none; transition: var(--transition); }
+    .navlinks a:hover { color: var(--primary); }
 
-    /* Compact Mobile Quick-Jump Strip (Visible on <=760px) */
     .mobile-jump-bar {
       display: none;
-      max-width: 1120px;
-      margin: 14px auto 0;
+      padding: 0 16px 12px;
       gap: 8px;
       overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 4px;
       scrollbar-width: none;
-      position: relative;
-      z-index: 2;
     }
     .mobile-jump-bar::-webkit-scrollbar { display: none; }
     .mobile-jump-bar a {
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(63, 164, 220, 0.35);
-      color: #fff;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
       text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 13px;
-      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 99px;
       white-space: nowrap;
+    }
+
+    /* ================= CONTAINER & BENTO PRIMITIVES ================= */
+    main {
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
       transition: var(--transition);
+      min-width: 0;
     }
-    .mobile-jump-bar a:hover, .mobile-jump-bar a:active {
-      background: #3FA4DC;
-      color: #fff;
-      border-color: #3FA4DC;
+    .bento-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
     }
 
-    /* Reference-Inspired Split Hero: Full Photo on Left, Headline + Consultation Input on Right */
-    .hero {
-      max-width: 1120px;
-      margin: 32px auto 0;
+    /* ================= HERO BENTO GRID ================= */
+    .hero-bento {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 38px;
-      align-items: center;
-      position: relative;
-      z-index: 2;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 16px;
+      margin-bottom: 16px;
     }
-    .hero > div { min-width: 0; }
-    .hero-media-wrapper {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(63, 164, 220, 0.28);
-      width: 100%;
-      background: #21201D;
-    }
-    .hero-media-wrapper img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-    .hero-media-wrapper:hover img { transform: scale(1.02); }
-
-    .hero-copy {
+    .hero-main-card {
       display: flex;
       flex-direction: column;
       justify-content: center;
+      padding: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
     }
     .eyebrow {
-      color: #7DD3FC;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 99px;
+      width: fit-content;
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
     }
     h1 {
-      font-size: clamp(27px, 4.2vw, 44px);
+      font-size: clamp(28px, 3.8vw, 42px);
       line-height: 1.15;
-      margin: 6px 0 12px;
+      letter-spacing: -0.6px;
+      margin: 0 0 14px;
       font-weight: 800;
-      color: #FFFFFF;
-      word-wrap: break-word;
+      color: var(--ink);
     }
-    .hero-sub-sky {
-      font-size: clamp(14.5px, 2vw, 16.5px);
-      color: #3FA4DC;
-      font-weight: 600;
-      line-height: 1.5;
-      margin: 0 0 22px;
-    }
-
-    /* Inline "Get a free consultation" Phone Bar (Inspired by Reference Header) */
-    .hero-consult-box {
-      margin-bottom: 18px;
+    .hero-desc {
+      font-size: 15.5px;
+      color: var(--muted);
+      margin: 0 0 24px;
+      max-width: 520px;
     }
     .hero-consult-label {
       display: block;
-      font-size: 17px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: #FFFFFF;
-      margin-bottom: 10px;
+      color: var(--ink);
+      margin-bottom: 8px;
     }
     .hero-phone-form {
       display: flex;
-      align-items: stretch;
-      max-width: 440px;
-      background: #FFFFFF;
-      border-radius: 8px;
+      max-width: 420px;
+      border: 1.5px solid var(--border-hover);
+      border-radius: var(--radius-sm);
       overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      background: var(--surface);
+      transition: var(--transition);
+      margin-bottom: 18px;
+    }
+    .hero-phone-form:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
     }
     .hero-phone-form input {
       flex: 1;
       min-width: 0;
       border: none;
-      padding: 13px 15px;
-      font-size: 14.5px;
+      padding: 12px 14px;
+      font-size: 14px;
       font-weight: 600;
-      color: #182534;
-      background: #FFFFFF;
+      color: var(--ink);
       outline: none;
-    }
-    .hero-phone-form input::placeholder {
-      color: #94a3b8;
-      font-weight: 500;
+      font-family: inherit;
     }
     .hero-phone-submit {
-      background: #3975BD;
-      color: #FFFFFF;
+      background: var(--primary);
+      color: #fff;
       border: none;
       padding: 0 20px;
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
+      transition: var(--transition);
+    }
+    .hero-phone-submit:hover { background: var(--primary-hover); }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: var(--transition);
-    }
-    .hero-phone-submit:hover {
-      background: #2b62a6;
-    }
-
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
-    .btn {
-      display: inline-block;
-      padding: 12px 18px;
-      border-radius: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
       text-decoration: none;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       transition: var(--transition);
       cursor: pointer;
-      border: none;
-      text-align: center;
+      border: 1px solid transparent;
+      font-family: inherit;
     }
-    .btn-gold { background: var(--gold); color: #182534; box-shadow: 0 4px 14px rgba(215, 173, 98, 0.25); }
-    .btn-gold:hover { background: var(--gold-hover); transform: translateY(-2px); }
-    .btn-outline { border: 1.5px solid rgba(255, 255, 255, 0.35); color: #fff; background: rgba(255, 255, 255, 0.05); }
-    .btn-outline:hover { background: rgba(63, 164, 220, 0.16); border-color: #3FA4DC; transform: translateY(-2px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-hover); }
+    .btn-secondary:hover { background: var(--surface-subtle); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: #047857; }
 
-    main { max-width: 1120px; width: 100%; margin: -40px auto 0; padding: 0 18px 55px; position: relative; z-index: 5; }
+    .hero-side-stack {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 16px;
+    }
+    .hero-media-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+    }
+    .hero-media-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .mini-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .mini-stat strong { display: block; font-size: 18px; font-weight: 800; color: var(--ink); }
+    .mini-stat.green strong { color: var(--green); }
+    .mini-stat span { font-size: 12px; color: var(--muted); font-weight: 500; }
 
+    /* ================= PROCESS HIGHLIGHTS BENTO ================= */
     .highlight-strip {
-      background: #fff;
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: var(--shadow);
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 42px;
-      border: 1px solid rgba(16, 36, 58, 0.05);
+      gap: 12px;
+      margin-bottom: 48px;
     }
-    .highlight-item { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .highlight-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
     .highlight-icon {
-      background: rgba(215, 173, 98, 0.14);
-      color: #92753a;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
+      background: var(--surface-subtle);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
+      font-size: 13px;
       flex-shrink: 0;
     }
-    .highlight-text { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+    .highlight-text { font-size: 13px; font-weight: 700; color: var(--ink); }
 
-    section { margin: 48px 0; }
-    .section-title { text-align: center; margin-bottom: 26px; padding: 0 6px; }
-    .section-title h2 { font-size: clamp(23px, 4vw, 30px); color: var(--navy); margin: 0 0 8px; font-weight: 800; }
-    .section-title p { margin: 0; color: var(--muted); font-size: 15px; }
+    /* ================= SECTIONS ================= */
+    section { margin: 52px 0; }
+    .section-title { margin-bottom: 22px; }
+    .section-title h2 { font-size: clamp(22px, 3vw, 28px); color: var(--ink); margin: 0 0 6px; font-weight: 800; letter-spacing: -0.4px; }
+    .section-title p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
-    /* ================= CALCULATOR STYLES ================= */
-    .calc-wrapper {
-      background: #fff;
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: var(--shadow-hover);
-      border: 1px solid #e2e8f0;
-      width: 100%;
-    }
+    /* ================= CALCULATOR BENTO ================= */
     .calc-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-      gap: 24px;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: 16px;
       align-items: start;
     }
-    .calc-inputs {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 20px;
-      min-width: 0;
-    }
     .calc-inputs h3 {
-      margin: 0 0 16px;
-      font-size: 17px;
-      color: var(--navy);
-      border-bottom: 2px solid var(--gold);
-      padding-bottom: 8px;
+      margin: 0 0 18px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
-    .form-group { margin-bottom: 14px; min-width: 0; }
+    .form-group { margin-bottom: 14px; }
     .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .form-group label {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 5px;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
-    .form-group label span.val-badge {
-      color: var(--blue);
-      font-weight: 800;
-      white-space: nowrap;
-    }
+    .val-badge { color: var(--primary); font-weight: 800; }
     .form-group input[type="number"],
     .form-group select {
       width: 100%;
-      max-width: 100%;
       padding: 9px 12px;
-      border: 1.5px solid #cbd5e1;
+      border: 1px solid var(--border-hover);
       border-radius: 8px;
       font-size: 14px;
       font-weight: 600;
       color: var(--ink);
-      background: #fff;
-      transition: var(--transition);
+      background: var(--bg);
+      font-family: inherit;
     }
-    .form-group input[type="number"]::placeholder { color: #94a3b8; font-weight: 500; }
     .form-group input[type="number"]:focus,
     .form-group select:focus {
       outline: none;
-      border-color: var(--navy);
-      box-shadow: 0 0 0 3px rgba(16, 36, 58, 0.1);
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
     }
-    .form-group input[type="range"] { width: 100%; accent-color: var(--navy); margin-top: 6px; cursor: pointer; }
+    .form-group input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 8px; cursor: pointer; }
 
-    .opt-in-box { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #cbd5e1; }
-    .opt-in-header {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .opt-in-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .opt-in-header { font-size: 12.5px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
     .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      padding: 9px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
       border-radius: 8px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: var(--transition);
+      margin-bottom: 8px;
     }
-    .toggle-row:hover { border-color: var(--gold); }
     .toggle-row label {
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
+      font-weight: 600;
+      color: var(--ink);
       cursor: pointer;
       margin: 0;
-      width: 100%;
     }
-    .toggle-row input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--navy);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
+    .toggle-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
     .opt-panel {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-left: 3px solid var(--gold);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
       border-radius: 8px;
       padding: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .hidden { display: none !important; }
 
-    .calc-results { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .calc-results { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .kpi-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 12px 10px;
-      text-align: center;
-      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 12px;
     }
-    .kpi-card.highlight { background: var(--green-bg); border-color: #a7f3d0; }
+    .kpi-card.highlight { background: var(--green-soft); border-color: var(--green-border); }
     .kpi-card small {
       display: block;
       font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
-      color: var(--muted);
-      letter-spacing: .4px;
+      color: var(--muted-light);
+      letter-spacing: 0.4px;
     }
     .kpi-card strong {
       display: block;
-      font-size: clamp(14px, 2vw, 17px);
-      color: var(--navy);
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: var(--ink);
       margin-top: 4px;
       font-weight: 800;
-      word-break: break-word;
     }
     .kpi-card.highlight strong { color: var(--green); }
 
     .tips-box {
-      background: linear-gradient(135deg, #10243a, #1b4566);
-      color: #fff;
+      background: var(--primary-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: var(--radius-md);
       padding: 16px 18px;
-      border-radius: 14px;
-      border-left: 5px solid var(--gold);
-      box-shadow: var(--shadow);
     }
-    .tips-box h4 {
-      margin: 0 0 10px;
-      font-size: 15px;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .tips-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
+    .tips-box h4 { margin: 0 0 10px; font-size: 14px; font-weight: 800; color: var(--primary); }
+    .tips-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; color: var(--ink); }
     .tips-list li {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 9px 12px;
+      background: var(--surface);
+      border: 1px solid #DBEAFE;
+      padding: 10px 12px;
       border-radius: 8px;
       display: flex;
       justify-content: space-between;
@@ -680,265 +623,200 @@
       flex-wrap: wrap;
     }
     .tip-apply-btn {
-      background: var(--gold);
-      color: #182534;
+      background: var(--primary);
+      color: #fff;
       border: none;
       padding: 5px 12px;
       border-radius: 6px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
-      transition: var(--transition);
     }
-    .tip-apply-btn:hover { background: var(--gold-hover); transform: translateY(-1px); }
+    .tip-apply-btn:hover { background: var(--primary-hover); }
 
     .table-responsive {
       width: 100%;
       overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
     }
-    table.comp-table {
-      width: 100%;
-      min-width: 460px;
-      border-collapse: collapse;
-      font-size: 12.5px;
-      text-align: right;
-    }
+    table.comp-table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 12.5px; text-align: right; }
     table.comp-table th {
-      background: var(--navy);
-      color: #fff;
-      padding: 10px 8px;
+      background: var(--bg);
+      color: var(--muted);
+      padding: 10px 12px;
       font-weight: 700;
       text-align: right;
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
-    table.comp-table th:first-child,
-    table.comp-table td:first-child { text-align: left; padding-left: 12px; }
-    table.comp-table td {
-      padding: 9px 8px;
-      border-bottom: 1px solid #eef2f6;
-      color: var(--ink);
-    }
-    table.comp-table tr:nth-child(even) { background: #f8fafc; }
-    table.comp-table tr.best-row { background: var(--green-bg); font-weight: 700; }
+    table.comp-table th:first-child, table.comp-table td:first-child { text-align: left; }
+    table.comp-table td { padding: 10px 12px; border-bottom: 1px solid var(--surface-subtle); color: var(--ink); }
+    table.comp-table tr.best-row { background: var(--green-soft); font-weight: 700; }
     .badge-best {
       background: var(--green);
       color: #fff;
-      font-size: 10px;
+      font-size: 9.5px;
       padding: 2px 6px;
       border-radius: 4px;
-      margin-left: 4px;
+      margin-left: 6px;
+      font-weight: 700;
     }
 
     .chart-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 14px;
-      width: 100%;
-      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
     }
-    .chart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .chart-header h4 { margin: 0; font-size: 14px; color: var(--navy); }
-    .chart-legend { display: flex; gap: 10px; font-size: 11px; font-weight: 700; flex-wrap: wrap; }
-    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+    .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .chart-header h4 { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--ink); }
+    .chart-legend { display: flex; gap: 12px; font-size: 11px; font-weight: 700; color: var(--muted); flex-wrap: wrap; }
+    .legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
     #balanceChart { width: 100%; height: 210px; display: block; }
 
     .calc-cta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      padding: 14px 16px;
-      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
       gap: 12px;
       flex-wrap: wrap;
     }
-    .calc-cta span { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+    .calc-cta span { font-size: 13.5px; font-weight: 700; color: var(--ink); }
 
-    /* ================= SERVICES, INSURANCE & CALLBACK FORM ================= */
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .service, .step {
-      background: #fff;
-      border: 1px solid #eef2f6;
-      border-radius: 16px;
-      padding: 24px;
-      transition: var(--transition);
-      box-shadow: var(--shadow);
-      min-width: 0;
+    /* ================= SERVICES & INSURANCE BENTO ================= */
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .service .symbol {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 14px;
     }
-    .service:hover, .step:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: rgba(215, 173, 98, 0.35); }
-    .service .symbol { font-size: 30px; margin-bottom: 10px; display: inline-block; }
-    .service h3 { color: var(--navy); margin: 6px 0; font-size: 18px; font-weight: 700; }
-    .service p, .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .service h3 { color: var(--ink); margin: 0 0 6px; font-size: 16.5px; font-weight: 800; }
+    .service p { margin: 0; color: var(--muted); font-size: 13.5px; }
     .ins-tag {
       display: inline-block;
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 11.5px;
       font-weight: 700;
       color: var(--green);
-      background: var(--green-bg);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
       padding: 3px 10px;
-      border-radius: 20px;
+      border-radius: 99px;
     }
 
-    /* Quick Callback & Quote Request Card */
+    /* ================= CALLBACK FORM ================= */
     .callback-card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-top: 4px solid var(--gold);
-      border-radius: 18px;
-      padding: 26px;
-      margin-top: 24px;
-      box-shadow: var(--shadow);
+      margin-top: 16px;
+      border-top: 3px solid var(--primary);
     }
-    .callback-card h3 {
-      margin: 0 0 6px;
-      font-size: 19px;
-      color: var(--navy);
-      font-weight: 800;
-    }
-    .callback-card p {
-      margin: 0 0 18px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .cb-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
-    .cb-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-    .cb-field label { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+    .callback-card h3 { margin: 0 0 4px; font-size: 17.5px; font-weight: 800; color: var(--ink); }
+    .callback-card p { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); }
+    .cb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .cb-field { display: flex; flex-direction: column; gap: 5px; }
+    .cb-field label { font-size: 12px; font-weight: 700; color: var(--muted); }
     .cb-field input, .cb-field select {
       width: 100%;
       padding: 10px 12px;
-      border: 1.5px solid #cbd5e1;
+      border: 1px solid var(--border-hover);
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--ink);
-      background: #f8fafc;
+      background: var(--bg);
+      font-family: inherit;
     }
     .cb-field input:focus, .cb-field select:focus {
       outline: none;
-      border-color: var(--navy);
-      background: #fff;
+      border-color: var(--primary);
+      background: var(--surface);
     }
-    .cb-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .btn-navy {
-      background: var(--navy);
-      color: #fff;
-    }
-    .btn-navy:hover {
-      background: var(--navy-light);
-      transform: translateY(-2px);
-    }
-    .cb-status {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--green);
-      display: none;
-    }
+    .cb-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+    .cb-status { font-size: 13px; font-weight: 700; color: var(--green); display: none; }
 
-    /* Partner Network Strip */
-    .partners-strip {
-      background: #fff;
-      border: 1px solid #eef2f6;
-      border-radius: 16px;
-      padding: 22px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
+    /* ================= PARTNERS & STEPS ================= */
+    .partners-strip { text-align: center; }
     .partners-strip h4 {
-      margin: 0 0 12px;
-      font-size: 14px;
+      margin: 0 0 14px;
+      font-size: 11.5px;
       text-transform: uppercase;
       letter-spacing: 1.2px;
-      color: var(--muted);
+      color: var(--muted-light);
       font-weight: 800;
     }
-    .partner-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
+    .partner-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .partner-pill {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      color: var(--navy);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 6px 14px;
-      border-radius: 20px;
+      border-radius: 99px;
     }
 
     .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    .step strong { display: block; color: var(--gold); font-size: 12px; letter-spacing: 1.5px; margin-bottom: 8px; font-weight: 800; }
-    .step h3 { margin: 0 0 6px; font-size: 16.5px; color: var(--navy); font-weight: 700; }
+    .step strong { display: block; color: var(--primary); font-size: 11px; letter-spacing: 1.2px; margin-bottom: 8px; font-weight: 800; }
+    .step h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--ink); font-weight: 800; }
+    .step p { margin: 0; font-size: 13px; color: var(--muted); }
 
-    .contact {
-      background: linear-gradient(135deg, #10243a, #153252);
-      color: #fff;
-      border-radius: 20px;
-      padding: 36px;
+    /* ================= CONTACT BENTO ================= */
+    .contact-bento {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-      gap: 28px;
-      align-items: start;
-      box-shadow: var(--shadow-hover);
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 16px;
     }
-    .contact h2 { font-size: clamp(24px, 4vw, 30px); margin: 0 0 10px; font-weight: 800; }
-    .contact p { color: #d7e1ea; margin: 0; font-size: 15px; }
-    .contact-details { margin-top: 20px; display: grid; gap: 12px; font-size: 14px; }
-    .contact-item { display: flex; gap: 10px; align-items: flex-start; color: #e7eef5; word-break: break-word; }
-    .contact-item a { text-decoration: none; border-bottom: 1.5px dotted rgba(255, 255, 255, 0.3); transition: var(--transition); }
-    .contact-item a:hover { color: var(--gold); border-bottom-color: var(--gold); }
-    .contact-actions {
+    .contact-info-card { padding: 32px; }
+    .contact-info-card h2 { font-size: clamp(22px, 3vw, 26px); margin: 0 0 8px; font-weight: 800; color: var(--ink); }
+    .contact-info-card p { color: var(--muted); margin: 0; font-size: 14.5px; }
+    .contact-details { margin-top: 22px; display: grid; gap: 12px; font-size: 14px; }
+    .contact-item { display: flex; gap: 10px; align-items: flex-start; color: var(--ink); }
+    .contact-item a { text-decoration: none; color: var(--primary); font-weight: 600; }
+    .contact-item a:hover { text-decoration: underline; }
+
+    .contact-actions-card {
+      background: var(--primary);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 28px;
       display: flex;
       flex-direction: column;
+      justify-content: center;
       gap: 12px;
-      background: #183350;
-      padding: 22px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .contact-actions h3 { margin: 0 0 4px; font-size: 18px; color: #fff; }
-    .contact-actions p { font-size: 13.5px; color: #c9d7e6; margin: 0 0 6px; }
-    .contact .btn { text-align: center; width: 100%; }
+    .contact-actions-card h3 { margin: 0; font-size: 18px; font-weight: 800; }
+    .contact-actions-card p { margin: 0 0 6px; font-size: 13.5px; color: #DBEAFE; }
+    .btn-white { background: #fff; color: var(--primary); }
+    .btn-white:hover { background: #F1F5F9; }
+    .btn-glass-light { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-glass-light:hover { background: rgba(255,255,255,0.2); }
 
+    /* ================= DISCLAIMER & FOOTER ================= */
     .disclaimer {
       font-size: 12.5px;
       color: var(--muted);
-      background: #fff;
-      border: 1px solid #eef2f6;
-      border-radius: 12px;
-      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
       line-height: 1.65;
     }
     .disclaimer-link {
       display: inline-block;
       margin-top: 8px;
-      color: var(--blue);
+      color: var(--primary);
       font-weight: 700;
       text-decoration: underline;
       cursor: pointer;
@@ -946,55 +824,44 @@
       border: none;
       padding: 0;
       font-size: 12.5px;
+      font-family: inherit;
     }
     footer {
-      background: #0b1a2a;
-      color: #c9d5df;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
       text-align: center;
-      padding: 30px 16px;
-      font-size: 13px;
+      padding: 28px 16px;
+      font-size: 12.5px;
       line-height: 1.8;
-      width: 100%;
     }
-    footer a { color: #e2eaf1; text-decoration: none; transition: var(--transition); }
-    footer a:hover { color: var(--gold); }
+    footer a { color: var(--ink); font-weight: 600; text-decoration: none; }
+    footer a:hover { color: var(--primary); }
 
-    @media(max-width: 900px) {
-      .calc-grid { grid-template-columns: minmax(0, 1fr); }
+    /* ================= RESPONSIVE ================= */
+    @media(max-width: 960px) {
+      .hero-bento, .calc-grid, .contact-bento { grid-template-columns: minmax(0, 1fr); }
       .cb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media(max-width: 760px) {
-      .topbar { justify-content: center; text-align: center; padding: 10px 12px; }
+      .topbar-inner { justify-content: center; text-align: center; }
       .topbar-links { justify-content: center; gap: 10px; }
-      nav .navlinks { display: none; }
+      .navlinks { display: none; }
       .mobile-jump-bar { display: flex; }
-      header { padding: 16px 16px 68px; }
-      .hero { grid-template-columns: minmax(0, 1fr); margin-top: 24px; gap: 22px; }
-      .hero-media-wrapper { transform: none; max-width: 100%; margin: 0 auto; }
-      .actions .btn { width: 100%; }
-      main { padding: 0 12px 45px; margin-top: -32px; }
+      main { padding: 16px 14px 48px; }
+      .hero-main-card { padding: 24px 20px; }
       .highlight-strip, .grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .contact { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; }
-      .calc-wrapper { padding: 16px 14px; border-radius: 16px; }
-      .calc-inputs { padding: 16px 14px; }
-      .calc-cta .btn, .cb-actions .btn { width: 100%; }
+      .actions .btn, .calc-cta .btn, .cb-actions .btn { width: 100%; }
     }
     @media(max-width: 480px) {
-      .highlight-strip, .grid, .steps, .kpi-grid, .form-row, .cb-grid { grid-template-columns: minmax(0, 1fr); }
-      .service, .step { padding: 20px 16px; }
+      .highlight-strip, .grid, .steps, .kpi-grid, .form-row, .cb-grid, .hero-stats-row { grid-template-columns: minmax(0, 1fr); }
       .tips-list li { flex-direction: column; align-items: flex-start; }
-      .tip-apply-btn { width: 100%; text-align: center; padding: 7px 12px; }
-      .modal-backdrop { padding: 12px; }
-      .modal-card { max-height: 88dvh; border-radius: 14px; }
-      .modal-header { padding: 13px 16px; }
-      .modal-header h3 { font-size: 15px; }
-      .modal-body { padding: 14px 16px; font-size: 13px; }
-      .modal-footer { padding: 10px 16px 14px; }
+      .tip-apply-btn { width: 100%; padding: 7px 12px; }
     }
   </style>
 </head>
-<body class="fade-in-section">
+<body>
 
   <!-- ================= FEE & SERVICE DISCLOSURE POPUP MODAL ================= -->
   <div id="disclosureModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1017,24 +884,28 @@
         <p class="modal-note" data-i18n="mod_note">RAJ CONSULTANCY acts strictly as an independent loan and insurance facilitator; final sanction, interest rates, and policy issuance remain at the sole discretion of the respective bank, NBFC, or insurer.</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-gold" onclick="closeDisclosureModal()" data-i18n="mod_btn">I Understand &amp; Continue</button>
+        <button type="button" class="btn btn-primary" onclick="closeDisclosureModal()" data-i18n="mod_btn">I Understand &amp; Continue</button>
       </div>
     </div>
   </div>
 
+  <!-- ================= TOP BAR ================= -->
   <div class="topbar">
-    <span data-i18n="topbar_info">Loan &amp; Insurance Assistance • Mon–Sat: 11:00 AM – 7:00 PM</span>
-    <div class="topbar-links">
-      <a href="tel:+919702728095" data-i18n="topbar_call">Call: +91 97027 28095</a>
-      <a href="https://wa.me/919702728095" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a>
-      <button id="langToggle" class="lang-btn" onclick="toggleLanguage()" aria-label="Switch Language">🌐 Change language to Hindi</button>
+    <div class="topbar-inner">
+      <span data-i18n="topbar_info">Loan &amp; Insurance Assistance • Mon–Sat: 11:00 AM – 7:00 PM</span>
+      <div class="topbar-links">
+        <a href="tel:+919702728095" data-i18n="topbar_call">Call: +91 97027 28095</a>
+        <a href="https://wa.me/919702728095" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a>
+        <button id="langToggle" class="lang-btn" onclick="toggleLanguage()" aria-label="Switch Language">🌐 Change language to Hindi</button>
+      </div>
     </div>
   </div>
 
+  <!-- ================= STICKY HEADER ================= -->
   <header>
     <nav>
-      <div class="brand">RAJ CONSULTANCY<small data-i18n="brand_sub">LOANS &amp; INSURANCE</small></div>
+      <a href="#" class="brand">RAJ CONSULTANCY<small data-i18n="brand_sub">LOANS &amp; INSURANCE</small></a>
       <div class="navlinks">
         <a href="#calculator" data-i18n="nav_calc">EMI Calculator</a>
         <a href="#services" data-i18n="nav_services">Loans</a>
@@ -1043,8 +914,6 @@
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </div>
     </nav>
-
-    <!-- Compact Mobile Quick-Jump Strip -->
     <div class="mobile-jump-bar" aria-label="Quick Navigation">
       <a href="#calculator" data-i18n="nav_calc">EMI Calculator</a>
       <a href="#services" data-i18n="nav_services">Loans</a>
@@ -1052,33 +921,46 @@
       <a href="#callback" data-i18n="nav_callback">Callback</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
     </div>
-
-    <div class="hero">
-      <div class="hero-media-wrapper">
-        <img src="image_12.png" alt="Indian family welcoming their new home with RAJ CONSULTANCY" width="600" height="400">
-      </div>
-      <div class="hero-copy">
-        <div class="eyebrow" data-i18n="hero_eyebrow">Loans • Health, Motor &amp; Life Insurance</div>
-        <h1 data-i18n="hero_title">Getting a loan &amp; insurance cover is simpler now.</h1>
-        <p class="hero-sub-sky" data-i18n="hero_desc">Free Eligibility Check, Smart EMI Prepayment Calculator &amp; Zero-Commission Health, Motor &amp; Life Insurance Guidance.</p>
-
-        <div class="hero-consult-box">
-          <label for="heroPhoneInput" class="hero-consult-label" data-i18n="hero_consult_lbl">Get a free consultation</label>
-          <form class="hero-phone-form" onsubmit="submitHeroConsult(event)">
-            <input type="tel" id="heroPhoneInput" required placeholder="Your Phone Number" data-i18n-placeholder="hero_phone_ph" pattern="[0-9+\s-]{10,15}">
-            <button type="submit" class="hero-phone-submit" aria-label="Request Consultation">→</button>
-          </form>
-        </div>
-
-        <div class="actions">
-          <a class="btn btn-gold" href="#calculator" data-i18n="btn_calc">Calculate EMI &amp; Savings</a>
-          <a class="btn btn-outline" href="https://wa.me/919702728095?text=Hello%20RAJ%20CONSULTANCY%2C%20I%20need%20assistance%20with%20a%20loan%20or%20insurance." target="_blank" rel="noopener" data-i18n="btn_wa">Enquire on WhatsApp</a>
-        </div>
-      </div>
-    </div>
   </header>
 
   <main>
+    <!-- ================= HERO BENTO GRID ================= -->
+    <div class="hero-bento">
+      <div class="hero-main-card">
+        <div class="eyebrow" data-i18n="hero_eyebrow">Loans • Health, Motor &amp; Life Insurance</div>
+        <h1 data-i18n="hero_title">Getting a loan &amp; insurance cover is simpler now.</h1>
+        <p class="hero-desc" data-i18n="hero_desc">Free Eligibility Check, Smart EMI Prepayment Calculator &amp; Zero-Commission Health, Motor &amp; Life Insurance Guidance.</p>
+
+        <label for="heroPhoneInput" class="hero-consult-label" data-i18n="hero_consult_lbl">Get a free consultation</label>
+        <form class="hero-phone-form" onsubmit="submitHeroConsult(event)">
+          <input type="tel" id="heroPhoneInput" required placeholder="Your Phone Number" data-i18n-placeholder="hero_phone_ph" pattern="[0-9+\s-]{10,15}">
+          <button type="submit" class="hero-phone-submit" aria-label="Request Consultation">→</button>
+        </form>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="#calculator" data-i18n="btn_calc">Calculate EMI &amp; Savings</a>
+          <a class="btn btn-secondary" href="https://wa.me/919702728095?text=Hello%20RAJ%20CONSULTANCY%2C%20I%20need%20assistance%20with%20a%20loan%20or%20insurance." target="_blank" rel="noopener" data-i18n="btn_wa">Enquire on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="hero-side-stack">
+        <div class="hero-media-card">
+          <img src="image_12.png" alt="Indian family welcoming their new home with RAJ CONSULTANCY" width="600" height="400">
+        </div>
+        <div class="hero-stats-row">
+          <div class="mini-stat">
+            <strong>1% – 2%</strong>
+            <span>Loan Fee on Disbursement</span>
+          </div>
+          <div class="mini-stat green">
+            <strong>₹0 Fee</strong>
+            <span>Insurance Client Commission</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PROCESS STRIP ================= -->
     <div class="highlight-strip">
       <div class="highlight-item">
         <div class="highlight-icon">1</div>
@@ -1105,185 +987,183 @@
         <p data-i18n="calc_sub">Calculate your monthly EMI and explore optional ways to save interest</p>
       </div>
 
-      <div class="calc-wrapper">
-        <div class="calc-grid">
-          <!-- LEFT COLUMN: INPUTS -->
-          <div class="calc-inputs">
-            <h3 data-i18n="calc_inp_hdr">Basic Loan Details</h3>
+      <div class="calc-grid">
+        <!-- LEFT COLUMN: INPUTS -->
+        <div class="bento-card calc-inputs">
+          <h3 data-i18n="calc_inp_hdr">Basic Loan Details</h3>
 
+          <div class="form-group">
+            <label><span data-i18n="lbl_amount">Loan Amount (₹)</span> <span class="val-badge tabular" id="disp_amount">₹50,00,000</span></label>
+            <input type="number" id="loanAmount" class="tabular" value="5000000" min="50000" max="100000000" step="50000">
+            <input type="range" id="loanAmountRange" value="5000000" min="100000" max="30000000" step="100000">
+          </div>
+
+          <div class="form-row">
             <div class="form-group">
-              <label><span data-i18n="lbl_amount">Loan Amount (₹)</span> <span class="val-badge" id="disp_amount">₹50,00,000</span></label>
-              <input type="number" id="loanAmount" value="5000000" min="50000" max="100000000" step="50000">
-              <input type="range" id="loanAmountRange" value="5000000" min="100000" max="30000000" step="100000">
+              <label><span data-i18n="lbl_rate">Interest Rate (% p.a.)</span></label>
+              <input type="number" id="interestRate" class="tabular" value="8.5" min="1" max="30" step="0.1">
+            </div>
+            <div class="form-group">
+              <label><span data-i18n="lbl_tenure">Tenure (Years)</span></label>
+              <input type="number" id="loanTenure" class="tabular" value="20" min="1" max="30" step="1">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label><span data-i18n="lbl_start_m">Start Month</span></label>
+              <select id="startMonth">
+                <option value="1" selected>January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label><span data-i18n="lbl_start_y">Start Year</span></label>
+              <input type="number" id="startYear" class="tabular" value="2026" min="2020" max="2045" step="1">
+            </div>
+          </div>
+
+          <!-- OPTIONAL PREPAYMENT & EXTRA EMI SECTION -->
+          <div class="opt-in-box">
+            <div class="opt-in-header" data-i18n="opt_hdr">⚡ Optional: Pay Extra EMI or Lump Sum</div>
+
+            <div class="toggle-row">
+              <label>
+                <input type="checkbox" id="chkExtraEmi">
+                <span data-i18n="chk_extra_emi">Pay Extra Monthly EMI (₹)</span>
+              </label>
+            </div>
+            <div id="panelExtraEmi" class="opt-panel hidden">
+              <div class="form-group" style="margin-bottom:0">
+                <label><span data-i18n="lbl_extra_emi">Extra EMI Amount per Month (₹)</span></label>
+                <input type="number" id="extraMonthlyEmi" class="tabular" placeholder="e.g. 5000" min="0" max="10000000" step="500">
+              </div>
             </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label><span data-i18n="lbl_rate">Interest Rate (% p.a.)</span></label>
-                <input type="number" id="interestRate" value="8.5" min="1" max="30" step="0.1">
-              </div>
-              <div class="form-group">
-                <label><span data-i18n="lbl_tenure">Tenure (Years)</span></label>
-                <input type="number" id="loanTenure" value="20" min="1" max="30" step="1">
+            <div class="toggle-row">
+              <label>
+                <input type="checkbox" id="chkStepUp">
+                <span data-i18n="chk_stepup">Increase EMI Every Year (%)</span>
+              </label>
+            </div>
+            <div id="panelStepUp" class="opt-panel hidden">
+              <div class="form-group" style="margin-bottom:0">
+                <label><span data-i18n="lbl_stepup">Annual EMI Increase (%)</span></label>
+                <input type="number" id="emiStepUp" class="tabular" placeholder="e.g. 10" min="0" max="50" step="1">
               </div>
             </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label><span data-i18n="lbl_start_m">Start Month</span></label>
-                <select id="startMonth">
-                  <option value="1" selected>January</option>
-                  <option value="2">February</option>
-                  <option value="3">March</option>
-                  <option value="4">April</option>
-                  <option value="5">May</option>
-                  <option value="6">June</option>
-                  <option value="7">July</option>
-                  <option value="8">August</option>
-                  <option value="9">September</option>
-                  <option value="10">October</option>
-                  <option value="11">November</option>
-                  <option value="12">December</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label><span data-i18n="lbl_start_y">Start Year</span></label>
-                <input type="number" id="startYear" value="2026" min="2020" max="2045" step="1">
-              </div>
+            <div class="toggle-row">
+              <label>
+                <input type="checkbox" id="chkLumpSum">
+                <span data-i18n="chk_lump">Make Annual Lump Sum Prepayment (₹)</span>
+              </label>
             </div>
-
-            <!-- OPTIONAL PREPAYMENT & EXTRA EMI SECTION (BLANK BY DEFAULT) -->
-            <div class="opt-in-box">
-              <div class="opt-in-header" data-i18n="opt_hdr">⚡ Optional: Pay Extra EMI or Lump Sum</div>
-
-              <div class="toggle-row">
-                <label>
-                  <input type="checkbox" id="chkExtraEmi">
-                  <span data-i18n="chk_extra_emi">Pay Extra Monthly EMI (₹)</span>
-                </label>
+            <div id="panelLumpSum" class="opt-panel hidden">
+              <div class="form-group">
+                <label><span data-i18n="lbl_lump">Annual Lump Sum Amount (₹)</span></label>
+                <input type="number" id="lumpSum" class="tabular" placeholder="e.g. 100000" min="0" max="50000000" step="10000">
               </div>
-              <div id="panelExtraEmi" class="opt-panel hidden">
+              <div class="form-row">
                 <div class="form-group" style="margin-bottom:0">
-                  <label><span data-i18n="lbl_extra_emi">Extra EMI Amount per Month (₹)</span></label>
-                  <input type="number" id="extraMonthlyEmi" placeholder="e.g. 5000" min="0" max="10000000" step="500">
+                  <label><span data-i18n="lbl_lump_m">Payment Month</span></label>
+                  <select id="lumpMonth">
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12" selected>December</option>
+                  </select>
                 </div>
-              </div>
-
-              <div class="toggle-row">
-                <label>
-                  <input type="checkbox" id="chkStepUp">
-                  <span data-i18n="chk_stepup">Increase EMI Every Year (%)</span>
-                </label>
-              </div>
-              <div id="panelStepUp" class="opt-panel hidden">
                 <div class="form-group" style="margin-bottom:0">
-                  <label><span data-i18n="lbl_stepup">Annual EMI Increase (%)</span></label>
-                  <input type="number" id="emiStepUp" placeholder="e.g. 10" min="0" max="50" step="1">
-                </div>
-              </div>
-
-              <div class="toggle-row">
-                <label>
-                  <input type="checkbox" id="chkLumpSum">
-                  <span data-i18n="chk_lump">Make Annual Lump Sum Prepayment (₹)</span>
-                </label>
-              </div>
-              <div id="panelLumpSum" class="opt-panel hidden">
-                <div class="form-group">
-                  <label><span data-i18n="lbl_lump">Annual Lump Sum Amount (₹)</span></label>
-                  <input type="number" id="lumpSum" placeholder="e.g. 100000" min="0" max="50000000" step="10000">
-                </div>
-                <div class="form-row">
-                  <div class="form-group" style="margin-bottom:0">
-                    <label><span data-i18n="lbl_lump_m">Payment Month</span></label>
-                    <select id="lumpMonth">
-                      <option value="1">January</option>
-                      <option value="2">February</option>
-                      <option value="3">March</option>
-                      <option value="4">April</option>
-                      <option value="5">May</option>
-                      <option value="6">June</option>
-                      <option value="7">July</option>
-                      <option value="8">August</option>
-                      <option value="9">September</option>
-                      <option value="10">October</option>
-                      <option value="11">November</option>
-                      <option value="12" selected>December</option>
-                    </select>
-                  </div>
-                  <div class="form-group" style="margin-bottom:0">
-                    <label><span data-i18n="lbl_treat">Prepayment Option</span></label>
-                    <select id="prepayOption">
-                      <option value="tenure" selected>Option 1: Reduce Tenure</option>
-                      <option value="emi">Option 2: Reduce EMI</option>
-                    </select>
-                  </div>
+                  <label><span data-i18n="lbl_treat">Prepayment Option</span></label>
+                  <select id="prepayOption">
+                    <option value="tenure" selected>Option 1: Reduce Tenure</option>
+                    <option value="emi">Option 2: Reduce EMI</option>
+                  </select>
                 </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- RIGHT COLUMN: KPI CARDS, SMART TIPS, COMPARISON TABLE & CHART -->
-          <div class="calc-results">
-            <div class="kpi-grid">
-              <div class="kpi-card">
-                <small data-i18n="kpi_emi">Standard Monthly EMI</small>
-                <strong id="kpiStdEmi">₹43,391</strong>
-              </div>
-              <div class="kpi-card">
-                <small data-i18n="kpi_std_int">Normal Total Interest</small>
-                <strong id="kpiStdInt">₹54,13,879</strong>
-              </div>
-              <div class="kpi-card highlight">
-                <small data-i18n="kpi_your_int">Your Plan Interest</small>
-                <strong id="kpiYourInt">₹54,13,879</strong>
-              </div>
-              <div class="kpi-card highlight">
-                <small data-i18n="kpi_saved_int">Interest Saved</small>
-                <strong id="kpiSavedInt">₹0</strong>
-              </div>
-              <div class="kpi-card highlight">
-                <small data-i18n="kpi_saved_mos">Tenure Saved</small>
-                <strong id="kpiSavedMos">0 Mos (0.0 Yrs)</strong>
-              </div>
-              <div class="kpi-card">
-                <small data-i18n="kpi_close_dt">Loan Closure Date</small>
-                <strong id="kpiCloseDt">Dec 2045</strong>
-              </div>
+        <!-- RIGHT COLUMN: KPI CARDS, SMART TIPS, TABLE & CHART -->
+        <div class="calc-results">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <small data-i18n="kpi_emi">Standard Monthly EMI</small>
+              <strong id="kpiStdEmi" class="tabular">₹43,391</strong>
             </div>
+            <div class="kpi-card">
+              <small data-i18n="kpi_std_int">Normal Total Interest</small>
+              <strong id="kpiStdInt" class="tabular">₹54,13,879</strong>
+            </div>
+            <div class="kpi-card highlight">
+              <small data-i18n="kpi_your_int">Your Plan Interest</small>
+              <strong id="kpiYourInt" class="tabular">₹54,13,879</strong>
+            </div>
+            <div class="kpi-card highlight">
+              <small data-i18n="kpi_saved_int">Interest Saved</small>
+              <strong id="kpiSavedInt" class="tabular">₹0</strong>
+            </div>
+            <div class="kpi-card highlight">
+              <small data-i18n="kpi_saved_mos">Tenure Saved</small>
+              <strong id="kpiSavedMos" class="tabular">0 Mos (0.0 Yrs)</strong>
+            </div>
+            <div class="kpi-card">
+              <small data-i18n="kpi_close_dt">Loan Closure Date</small>
+              <strong id="kpiCloseDt" class="tabular">Dec 2045</strong>
+            </div>
+          </div>
 
-            <div class="tips-box">
-              <h4 data-i18n="tips_hdr">💡 Smart Interest-Saving Tips for Your Loan</h4>
-              <ul class="tips-list" id="smartTipsList"></ul>
-            </div>
+          <div class="tips-box">
+            <h4 data-i18n="tips_hdr">💡 Smart Interest-Saving Tips for Your Loan</h4>
+            <ul class="tips-list" id="smartTipsList"></ul>
+          </div>
 
-            <div class="table-responsive">
-              <table class="comp-table">
-                <thead>
-                  <tr>
-                    <th data-i18n="th_scen">Strategy / Scenario</th>
-                    <th data-i18n="th_ten">Tenure</th>
-                    <th data-i18n="th_close">Closure</th>
-                    <th data-i18n="th_int">Total Interest</th>
-                    <th data-i18n="th_save">Interest Saved</th>
-                  </tr>
-                </thead>
-                <tbody id="scenarioTableBody"></tbody>
-              </table>
-            </div>
+          <div class="table-responsive">
+            <table class="comp-table tabular">
+              <thead>
+                <tr>
+                  <th data-i18n="th_scen">Strategy / Scenario</th>
+                  <th data-i18n="th_ten">Tenure</th>
+                  <th data-i18n="th_close">Closure</th>
+                  <th data-i18n="th_int">Total Interest</th>
+                  <th data-i18n="th_save">Interest Saved</th>
+                </tr>
+              </thead>
+              <tbody id="scenarioTableBody"></tbody>
+            </table>
+          </div>
 
-            <div class="chart-card">
-              <div class="chart-header">
-                <h4 data-i18n="chart_title">Outstanding Loan Balance Trend</h4>
-                <div class="chart-legend" id="chartLegend"></div>
-              </div>
-              <svg id="balanceChart" viewBox="0 0 600 220" preserveAspectRatio="none"></svg>
+          <div class="chart-card">
+            <div class="chart-header">
+              <h4 data-i18n="chart_title">Outstanding Loan Balance Trend</h4>
+              <div class="chart-legend" id="chartLegend"></div>
             </div>
+            <svg id="balanceChart" viewBox="0 0 600 220" preserveAspectRatio="none"></svg>
+          </div>
 
-            <div class="calc-cta">
-              <span data-i18n="calc_cta_txt">Want to discuss this loan plan with our advisor?</span>
-              <a id="waCalcLink" class="btn btn-gold" href="https://wa.me/919702728095" target="_blank" rel="noopener" data-i18n="calc_cta_btn">Share Plan on WhatsApp</a>
-            </div>
+          <div class="calc-cta">
+            <span data-i18n="calc_cta_txt">Want to discuss this loan plan with our advisor?</span>
+            <a id="waCalcLink" class="btn btn-primary" href="https://wa.me/919702728095" target="_blank" rel="noopener" data-i18n="calc_cta_btn">Share Plan on WhatsApp</a>
           </div>
         </div>
       </div>
@@ -1296,32 +1176,32 @@
         <p data-i18n="srv_sub">Support for common borrowing requirements (1%–2% fee on disbursed amount)</p>
       </div>
       <div class="grid">
-        <article class="service">
+        <article class="bento-card service">
           <div class="symbol">🏠</div>
           <h3 data-i18n="s1_title">Home Loan</h3>
           <p data-i18n="s1_desc">Assistance with home-loan enquiries, documentation and application coordination.</p>
         </article>
-        <article class="service">
+        <article class="bento-card service">
           <div class="symbol">👤</div>
           <h3 data-i18n="s2_title">Personal Loan</h3>
           <p data-i18n="s2_desc">Understand available options and the documents generally required for an application.</p>
         </article>
-        <article class="service">
+        <article class="bento-card service">
           <div class="symbol">🏢</div>
           <h3 data-i18n="s3_title">Business Loan</h3>
           <p data-i18n="s3_desc">Guidance for business-funding enquiries, subject to lender criteria.</p>
         </article>
-        <article class="service">
+        <article class="bento-card service">
           <div class="symbol">🏡</div>
           <h3 data-i18n="s4_title">Loan Against Property</h3>
           <p data-i18n="s4_desc">Application assistance for eligible property owners exploring secured finance.</p>
         </article>
-        <article class="service">
+        <article class="bento-card service">
           <div class="symbol">🔄</div>
           <h3 data-i18n="s5_title">Balance Transfer</h3>
           <p data-i18n="s5_desc">Help reviewing a possible home-loan balance transfer and the required paperwork.</p>
         </article>
-        <article class="service">
+        <article class="bento-card service">
           <div class="symbol">📋</div>
           <h3 data-i18n="s6_title">Documentation Support</h3>
           <p data-i18n="s6_desc">Understand the typical documents and steps involved in a loan application.</p>
@@ -1336,19 +1216,19 @@
         <p data-i18n="ins_sub">Compare policies and protect your family &amp; assets with zero client commission</p>
       </div>
       <div class="grid">
-        <article class="service">
+        <article class="bento-card service">
           <div class="symbol">🏥</div>
           <h3 data-i18n="i1_title">Health Insurance</h3>
           <p data-i18n="i1_desc">Individual, family floater, and senior citizen medical cover options to safeguard against hospitalization expenses.</p>
           <span class="ins-tag" data-i18n="ins_zero_badge">✓ Zero Client Commission</span>
         </article>
-        <article class="service">
+        <article class="bento-card service">
           <div class="symbol">🚗</div>
           <h3 data-i18n="i2_title">Motor Insurance</h3>
           <p data-i18n="i2_desc">Comprehensive and third-party car &amp; two-wheeler policies, renewals, and add-on cover guidance.</p>
           <span class="ins-tag" data-i18n="ins_zero_badge">✓ Zero Client Commission</span>
         </article>
-        <article class="service">
+        <article class="bento-card service">
           <div class="symbol">🛡️</div>
           <h3 data-i18n="i3_title">Life Insurance</h3>
           <p data-i18n="i3_desc">Pure term protection and savings-linked life cover plans tailored to your family's long-term security.</p>
@@ -1357,7 +1237,7 @@
       </div>
 
       <!-- ================= QUICK CALLBACK & QUOTE REQUEST FORM ================= -->
-      <div class="callback-card" id="callback">
+      <div class="bento-card callback-card" id="callback">
         <h3 data-i18n="cb_title">📞 Request a Free Callback or Insurance / Loan Quote</h3>
         <p data-i18n="cb_sub">Leave your details below and we will reach out during working hours (11:00 AM – 7:00 PM).</p>
         <form onsubmit="submitCallbackForm(event)">
@@ -1389,8 +1269,8 @@
             </div>
           </div>
           <div class="cb-actions">
-            <button type="submit" class="btn btn-gold" data-i18n="cb_btn_wa">Send Callback via WhatsApp</button>
-            <button type="button" class="btn btn-navy" onclick="sendCallbackEmail()" data-i18n="cb_btn_email">Send via Email</button>
+            <button type="submit" class="btn btn-primary" data-i18n="cb_btn_wa">Send Callback via WhatsApp</button>
+            <button type="button" class="btn btn-secondary" onclick="sendCallbackEmail()" data-i18n="cb_btn_email">Send via Email</button>
             <span id="cbStatus" class="cb-status"></span>
           </div>
         </form>
@@ -1399,7 +1279,7 @@
 
     <!-- ================= LENDER & INSURER NETWORK STRIP ================= -->
     <section aria-label="Supported Institutions">
-      <div class="partners-strip">
+      <div class="bento-card partners-strip">
         <h4 data-i18n="net_title">Application Coordination Across Leading Banks, NBFCs &amp; Insurers</h4>
         <div class="partner-pills">
           <span class="partner-pill" data-i18n="net_1">Public &amp; Private Sector Banks</span>
@@ -1412,28 +1292,29 @@
       </div>
     </section>
 
+    <!-- ================= HOW IT WORKS ================= -->
     <section id="process">
       <div class="section-title">
         <h2 data-i18n="proc_title">How it works</h2>
         <p data-i18n="proc_sub">A straightforward enquiry and application-support process</p>
       </div>
       <div class="steps">
-        <div class="step">
+        <div class="bento-card step">
           <strong data-i18n="st1_num">STEP 01</strong>
           <h3 data-i18n="st1_title">Share requirement</h3>
           <p data-i18n="st1_desc">Tell us the loan or insurance cover and approximate amount you are considering.</p>
         </div>
-        <div class="step">
+        <div class="bento-card step">
           <strong data-i18n="st2_num">STEP 02</strong>
           <h3 data-i18n="st2_title">Initial discussion</h3>
           <p data-i18n="st2_desc">Discuss your profile, broad eligibility factors, policy features and document checklist.</p>
         </div>
-        <div class="step">
+        <div class="bento-card step">
           <strong data-i18n="st3_num">STEP 03</strong>
           <h3 data-i18n="st3_title">Application support</h3>
           <p data-i18n="st3_desc">If you choose to proceed, application coordination is arranged through the relevant lender or insurer.</p>
         </div>
-        <div class="step">
+        <div class="bento-card step">
           <strong data-i18n="st4_num">STEP 04</strong>
           <h3 data-i18n="st4_title">Approval &amp; issuance</h3>
           <p data-i18n="st4_desc">The lender or insurer independently reviews and finalizes approval, rate, terms, and policy issuance.</p>
@@ -1441,9 +1322,10 @@
       </div>
     </section>
 
-    <section>
-      <div class="contact" id="contact">
-        <div>
+    <!-- ================= CONTACT BENTO ================= -->
+    <section id="contact">
+      <div class="contact-bento">
+        <div class="bento-card contact-info-card">
           <h2 data-i18n="cnt_title">Have a loan or insurance question?</h2>
           <p data-i18n="cnt_sub">Contact RAJ CONSULTANCY for an initial discussion or visit our office.</p>
           <div class="contact-details">
@@ -1453,12 +1335,12 @@
             <div class="contact-item"><span>🕒</span><span><strong data-i18n="cnt_hrs_lbl">Working Hours:</strong> <span data-i18n="cnt_hrs_val">Monday to Saturday, 11:00 AM – 7:00 PM (Sunday Closed)</span></span></div>
           </div>
         </div>
-        <div class="contact-actions">
+        <div class="contact-actions-card">
           <h3 data-i18n="act_title">Connect with us</h3>
           <p data-i18n="act_sub">Reach out directly during working hours for assistance.</p>
-          <a class="btn btn-gold" href="https://wa.me/919702728095?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20loan%20or%20insurance%20requirement." target="_blank" rel="noopener" data-i18n="act_wa">Chat on WhatsApp</a>
-          <a class="btn btn-outline" href="tel:+919702728095" data-i18n="act_call">Call Now</a>
-          <a class="btn btn-outline" href="mailto:rajconsultants23@gmail.com?subject=Loan%20%26%20Insurance%20Enquiry%20-%20RAJ%20CONSULTANCY" data-i18n="act_email">Send Email</a>
+          <a class="btn btn-white" href="https://wa.me/919702728095?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20loan%20or%20insurance%20requirement." target="_blank" rel="noopener" data-i18n="act_wa">Chat on WhatsApp</a>
+          <a class="btn btn-glass-light" href="tel:+919702728095" data-i18n="act_call">Call Now</a>
+          <a class="btn btn-glass-light" href="mailto:rajconsultants23@gmail.com?subject=Loan%20%26%20Insurance%20Enquiry%20-%20RAJ%20CONSULTANCY" data-i18n="act_email">Send Email</a>
         </div>
       </div>
     </section>
@@ -1479,7 +1361,6 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Popup Modal Controls
     function closeDisclosureModal() {
       document.getElementById('disclosureModal').classList.add('hidden');
       document.documentElement.style.overflow = '';
@@ -1494,7 +1375,6 @@
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
 
-    // Hero Quick Consultation Phone Handler
     function submitHeroConsult(e) {
       e.preventDefault();
       const phone = document.getElementById('heroPhoneInput').value.trim();
@@ -1505,7 +1385,6 @@
       window.open(`https://wa.me/919702728095?text=${msg}`, '_blank', 'noopener');
     }
 
-    // Callback / Quote Form Handlers
     function submitCallbackForm(e) {
       e.preventDefault();
       const name = document.getElementById('cbName').value.trim();
@@ -1515,15 +1394,11 @@
       if (!name || !phone) return;
 
       const msg = encodeURIComponent(
-        `Hello RAJ CONSULTANCY, please call me back:
-` +
-        `• Name: ${name}
-` +
-        `• Phone: ${phone}
-` +
-        `• Service: ${service}
-` +
-        (notes ? `• Details: ${notes}` : ``)
+        `Hello RAJ CONSULTANCY, please call me back:\n` +
+        `• Name: ${name}\n` +
+        `• Phone: ${phone}\n` +
+        `• Service: ${service}` +
+        (notes ? `\n• Details: ${notes}` : ``)
       );
       window.open(`https://wa.me/919702728095?text=${msg}`, '_blank', 'noopener');
       const statusEl = document.getElementById('cbStatus');
@@ -1539,19 +1414,8 @@
 
       const subj = encodeURIComponent(`Callback Request: ${service} - ${name}`);
       const body = encodeURIComponent(
-        `Hello RAJ CONSULTANCY,
-
-Please call me back regarding:
-` +
-        `Name: ${name}
-` +
-        `Mobile: ${phone}
-` +
-        `Service Required: ${service}
-` +
-        `Additional Details: ${notes}
-
-Thank you.`
+        `Hello RAJ CONSULTANCY,\n\nPlease call me back regarding:\n` +
+        `Name: ${name}\nMobile: ${phone}\nService Required: ${service}\nAdditional Details: ${notes}\n\nThank you.`
       );
       window.location.href = `mailto:rajconsultants23@gmail.com?subject=${subj}&body=${body}`;
     }
@@ -1564,9 +1428,7 @@ Thank you.`
     const monthNamesShort = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     function formatMonthYear(startYear, startMonth, monthsElapsed) {
       const totalMonths = (startYear * 12 + (startMonth - 1)) + Math.max(0, monthsElapsed - 1);
-      const y = Math.floor(totalMonths / 12);
-      const m = totalMonths % 12;
-      return monthNamesShort[m] + " " + y;
+      return monthNamesShort[totalMonths % 12] + " " + Math.floor(totalMonths / 12);
     }
 
     function simulateScenario(P, annualRate, tenureYears, startMonth, startYear, extraEmiAmt, stepUpPct, lumpSumAmt, lumpMonth, prepayOption) {
@@ -1574,21 +1436,13 @@ Thank you.`
       const n = tenureYears * 12;
       const stdEmi = r > 0 ? (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : P / n;
 
-      let balance = P;
-      let currentEmi = stdEmi + extraEmiAmt;
-      let totalInterest = 0;
-      let totalPrincipal = 0;
-      let months = 0;
+      let balance = P, currentEmi = stdEmi + extraEmiAmt, totalInterest = 0, totalPrincipal = 0, months = 0;
       const yearlyBalances = [P];
 
       for (let m = 1; m <= 360; m++) {
         if (balance <= 0.5) break;
         months = m;
-
-        if (m > 1 && (m - 1) % 12 === 0 && stepUpPct > 0) {
-          currentEmi = currentEmi * (1 + stepUpPct / 100);
-        }
-
+        if (m > 1 && (m - 1) % 12 === 0 && stepUpPct > 0) currentEmi *= (1 + stepUpPct / 100);
         const interest = balance * r;
         const scheduledEmi = Math.min(balance + interest, currentEmi);
         const principal = Math.max(0, scheduledEmi - interest);
@@ -1601,22 +1455,15 @@ Thank you.`
           const lumpPaid = Math.min(balance, lumpSumAmt);
           balance -= lumpPaid;
           totalPrincipal += lumpPaid;
-
           if (prepayOption === "emi" && balance > 0.5) {
             const remMonths = Math.max(1, n - m);
             const baseRecalc = r > 0 ? (balance * r * Math.pow(1 + r, remMonths)) / (Math.pow(1 + r, remMonths) - 1) : balance / remMonths;
             currentEmi = baseRecalc + extraEmiAmt;
           }
         }
-
-        if (m % 12 === 0) {
-          yearlyBalances.push(Math.max(0, balance));
-        }
+        if (m % 12 === 0) yearlyBalances.push(Math.max(0, balance));
       }
-
-      while (yearlyBalances.length <= tenureYears) {
-        yearlyBalances.push(0);
-      }
+      while (yearlyBalances.length <= tenureYears) yearlyBalances.push(0);
 
       return {
         stdEmi,
@@ -1652,13 +1499,9 @@ Thank you.`
       const startMonth = parseInt(document.getElementById("startMonth").value) || 1;
       const startYear = parseInt(document.getElementById("startYear").value) || 2026;
 
-      const useExtraEmi = document.getElementById("chkExtraEmi").checked;
-      const useStepUp = document.getElementById("chkStepUp").checked;
-      const useLumpSum = document.getElementById("chkLumpSum").checked;
-
-      const userExtraEmi = useExtraEmi ? Math.max(0, parseFloat(document.getElementById("extraMonthlyEmi").value) || 0) : 0;
-      const userStepUp = useStepUp ? Math.max(0, parseFloat(document.getElementById("emiStepUp").value) || 0) : 0;
-      const userLumpSum = useLumpSum ? Math.max(0, parseFloat(document.getElementById("lumpSum").value) || 0) : 0;
+      const userExtraEmi = document.getElementById("chkExtraEmi").checked ? Math.max(0, parseFloat(document.getElementById("extraMonthlyEmi").value) || 0) : 0;
+      const userStepUp = document.getElementById("chkStepUp").checked ? Math.max(0, parseFloat(document.getElementById("emiStepUp").value) || 0) : 0;
+      const userLumpSum = document.getElementById("chkLumpSum").checked ? Math.max(0, parseFloat(document.getElementById("lumpSum").value) || 0) : 0;
       const lumpMonth = parseInt(document.getElementById("lumpMonth").value) || 12;
       const prepayOption = document.getElementById("prepayOption").value;
 
@@ -1674,13 +1517,7 @@ Thank you.`
       const simExtraOnly = simulateScenario(P, rate, years, startMonth, startYear, userExtraEmi > 0 ? userExtraEmi : tipExtraAmt, 0, 0, lumpMonth, "tenure");
       const simStepOnly = simulateScenario(P, rate, years, startMonth, startYear, 0, userStepUp > 0 ? userStepUp : tipStepPct, 0, lumpMonth, "tenure");
       const simLumpOnly = simulateScenario(P, rate, years, startMonth, startYear, 0, 0, userLumpSum > 0 ? userLumpSum : tipLumpAmt, lumpMonth, prepayOption);
-      const simComboAll = simulateScenario(
-        P, rate, years, startMonth, startYear,
-        userExtraEmi,
-        userStepUp > 0 ? userStepUp : tipStepPct,
-        userLumpSum > 0 ? userLumpSum : tipLumpAmt,
-        lumpMonth, prepayOption
-      );
+      const simComboAll = simulateScenario(P, rate, years, startMonth, startYear, userExtraEmi, userStepUp > 0 ? userStepUp : tipStepPct, userLumpSum > 0 ? userLumpSum : tipLumpAmt, lumpMonth, prepayOption);
 
       const savedInt = Math.max(0, s1.totalInterest - userPlan.totalInterest);
       const savedMos = Math.max(0, s1.months - userPlan.months);
@@ -1690,9 +1527,7 @@ Thank you.`
       document.getElementById("kpiStdInt").textContent = formatINR(s1.totalInterest);
       document.getElementById("kpiYourInt").textContent = formatINR(userPlan.totalInterest);
       document.getElementById("kpiSavedInt").textContent = formatINR(savedInt);
-      document.getElementById("kpiSavedMos").textContent = currentLang === "hi"
-        ? `${savedMos} माह (${savedYrs} वर्ष)`
-        : `${savedMos} Mos (${savedYrs} Yrs)`;
+      document.getElementById("kpiSavedMos").textContent = currentLang === "hi" ? `${savedMos} माह (${savedYrs} वर्ष)` : `${savedMos} Mos (${savedYrs} Yrs)`;
       document.getElementById("kpiCloseDt").textContent = userPlan.closureDate;
 
       const tipsList = document.getElementById("smartTipsList");
@@ -1706,11 +1541,9 @@ Thank you.`
           text: currentLang === "hi"
             ? `यदि आप हर साल EMI में <strong>${tipStepPct}% की वृद्धि</strong> करते हैं, तो आप <strong>${formatINR(saveStep)}</strong> ब्याज और <strong>${(mosStep/12).toFixed(1)} वर्ष</strong> बचा सकते हैं।`
             : `If you increase your EMI by <strong>${tipStepPct}% yearly</strong>, you will save <strong>${formatINR(saveStep)}</strong> in interest and close <strong>${(mosStep/12).toFixed(1)} yrs</strong> early.`,
-          type: "stepUp",
-          val: tipStepPct
+          type: "stepUp", val: tipStepPct
         });
       }
-
       if (userExtraEmi === 0) {
         const saveEx = Math.max(0, s1.totalInterest - simExtraOnly.totalInterest);
         const mosEx = Math.max(0, s1.months - simExtraOnly.months);
@@ -1718,11 +1551,9 @@ Thank you.`
           text: currentLang === "hi"
             ? `यदि आप हर महीने <strong>${formatINR(tipExtraAmt)} अतिरिक्त EMI</strong> देते हैं, तो आप <strong>${formatINR(saveEx)}</strong> ब्याज और <strong>${mosEx} माह</strong> बचा सकते हैं।`
             : `If you pay <strong>${formatINR(tipExtraAmt)} extra EMI</strong> every month, you will save <strong>${formatINR(saveEx)}</strong> in interest and <strong>${mosEx} months</strong>.`,
-          type: "extraEmi",
-          val: tipExtraAmt
+          type: "extraEmi", val: tipExtraAmt
         });
       }
-
       if (userLumpSum === 0) {
         const saveLp = Math.max(0, s1.totalInterest - simLumpOnly.totalInterest);
         const mosLp = Math.max(0, s1.months - simLumpOnly.months);
@@ -1730,8 +1561,7 @@ Thank you.`
           text: currentLang === "hi"
             ? `यदि आप हर साल <strong>${formatINR(tipLumpAmt)} एकमुश्त (Lump Sum)</strong> जमा करते हैं, तो आप <strong>${formatINR(saveLp)}</strong> ब्याज और <strong>${(mosLp/12).toFixed(1)} वर्ष</strong> बचा सकते हैं।`
             : `If you pay <strong>${formatINR(tipLumpAmt)} annual lump sum</strong>, you will save <strong>${formatINR(saveLp)}</strong> in interest and <strong>${(mosLp/12).toFixed(1)} yrs</strong>.`,
-          type: "lumpSum",
-          val: tipLumpAmt
+          type: "lumpSum", val: tipLumpAmt
         });
       }
 
@@ -1744,57 +1574,20 @@ Thank you.`
       } else {
         tips.forEach(t => {
           const li = document.createElement("li");
-          const btnLabel = currentLang === "hi" ? "लागू करें" : "Try This";
-          li.innerHTML = `<span>${t.text}</span><button type="button" class="tip-apply-btn" onclick="applyTip('${t.type}', ${t.val})">${btnLabel}</button>`;
+          li.innerHTML = `<span>${t.text}</span><button type="button" class="tip-apply-btn" onclick="applyTip('${t.type}', ${t.val})">${currentLang === "hi" ? "लागू करें" : "Try This"}</button>`;
           tipsList.appendChild(li);
         });
       }
 
       const tableRows = [
-        {
-          id: "S1",
-          nameEn: "S1: Normal EMI",
-          nameHi: "S1: सामान्य EMI",
-          data: s1,
-          color: "#dc2626",
-          isUser: (userExtraEmi === 0 && userStepUp === 0 && userLumpSum === 0)
-        },
-        {
-          id: "S2",
-          nameEn: userStepUp > 0 ? `S2: Your +${userStepUp}% Step-Up` : `S2: +${tipStepPct}% Step-Up (Tip)`,
-          nameHi: userStepUp > 0 ? `S2: आपकी +${userStepUp}% वृद्धि` : `S2: +${tipStepPct}% वृद्धि (सुझाव)`,
-          data: simStepOnly,
-          color: "#2563eb",
-          isUser: (userStepUp > 0 && userExtraEmi === 0 && userLumpSum === 0)
-        },
-        {
-          id: "S3",
-          nameEn: userLumpSum > 0 ? `S3: Your Lump Sum (${formatINR(userLumpSum)})` : `S3: Lump Sum ${formatINR(tipLumpAmt)} (Tip)`,
-          nameHi: userLumpSum > 0 ? `S3: आपकी एकमुश्त (${formatINR(userLumpSum)})` : `S3: एकमुश्त ${formatINR(tipLumpAmt)} (सुझाव)`,
-          data: simLumpOnly,
-          color: "#d97706",
-          isUser: (userLumpSum > 0 && userStepUp === 0 && userExtraEmi === 0)
-        },
-        {
-          id: "S4",
-          nameEn: "S4: Combined Step-Up + Lump Sum",
-          nameHi: "S4: Step-Up + एकमुश्त संयोजन",
-          data: simComboAll,
-          color: "#16a34a",
-          isUser: (userStepUp > 0 && userLumpSum > 0 && userExtraEmi === 0)
-        }
+        { id: "S1", nameEn: "S1: Normal EMI", nameHi: "S1: सामान्य EMI", data: s1, color: "#DC2626", isUser: (userExtraEmi === 0 && userStepUp === 0 && userLumpSum === 0) },
+        { id: "S2", nameEn: userStepUp > 0 ? `S2: Your +${userStepUp}% Step-Up` : `S2: +${tipStepPct}% Step-Up (Tip)`, nameHi: userStepUp > 0 ? `S2: आपकी +${userStepUp}% वृद्धि` : `S2: +${tipStepPct}% वृद्धि (सुझाव)`, data: simStepOnly, color: "#1E3A8A", isUser: (userStepUp > 0 && userExtraEmi === 0 && userLumpSum === 0) },
+        { id: "S3", nameEn: userLumpSum > 0 ? `S3: Your Lump Sum (${formatINR(userLumpSum)})` : `S3: Lump Sum ${formatINR(tipLumpAmt)} (Tip)`, nameHi: userLumpSum > 0 ? `S3: आपकी एकमुश्त (${formatINR(userLumpSum)})` : `S3: एकमुश्त ${formatINR(tipLumpAmt)} (सुझाव)`, data: simLumpOnly, color: "#D97706", isUser: (userLumpSum > 0 && userStepUp === 0 && userExtraEmi === 0) },
+        { id: "S4", nameEn: "S4: Combined Step-Up + Lump Sum", nameHi: "S4: Step-Up + एकमुश्त संयोजन", data: simComboAll, color: "#059669", isUser: (userStepUp > 0 && userLumpSum > 0 && userExtraEmi === 0) }
       ];
 
-      const hasCustom = (userExtraEmi > 0 || userStepUp > 0 || userLumpSum > 0);
-      if (hasCustom && !tableRows.some(r => r.isUser)) {
-        tableRows.splice(1, 0, {
-          id: "USER",
-          nameEn: "★ Your Custom Plan",
-          nameHi: "★ आपकी कस्टम योजना",
-          data: userPlan,
-          color: "#7c3aed",
-          isUser: true
-        });
+      if ((userExtraEmi > 0 || userStepUp > 0 || userLumpSum > 0) && !tableRows.some(r => r.isUser)) {
+        tableRows.splice(1, 0, { id: "USER", nameEn: "★ Your Custom Plan", nameHi: "★ आपकी कस्टम योजना", data: userPlan, color: "#7C3AED", isUser: true });
       }
 
       const tbody = document.getElementById("scenarioTableBody");
@@ -1804,77 +1597,50 @@ Thank you.`
         const pctSaved = s1.totalInterest > 0 ? ((saved / s1.totalInterest) * 100).toFixed(0) : 0;
         const tr = document.createElement("tr");
         if (row.isUser) tr.className = "best-row";
-        const label = currentLang === "hi" ? row.nameHi : row.nameEn;
-        const activeTag = row.isUser ? `<span class="badge-best">${currentLang === "hi" ? "आपकी योजना" : "ACTIVE"}</span>` : "";
         tr.innerHTML = `
-          <td><strong>${label}</strong>${activeTag}</td>
+          <td><strong>${currentLang === "hi" ? row.nameHi : row.nameEn}</strong>${row.isUser ? `<span class="badge-best">${currentLang === "hi" ? "आपकी योजना" : "ACTIVE"}</span>` : ""}</td>
           <td>${row.data.months} ${currentLang === "hi" ? "माह" : "mos"}</td>
           <td>${row.data.closureDate}</td>
           <td>${formatINR(row.data.totalInterest)}</td>
-          <td style="color:${saved > 0 ? '#15803d' : '#64748b'};font-weight:700;">${saved > 0 ? formatINR(saved) + ' (' + pctSaved + '%)' : '—'}</td>
+          <td style="color:${saved > 0 ? '#059669' : '#64748B'};font-weight:700;">${saved > 0 ? formatINR(saved) + ' (' + pctSaved + '%)' : '—'}</td>
         `;
         tbody.appendChild(tr);
       });
 
-      const legendEl = document.getElementById("chartLegend");
-      legendEl.innerHTML = tableRows.map(r =>
-        `<span><i class="legend-dot" style="background:${r.color}"></i>${r.id}</span>`
-      ).join("");
+      document.getElementById("chartLegend").innerHTML = tableRows.map(r => `<span><i class="legend-dot" style="background:${r.color}"></i>${r.id}</span>`).join("");
       drawBalanceChart(tableRows, years, P);
 
       const waMsg = encodeURIComponent(
-        `Hello RAJ CONSULTANCY, I checked my loan plan on your website:
-` +
-        `• Loan Amount: ${formatINR(P)}
-` +
-        `• Rate & Tenure: ${rate}% for ${years} Yrs
-` +
-        `• Standard EMI: ${formatINR(s1.stdEmi)}
-` +
-        (userExtraEmi > 0 ? `• Extra Monthly EMI: ${formatINR(userExtraEmi)}
-` : ``) +
-        (userStepUp > 0 ? `• Annual EMI Increase: ${userStepUp}%
-` : ``) +
-        (userLumpSum > 0 ? `• Annual Lump Sum: ${formatINR(userLumpSum)}
-` : ``) +
-        `• Interest Saved: ${formatINR(savedInt)} (${savedMos} mos saved)
-` +
-        `Please guide me on the best loan options.`
+        `Hello RAJ CONSULTANCY, I checked my loan plan on your website:\n` +
+        `• Loan Amount: ${formatINR(P)}\n• Rate & Tenure: ${rate}% for ${years} Yrs\n• Standard EMI: ${formatINR(s1.stdEmi)}\n` +
+        (userExtraEmi > 0 ? `• Extra Monthly EMI: ${formatINR(userExtraEmi)}\n` : ``) +
+        (userStepUp > 0 ? `• Annual EMI Increase: ${userStepUp}%\n` : ``) +
+        (userLumpSum > 0 ? `• Annual Lump Sum: ${formatINR(userLumpSum)}\n` : ``) +
+        `• Interest Saved: ${formatINR(savedInt)} (${savedMos} mos saved)\nPlease guide me on the best loan options.`
       );
       document.getElementById("waCalcLink").href = `https://wa.me/919702728095?text=${waMsg}`;
     }
 
     function drawBalanceChart(scenarios, years, maxP) {
       const svg = document.getElementById("balanceChart");
-      const W = 600, H = 220;
-      const padL = 58, padR = 16, padT = 16, padB = 28;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
+      const W = 600, H = 220, padL = 56, padR = 16, padT = 16, padB = 28;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
       let html = "";
       for (let i = 0; i <= 4; i++) {
         const y = padT + (plotH * i) / 4;
         const val = maxP * (1 - i / 4);
         const lbl = val >= 100000 ? (val / 100000).toFixed(0) + "L" : Math.round(val / 1000) + "K";
-        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
-        html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b" font-weight="600">₹${lbl}</text>`;
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-width="1"/>`;
+        html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748B" font-weight="600">₹${lbl}</text>`;
       }
-
       const stepX = Math.max(1, Math.ceil(years / 6));
       for (let yr = 0; yr <= years; yr += stepX) {
-        const x = padL + (plotW * yr) / years;
-        html += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">Yr ${yr}</text>`;
+        html += `<text x="${padL + (plotW * yr) / years}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748B" font-weight="600">Yr ${yr}</text>`;
       }
-
       scenarios.forEach(sc => {
-        const pts = sc.data.yearlyBalances.map((bal, idx) => {
-          const x = padL + (plotW * idx) / years;
-          const y = padT + plotH * (1 - Math.min(1, bal / maxP));
-          return `${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(" ");
-        html += `<polyline fill="none" stroke="${sc.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>`;
+        const pts = sc.data.yearlyBalances.map((bal, idx) => `${(padL + (plotW * idx) / years).toFixed(1)},${(padT + plotH * (1 - Math.min(1, bal / maxP))).toFixed(1)}`).join(" ");
+        html += `<polyline fill="none" stroke="${sc.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>`;
       });
-
       svg.innerHTML = html;
     }
 
@@ -1893,18 +1659,9 @@ Thank you.`
       if (!e.target.checked) document.getElementById("lumpSum").value = "";
       updateCalculator();
     });
-
-    document.getElementById("loanAmount").addEventListener("input", e => {
-      document.getElementById("loanAmountRange").value = e.target.value;
-      updateCalculator();
-    });
-    document.getElementById("loanAmountRange").addEventListener("input", e => {
-      document.getElementById("loanAmount").value = e.target.value;
-      updateCalculator();
-    });
-
-    ["interestRate", "loanTenure", "startMonth", "startYear", "extraMonthlyEmi", "emiStepUp", "lumpSum", "lumpMonth", "prepayOption"]
-      .forEach(id => document.getElementById(id).addEventListener("input", updateCalculator));
+    document.getElementById("loanAmount").addEventListener("input", e => { document.getElementById("loanAmountRange").value = e.target.value; updateCalculator(); });
+    document.getElementById("loanAmountRange").addEventListener("input", e => { document.getElementById("loanAmount").value = e.target.value; updateCalculator(); });
+    ["interestRate", "loanTenure", "startMonth", "startYear", "extraMonthlyEmi", "emiStepUp", "lumpSum", "lumpMonth", "prepayOption"].forEach(id => document.getElementById(id).addEventListener("input", updateCalculator));
 
     const translations = {
       en: {
@@ -1927,8 +1684,10 @@ Thank you.`
         nav_callback: "Request Callback",
         nav_contact: "Contact",
         hero_eyebrow: "Loans • Health, Motor & Life Insurance",
-        hero_title: "Loan & insurance guidance, made simpler.",
-        hero_desc: "Explore loan options, calculate how much interest you can save with smart prepayments, and get zero-commission guidance on Health, Motor, and Life Insurance.",
+        hero_title: "Getting a loan & insurance cover is simpler now.",
+        hero_desc: "Free Eligibility Check, Smart EMI Prepayment Calculator & Zero-Commission Health, Motor & Life Insurance Guidance.",
+        hero_consult_lbl: "Get a free consultation",
+        hero_phone_ph: "Your Phone Number",
         btn_calc: "Calculate EMI & Savings",
         btn_wa: "Enquire on WhatsApp",
         hl_1: "Understand requirement",
@@ -1976,9 +1735,9 @@ Thank you.`
         s3_title: "Business Loan",
         s3_desc: "Guidance for business-funding enquiries, subject to lender criteria.",
         s4_title: "Loan Against Property",
-        s4_desc: "Application assistance for eligible property owners exploring secured finance.</p>",
+        s4_desc: "Application assistance for eligible property owners exploring secured finance.",
         s5_title: "Balance Transfer",
-        s5_desc: "Help reviewing a possible home-loan balance transfer and the required paperwork.</p>",
+        s5_desc: "Help reviewing a possible home-loan balance transfer and the required paperwork.",
         s6_title: "Documentation Support",
         s6_desc: "Understand the typical documents and steps involved in a loan application.",
         ins_title: "Insurance Advisory Services",
@@ -2170,28 +1929,19 @@ Thank you.`
     };
 
     let currentLang = 'en';
-
     function toggleLanguage() {
       currentLang = currentLang === 'en' ? 'hi' : 'en';
       document.documentElement.lang = currentLang;
       const data = translations[currentLang];
-
       document.getElementById('langToggle').textContent = data.toggle_btn;
-
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (data[key]) {
-          el.innerHTML = data[key];
-        }
+        if (data[key]) el.innerHTML = data[key];
       });
-
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
-        if (data[key]) {
-          el.setAttribute('placeholder', data[key]);
-        }
+        if (data[key]) el.setAttribute('placeholder', data[key]);
       });
-
       updateCalculator();
     }
 
