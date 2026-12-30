@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <meta name="description" content="RAJ CONSULTANCY provides loan assistance (1%–2% fee on disbursement) and zero-commission Health, Motor & Life Insurance advisory services.">
+  <meta name="description" content="RAJ CONSULTANTS provides loan assistance (1%–2% fee on disbursement) and zero-commission Health, Motor & Life Insurance advisory services in Bhayander, Mumbai, Maharashtra.">
   <meta name="theme-color" content="#1E3A8A">
 
   <!-- Open Graph / WhatsApp Link Preview Tags -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="RAJ CONSULTANCY">
-  <meta property="og:title" content="RAJ CONSULTANCY | Loan Assistance & Zero-Commission Insurance">
+  <meta property="og:site_name" content="RAJ CONSULTANTS">
+  <meta property="og:title" content="RAJ CONSULTANTS | Loan Assistance & Zero-Commission Insurance">
   <meta property="og:description" content="Calculate EMI & interest savings, explore Home, Personal & Business Loans, and compare Health, Motor & Life Insurance plans.">
   <meta property="og:url" content="https://rajconsultants23-spec.github.io/loan/">
-  <meta property="og:image" content="https://rajconsultants23-spec.github.io/loan/image_12.png">
+  <meta property="og:image" content="1000020026.png">
 
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RAJ CONSULTANCY | Loan Assistance & Zero-Commission Insurance">
+  <meta name="twitter:title" content="RAJ CONSULTANTS | Loan Assistance & Zero-Commission Insurance">
   <meta name="twitter:description" content="Calculate EMI & interest savings, explore Loans, and get zero-commission Health, Motor & Life Insurance guidance.">
-  <meta name="twitter:image" content="https://rajconsultants23-spec.github.io/loan/image_12.png">
+  <meta name="twitter:image" content="1000020026.png">
 
   <!-- Custom SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A8A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF'%3ERC%3C/text%3E%3C/svg%3E">
@@ -28,27 +28,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <title>RAJ CONSULTANCY | Loan Assistance & Insurance Advisory</title>
+  <title>RAJ CONSULTANTS | Loan Assistance & Insurance Advisory</title>
 
   <!-- LocalBusiness Structured Data (JSON-LD for Local SEO) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FinancialService",
-    "name": "RAJ CONSULTANCY",
-    "description": "Loan assistance and Health, Motor & Life Insurance advisory services.",
+    "name": "RAJ CONSULTANTS",
+    "founder": {
+      "@type": "Person",
+      "name": "Nikhil Gupta"
+    },
+    "description": "Loan assistance and Health, Motor & Life Insurance advisory services led by Nikhil Gupta.",
     "url": "https://rajconsultants23-spec.github.io/loan/",
-    "telephone": "+91-9702728095",
+    "telephone": "+91-7977503822",
     "email": "rajconsultants23@gmail.com",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "102, Mena Mansion, Shiv Sena Galli",
+      "streetAddress": "Bhayander",
       "addressLocality": "Mumbai",
       "addressRegion": "Maharashtra",
       "postalCode": "401101",
       "addressCountry": "IN"
     },
-    "areaServed": ["Mumbai", "Maharashtra", "India"],
+    "areaServed": ["Bhayander", "Mumbai", "Maharashtra", "India"],
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
@@ -83,9 +87,9 @@
       --radius-md: 16px;
       --radius-sm: 10px;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.08);
-      --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.11);
+      --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -109,6 +113,52 @@
     img, svg { max-width: 100%; height: auto; }
     .tabular { font-variant-numeric: tabular-nums; }
 
+    /* ================= SCROLL REVEAL & LAVA-STYLE MICRO-ANIMATIONS ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .bento-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      min-width: 0;
+    }
+    .bento-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.7s ease;
+      pointer-events: none;
+    }
+    .bento-card:hover::after { left: 160%; }
+    .bento-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .bento-card:hover { transform: none; }
+      .hero-slide { transition: none !important; }
+    }
+
     /* ================= FEE & DISCLOSURE POPUP MODAL ================= */
     .modal-backdrop {
       position: fixed;
@@ -116,7 +166,8 @@
       width: 100vw;
       height: 100vh;
       height: 100dvh;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -138,31 +189,16 @@
       box-shadow: 0 24px 48px rgba(15, 23, 42, 0.24);
       border: 1px solid var(--border);
       margin: auto;
+      animation: modalPop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .modal-header {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-      flex-shrink: 0;
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .modal-header h3 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .modal-body {
-      padding: 18px 22px;
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--muted);
-      overflow-y: auto;
-    }
-    .fee-box {
-      display: grid;
-      gap: 10px;
-      margin: 14px 0;
-    }
+    .modal-header { padding: 18px 22px; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .modal-header h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--ink); }
+    .modal-body { padding: 18px 22px; font-size: 13.5px; line-height: 1.6; color: var(--muted); overflow-y: auto; }
+    .fee-box { display: grid; gap: 10px; margin: 14px 0; }
     .fee-item {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -175,44 +211,26 @@
       color: var(--ink);
     }
     .fee-badge-loan {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border: 1px solid var(--amber-border);
-      font-weight: 700;
-      font-size: 10.5px;
-      padding: 2px 8px;
-      border-radius: 99px;
-      width: fit-content;
+      background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border);
+      font-weight: 700; font-size: 10.5px; padding: 2px 8px; border-radius: 99px; width: fit-content;
     }
     .fee-badge-ins {
-      background: var(--green-soft);
-      color: var(--green);
-      border: 1px solid var(--green-border);
-      font-weight: 700;
-      font-size: 10.5px;
-      padding: 2px 8px;
-      border-radius: 99px;
-      width: fit-content;
+      background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border);
+      font-weight: 700; font-size: 10.5px; padding: 2px 8px; border-radius: 99px; width: fit-content;
     }
     .modal-note { font-size: 12px; color: var(--muted-light); margin: 8px 0 0; }
-    .modal-footer {
-      padding: 14px 22px 18px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      flex-shrink: 0;
-    }
+    .modal-footer { padding: 14px 22px 18px; border-top: 1px solid var(--border); }
     .modal-footer .btn { width: 100%; }
 
-    /* ================= TOPBAR & NAVBAR ================= */
+    /* ================= TOPBAR & GLASS NAVBAR ================= */
     .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      background: #0F172A;
+      color: #E2E8F0;
       padding: 8px 20px;
       font-size: 12.5px;
-      color: var(--muted);
     }
     .topbar-inner {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -220,15 +238,15 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .topbar a { text-decoration: none; font-weight: 600; color: var(--ink); }
-    .topbar a:hover { color: var(--primary); }
+    .topbar a { text-decoration: none; font-weight: 600; color: #FFFFFF; }
+    .topbar a:hover { color: #93C5FD; }
     .topbar-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 
     .lang-btn {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid #BFDBFE;
-      padding: 5px 12px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #DBEAFE;
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      padding: 4px 12px;
       border-radius: 99px;
       font-size: 12px;
       font-weight: 700;
@@ -236,41 +254,58 @@
       transition: var(--transition);
       font-family: inherit;
     }
-    .lang-btn:hover { background: #DBEAFE; }
+    .lang-btn:hover { background: rgba(59, 130, 246, 0.35); }
 
     header {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 100;
+      transition: box-shadow 0.25s ease;
     }
+    header.scrolled { box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08); }
     nav {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
     .brand {
-      font-size: 19px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      border-radius: 8px;
+      background: #000000;
+      padding: 3px 6px;
+      object-fit: contain;
+    }
+    .brand-text {
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.3px;
       color: var(--primary);
-      text-decoration: none;
       line-height: 1.1;
     }
-    .brand small {
+    .brand-text small {
       display: block;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.6px;
       color: var(--muted-light);
       margin-top: 2px;
     }
-    .navlinks { display: flex; gap: 24px; font-size: 13.5px; font-weight: 600; color: var(--muted); align-items: center; }
+    .navlinks { display: flex; gap: 22px; font-size: 13.5px; font-weight: 600; color: var(--muted); align-items: center; }
     .navlinks a { text-decoration: none; transition: var(--transition); }
     .navlinks a:hover { color: var(--primary); }
 
@@ -294,50 +329,49 @@
       white-space: nowrap;
     }
 
-    /* ================= CONTAINER & BENTO PRIMITIVES ================= */
-    main {
-      max-width: 1160px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 28px 20px 60px;
-    }
-    .bento-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      transition: var(--transition);
-      min-width: 0;
-    }
-    .bento-card:hover {
-      border-color: var(--border-hover);
-      box-shadow: var(--shadow-md);
-    }
+    main { max-width: 1180px; width: 100%; margin: 0 auto; padding: 24px 20px 60px; }
 
-    /* ================= HERO BENTO GRID ================= */
-    .hero-bento {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    .hero-main-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 36px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    /* ================= HERO SHOWCASE CAROUSEL (LAVA-INSPIRED) ================= */
+    .hero-carousel {
+      position: relative;
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #1D4ED8 100%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 18px;
+    }
+    .hero-slides-track {
+      display: flex;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+    }
+    .hero-slide {
+      min-width: 100%;
+      padding: 44px 48px 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 32px;
+      align-items: center;
+      position: relative;
+    }
+    .hero-slide::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -80px;
+      top: -80px;
+      background: radial-gradient(circle, rgba(96,165,250,0.28) 0%, transparent 70%);
+      pointer-events: none;
     }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--primary-soft);
-      color: var(--primary);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #DBEAFE;
       font-size: 11.5px;
       font-weight: 700;
       padding: 5px 12px;
@@ -346,40 +380,28 @@
       margin-bottom: 16px;
       letter-spacing: 0.3px;
     }
-    h1 {
-      font-size: clamp(28px, 3.8vw, 42px);
+    .hero-slide h1, .hero-slide h2 {
+      font-size: clamp(26px, 3.6vw, 42px);
       line-height: 1.15;
       letter-spacing: -0.6px;
       margin: 0 0 14px;
       font-weight: 800;
-      color: var(--ink);
+      color: #FFFFFF;
     }
     .hero-desc {
-      font-size: 15.5px;
-      color: var(--muted);
-      margin: 0 0 24px;
+      font-size: 15px;
+      color: #DBEAFE;
+      margin: 0 0 22px;
       max-width: 520px;
-    }
-    .hero-consult-label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 8px;
     }
     .hero-phone-form {
       display: flex;
       max-width: 420px;
-      border: 1.5px solid var(--border-hover);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
       border-radius: var(--radius-sm);
       overflow: hidden;
-      background: var(--surface);
-      transition: var(--transition);
-      margin-bottom: 18px;
-    }
-    .hero-phone-form:focus-within {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+      background: rgba(255, 255, 255, 0.96);
+      margin-bottom: 16px;
     }
     .hero-phone-form input {
       flex: 1;
@@ -391,9 +413,10 @@
       color: var(--ink);
       outline: none;
       font-family: inherit;
+      background: transparent;
     }
     .hero-phone-submit {
-      background: var(--primary);
+      background: var(--green);
       color: #fff;
       border: none;
       padding: 0 20px;
@@ -402,7 +425,7 @@
       cursor: pointer;
       transition: var(--transition);
     }
-    .hero-phone-submit:hover { background: var(--primary-hover); }
+    .hero-phone-submit:hover { background: #047857; }
 
     .actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
@@ -420,53 +443,102 @@
       font-family: inherit;
     }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+    .btn-white { background: #FFFFFF; color: var(--primary); }
+    .btn-white:hover { background: #F1F5F9; transform: translateY(-2px); }
     .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-hover); }
     .btn-secondary:hover { background: var(--surface-subtle); }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-green:hover { background: #047857; }
+    .btn-glass-light { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-glass-light:hover { background: rgba(255,255,255,0.24); }
 
-    .hero-side-stack {
-      display: grid;
-      grid-template-rows: 1fr auto;
-      gap: 16px;
-    }
-    .hero-media-card {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-    }
-    .hero-media-card img {
-      width: 100%;
-      height: 100%;
-      min-height: 240px;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-stats-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .mini-stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .hero-visual-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      backdrop-filter: blur(8px);
     }
-    .mini-stat strong { display: block; font-size: 18px; font-weight: 800; color: var(--ink); }
-    .mini-stat.green strong { color: var(--green); }
-    .mini-stat span { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .hero-logo-showcase {
+      background: #000000;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .hero-logo-showcase img { max-height: 90px; width: auto; object-fit: contain; }
+    .hero-stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mini-stat {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .mini-stat strong { display: block; font-size: 18px; font-weight: 800; color: #FFFFFF; }
+    .mini-stat.green strong { color: #6EE7B7; }
+    .mini-stat span { font-size: 11.5px; color: #CBD5E1; }
 
-    /* ================= PROCESS HIGHLIGHTS BENTO ================= */
+    /* Carousel Controls */
+    .carousel-controls {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+    .carousel-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 99px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(15, 23, 42, 0.45);
+      color: #E2E8F0;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .carousel-dot.active {
+      background: #FFFFFF;
+      color: var(--primary);
+      width: 38px;
+    }
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.45);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.25);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .carousel-arrow:hover { background: rgba(255,255,255,0.25); }
+    .carousel-arrow.prev { left: 12px; }
+    .carousel-arrow.next { right: 12px; }
+
+    /* ================= PROCESS HIGHLIGHTS STRIP ================= */
     .highlight-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
     .highlight-item {
       background: var(--surface);
@@ -478,9 +550,9 @@
       gap: 12px;
     }
     .highlight-icon {
-      background: var(--surface-subtle);
+      background: var(--primary-soft);
       color: var(--primary);
-      border: 1px solid var(--border);
+      border: 1px solid #BFDBFE;
       width: 30px;
       height: 30px;
       border-radius: 8px;
@@ -495,181 +567,61 @@
 
     /* ================= SECTIONS ================= */
     section { margin: 52px 0; }
-    .section-title { margin-bottom: 22px; }
-    .section-title h2 { font-size: clamp(22px, 3vw, 28px); color: var(--ink); margin: 0 0 6px; font-weight: 800; letter-spacing: -0.4px; }
+    .section-title { margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+    .section-title h2 { font-size: clamp(22px, 3vw, 28px); color: var(--ink); margin: 0 0 4px; font-weight: 800; letter-spacing: -0.4px; }
     .section-title p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
     /* ================= CALCULATOR BENTO ================= */
-    .calc-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
-      gap: 16px;
-      align-items: start;
-    }
-    .calc-inputs h3 {
-      margin: 0 0 18px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink);
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
+    .calc-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr); gap: 16px; align-items: start; }
+    .calc-inputs h3 { margin: 0 0 18px; font-size: 16px; font-weight: 800; color: var(--ink); padding-bottom: 10px; border-bottom: 1px solid var(--border); }
     .form-group { margin-bottom: 14px; }
     .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .form-group label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
+    .form-group label { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
     .val-badge { color: var(--primary); font-weight: 800; }
-    .form-group input[type="number"],
-    .form-group select {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border-hover);
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      background: var(--bg);
-      font-family: inherit;
+    .form-group input[type="number"], .form-group select {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border-hover); border-radius: 8px;
+      font-size: 14px; font-weight: 600; color: var(--ink); background: var(--bg); font-family: inherit;
     }
-    .form-group input[type="number"]:focus,
-    .form-group select:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: var(--surface);
-      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    .form-group input[type="number"]:focus, .form-group select:focus {
+      outline: none; border-color: var(--primary); background: var(--surface); box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
     }
     .form-group input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 8px; cursor: pointer; }
 
     .opt-in-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
     .opt-in-header { font-size: 12.5px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
-    .toggle-row {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-    }
-    .toggle-row label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      cursor: pointer;
-      margin: 0;
-    }
+    .toggle-row { background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; }
+    .toggle-row label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; margin: 0; }
     .toggle-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
-    .opt-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--primary);
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
+    .opt-panel { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
     .hidden { display: none !important; }
 
     .calc-results { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
     .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px 12px;
-    }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 12px; }
     .kpi-card.highlight { background: var(--green-soft); border-color: var(--green-border); }
-    .kpi-card small {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted-light);
-      letter-spacing: 0.4px;
-    }
-    .kpi-card strong {
-      display: block;
-      font-size: clamp(15px, 1.8vw, 18px);
-      color: var(--ink);
-      margin-top: 4px;
-      font-weight: 800;
-    }
+    .kpi-card small { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted-light); letter-spacing: 0.4px; }
+    .kpi-card strong { display: block; font-size: clamp(15px, 1.8vw, 18px); color: var(--ink); margin-top: 4px; font-weight: 800; }
     .kpi-card.highlight strong { color: var(--green); }
 
-    .tips-box {
-      background: var(--primary-soft);
-      border: 1px solid #BFDBFE;
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-    }
+    .tips-box { background: var(--primary-soft); border: 1px solid #BFDBFE; border-radius: var(--radius-md); padding: 16px 18px; }
     .tips-box h4 { margin: 0 0 10px; font-size: 14px; font-weight: 800; color: var(--primary); }
     .tips-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; color: var(--ink); }
     .tips-list li {
-      background: var(--surface);
-      border: 1px solid #DBEAFE;
-      padding: 10px 12px;
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      background: var(--surface); border: 1px solid #DBEAFE; padding: 10px 12px; border-radius: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .tip-apply-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 5px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .tip-apply-btn { background: var(--primary); color: #fff; border: none; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .tip-apply-btn:hover { background: var(--primary-hover); }
 
-    .table-responsive {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-    }
+    .table-responsive { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
     table.comp-table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 12.5px; text-align: right; }
-    table.comp-table th {
-      background: var(--bg);
-      color: var(--muted);
-      padding: 10px 12px;
-      font-weight: 700;
-      text-align: right;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
+    table.comp-table th { background: var(--bg); color: var(--muted); padding: 10px 12px; font-weight: 700; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
     table.comp-table th:first-child, table.comp-table td:first-child { text-align: left; }
     table.comp-table td { padding: 10px 12px; border-bottom: 1px solid var(--surface-subtle); color: var(--ink); }
     table.comp-table tr.best-row { background: var(--green-soft); font-weight: 700; }
-    .badge-best {
-      background: var(--green);
-      color: #fff;
-      font-size: 9.5px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin-left: 6px;
-      font-weight: 700;
-    }
+    .badge-best { background: var(--green); color: #fff; font-size: 9.5px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; font-weight: 700; }
 
-    .chart-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
+    .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; }
     .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
     .chart-header h4 { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--ink); }
     .chart-legend { display: flex; gap: 12px; font-size: 11px; font-weight: 700; color: var(--muted); flex-wrap: wrap; }
@@ -677,107 +629,115 @@
     #balanceChart { width: 100%; height: 210px; display: block; }
 
     .calc-cta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 14px 18px;
-      border-radius: var(--radius-md);
-      gap: 12px;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); padding: 14px 18px;
+      border-radius: var(--radius-md); gap: 12px; flex-wrap: wrap;
     }
     .calc-cta span { font-size: 13.5px; font-weight: 700; color: var(--ink); }
 
-    /* ================= SERVICES & INSURANCE BENTO ================= */
+    /* ================= HORIZONTAL SHOWCASE TRACK & GRIDS ================= */
+    .track-nav { display: flex; gap: 8px; }
+    .track-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-hover);
+      background: var(--surface); color: var(--ink); font-size: 16px; cursor: pointer;
+      transition: var(--transition);
+    }
+    .track-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .showcase-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+    }
+    .showcase-track .service {
+      min-width: 280px;
+      max-width: 320px;
+      scroll-snap-align: start;
+      flex-shrink: 0;
+    }
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .service .symbol {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      margin-bottom: 14px;
+      width: 44px; height: 44px; border-radius: 10px; background: var(--bg);
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 14px;
     }
     .service h3 { color: var(--ink); margin: 0 0 6px; font-size: 16.5px; font-weight: 800; }
     .service p { margin: 0; color: var(--muted); font-size: 13.5px; }
     .ins-tag {
-      display: inline-block;
-      margin-top: 14px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--green);
-      background: var(--green-soft);
-      border: 1px solid var(--green-border);
-      padding: 3px 10px;
-      border-radius: 99px;
+      display: inline-block; margin-top: 14px; font-size: 11.5px; font-weight: 700;
+      color: var(--green); background: var(--green-soft); border: 1px solid var(--green-border);
+      padding: 3px 10px; border-radius: 99px;
     }
 
     /* ================= CALLBACK FORM ================= */
-    .callback-card {
-      margin-top: 16px;
-      border-top: 3px solid var(--primary);
-    }
+    .callback-card { margin-top: 16px; border-top: 3px solid var(--primary); }
     .callback-card h3 { margin: 0 0 4px; font-size: 17.5px; font-weight: 800; color: var(--ink); }
     .callback-card p { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); }
     .cb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .cb-field { display: flex; flex-direction: column; gap: 5px; }
     .cb-field label { font-size: 12px; font-weight: 700; color: var(--muted); }
     .cb-field input, .cb-field select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border-hover);
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-      background: var(--bg);
-      font-family: inherit;
-    }
-    .cb-field input:focus, .cb-field select:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: var(--surface);
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border-hover); border-radius: 8px;
+      font-size: 13.5px; font-weight: 600; color: var(--ink); background: var(--bg); font-family: inherit;
     }
     .cb-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
     .cb-status { font-size: 13px; font-weight: 700; color: var(--green); display: none; }
 
-    /* ================= PARTNERS & STEPS ================= */
+    /* ================= PARTNERS, STEPS, TESTIMONIALS & FAQ ================= */
     .partners-strip { text-align: center; }
-    .partners-strip h4 {
-      margin: 0 0 14px;
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--muted-light);
-      font-weight: 800;
-    }
+    .partners-strip h4 { margin: 0 0 14px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted-light); font-weight: 800; }
     .partner-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .partner-pill {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 99px;
-    }
+    .partner-pill { background: var(--bg); border: 1px solid var(--border); color: var(--ink); font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: 99px; }
 
     .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     .step strong { display: block; color: var(--primary); font-size: 11px; letter-spacing: 1.2px; margin-bottom: 8px; font-weight: 800; }
     .step h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--ink); font-weight: 800; }
     .step p { margin: 0; font-size: 13px; color: var(--muted); }
 
-    /* ================= CONTACT BENTO ================= */
-    .contact-bento {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-      gap: 16px;
+    .testimonial-card .stars { color: #F59E0B; font-size: 14px; margin-bottom: 8px; }
+    .testimonial-card p { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; font-style: italic; }
+    .testimonial-card strong { font-size: 13.5px; color: var(--ink); display: block; }
+    .testimonial-card span { font-size: 12px; color: var(--muted-light); }
+
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
     }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 15px 18px;
+      text-align: left;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .faq-item.open .faq-a { max-height: 220px; padding: 0 18px 15px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { font-size: 18px; font-weight: 600; transition: transform 0.25s ease; color: var(--primary); }
+
+    /* ================= CONTACT BENTO ================= */
+    .contact-bento { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 16px; }
     .contact-info-card { padding: 32px; }
     .contact-info-card h2 { font-size: clamp(22px, 3vw, 26px); margin: 0 0 8px; font-weight: 800; color: var(--ink); }
     .contact-info-card p { color: var(--muted); margin: 0; font-size: 14.5px; }
@@ -787,60 +747,53 @@
     .contact-item a:hover { text-decoration: underline; }
 
     .contact-actions-card {
-      background: var(--primary);
-      color: #fff;
-      border-radius: var(--radius-md);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 12px;
+      background: var(--primary); color: #fff; border-radius: var(--radius-md);
+      padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 12px;
     }
     .contact-actions-card h3 { margin: 0; font-size: 18px; font-weight: 800; }
     .contact-actions-card p { margin: 0 0 6px; font-size: 13.5px; color: #DBEAFE; }
-    .btn-white { background: #fff; color: var(--primary); }
-    .btn-white:hover { background: #F1F5F9; }
-    .btn-glass-light { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
-    .btn-glass-light:hover { background: rgba(255,255,255,0.2); }
 
-    /* ================= DISCLAIMER & FOOTER ================= */
+    /* ================= DISCLAIMER, FOOTER & FLOATING WHATSAPP ================= */
     .disclaimer {
-      font-size: 12.5px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      line-height: 1.65;
+      font-size: 12.5px; color: var(--muted); background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; line-height: 1.65;
     }
     .disclaimer-link {
-      display: inline-block;
-      margin-top: 8px;
-      color: var(--primary);
-      font-weight: 700;
-      text-decoration: underline;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 0;
-      font-size: 12.5px;
-      font-family: inherit;
+      display: inline-block; margin-top: 8px; color: var(--primary); font-weight: 700;
+      text-decoration: underline; cursor: pointer; background: none; border: none; padding: 0; font-size: 12.5px; font-family: inherit;
     }
     footer {
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      text-align: center;
-      padding: 28px 16px;
-      font-size: 12.5px;
-      line-height: 1.8;
+      border-top: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      text-align: center; padding: 32px 16px; font-size: 12.5px; line-height: 1.8;
     }
+    .footer-logo { height: 42px; width: auto; background: #000000; border-radius: 8px; padding: 4px 10px; margin-bottom: 10px; object-fit: contain; }
     footer a { color: var(--ink); font-weight: 600; text-decoration: none; }
     footer a:hover { color: var(--primary); }
 
+    .float-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 999;
+      transition: transform 0.2s ease;
+    }
+    .float-wa:hover { transform: scale(1.05); }
+
     /* ================= RESPONSIVE ================= */
     @media(max-width: 960px) {
-      .hero-bento, .calc-grid, .contact-bento { grid-template-columns: minmax(0, 1fr); }
+      .hero-slide, .calc-grid, .contact-bento { grid-template-columns: minmax(0, 1fr); }
+      .hero-slide { padding: 32px 24px 56px; }
       .cb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media(max-width: 760px) {
@@ -849,10 +802,10 @@
       .navlinks { display: none; }
       .mobile-jump-bar { display: flex; }
       main { padding: 16px 14px 48px; }
-      .hero-main-card { padding: 24px 20px; }
       .highlight-strip, .grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .actions .btn, .calc-cta .btn, .cb-actions .btn { width: 100%; }
+      .carousel-arrow { display: none; }
     }
     @media(max-width: 480px) {
       .highlight-strip, .grid, .steps, .kpi-grid, .form-row, .cb-grid, .hero-stats-row { grid-template-columns: minmax(0, 1fr); }
@@ -870,7 +823,7 @@
         <h3 id="modalTitle" data-i18n="mod_title">📋 Important Fee &amp; Service Disclosure</h3>
       </div>
       <div class="modal-body">
-        <p style="margin-top:0" data-i18n="mod_intro">Welcome to <strong>RAJ CONSULTANCY</strong>. In the interest of complete transparency, please note our advisory fee structure before proceeding:</p>
+        <p style="margin-top:0" data-i18n="mod_intro">Welcome to <strong>RAJ CONSULTANTS</strong> (led by <strong>Nikhil Gupta</strong>). In the interest of complete transparency, please note our advisory fee structure before proceeding:</p>
         <div class="fee-box">
           <div class="fee-item">
             <span class="fee-badge-loan" data-i18n="mod_loan_tag">LOAN SERVICES</span>
@@ -881,7 +834,7 @@
             <span data-i18n="mod_ins_txt"><strong>Zero Client Commission (₹0):</strong> We do not charge any consultancy fee or commission from clients for Health, Motor, or Life Insurance policies.</span>
           </div>
         </div>
-        <p class="modal-note" data-i18n="mod_note">RAJ CONSULTANCY acts strictly as an independent loan and insurance facilitator; final sanction, interest rates, and policy issuance remain at the sole discretion of the respective bank, NBFC, or insurer.</p>
+        <p class="modal-note" data-i18n="mod_note">RAJ CONSULTANTS acts strictly as an independent loan and insurance facilitator; final sanction, interest rates, and policy issuance remain at the sole discretion of the respective bank, NBFC, or insurer.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-primary" onclick="closeDisclosureModal()" data-i18n="mod_btn">I Understand &amp; Continue</button>
@@ -892,24 +845,28 @@
   <!-- ================= TOP BAR ================= -->
   <div class="topbar">
     <div class="topbar-inner">
-      <span data-i18n="topbar_info">Loan &amp; Insurance Assistance • Mon–Sat: 11:00 AM – 7:00 PM</span>
+      <span data-i18n="topbar_info">Loan &amp; Insurance Assistance • Bhayander, Mumbai • Mon–Sat: 11:00 AM – 7:00 PM</span>
       <div class="topbar-links">
-        <a href="tel:+919702728095" data-i18n="topbar_call">Call: +91 97027 28095</a>
-        <a href="https://wa.me/919702728095" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="tel:+917977503822" data-i18n="topbar_call">Call: +91 79775 03822</a>
+        <a href="https://wa.me/917977503822" target="_blank" rel="noopener">WhatsApp</a>
         <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a>
         <button id="langToggle" class="lang-btn" onclick="toggleLanguage()" aria-label="Switch Language">🌐 Change language to Hindi</button>
       </div>
     </div>
   </div>
 
-  <!-- ================= STICKY HEADER ================= -->
-  <header>
+  <!-- ================= STICKY GLASS HEADER ================= -->
+  <header id="siteHeader">
     <nav>
-      <a href="#" class="brand">RAJ CONSULTANCY<small data-i18n="brand_sub">LOANS &amp; INSURANCE</small></a>
+      <a href="#" class="brand">
+        <img src="1000020026.png" alt="RAJ CONSULTANTS Logo" class="brand-logo" onerror="this.style.display='none'">
+        <div class="brand-text">RAJ CONSULTANTS<small data-i18n="brand_sub">BY NIKHIL GUPTA • LOANS &amp; INSURANCE</small></div>
+      </a>
       <div class="navlinks">
         <a href="#calculator" data-i18n="nav_calc">EMI Calculator</a>
         <a href="#services" data-i18n="nav_services">Loans</a>
         <a href="#insurance" data-i18n="nav_insurance">Insurance</a>
+        <a href="#faq">FAQ</a>
         <a href="#callback" data-i18n="nav_callback">Request Callback</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </div>
@@ -918,50 +875,131 @@
       <a href="#calculator" data-i18n="nav_calc">EMI Calculator</a>
       <a href="#services" data-i18n="nav_services">Loans</a>
       <a href="#insurance" data-i18n="nav_insurance">Insurance</a>
+      <a href="#faq">FAQ</a>
       <a href="#callback" data-i18n="nav_callback">Callback</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
     </div>
   </header>
 
   <main>
-    <!-- ================= HERO BENTO GRID ================= -->
-    <div class="hero-bento">
-      <div class="hero-main-card">
-        <div class="eyebrow" data-i18n="hero_eyebrow">Loans • Health, Motor &amp; Life Insurance</div>
-        <h1 data-i18n="hero_title">Getting a loan &amp; insurance cover is simpler now.</h1>
-        <p class="hero-desc" data-i18n="hero_desc">Free Eligibility Check, Smart EMI Prepayment Calculator &amp; Zero-Commission Health, Motor &amp; Life Insurance Guidance.</p>
+    <!-- ================= 5-SLIDE AUTO-ADVANCING HERO SHOWCASE CAROUSEL ================= -->
+    <div class="hero-carousel" id="heroCarousel">
+      <button type="button" class="carousel-arrow prev" onclick="moveSlide(-1)" aria-label="Previous Slide">‹</button>
+      <button type="button" class="carousel-arrow next" onclick="moveSlide(1)" aria-label="Next Slide">›</button>
 
-        <label for="heroPhoneInput" class="hero-consult-label" data-i18n="hero_consult_lbl">Get a free consultation</label>
-        <form class="hero-phone-form" onsubmit="submitHeroConsult(event)">
-          <input type="tel" id="heroPhoneInput" required placeholder="Your Phone Number" data-i18n-placeholder="hero_phone_ph" pattern="[0-9+\s-]{10,15}">
-          <button type="submit" class="hero-phone-submit" aria-label="Request Consultation">→</button>
-        </form>
+      <div class="hero-slides-track" id="heroTrack">
+        <!-- Slide 1 -->
+        <div class="hero-slide">
+          <div>
+            <div class="eyebrow" data-i18n="hero_eyebrow">Loans • Health, Motor &amp; Life Insurance</div>
+            <h1 data-i18n="hero_title">Getting a loan &amp; insurance cover is simpler now.</h1>
+            <p class="hero-desc" data-i18n="hero_desc">Guided by <strong>Nikhil Gupta</strong> in Bhayander, Mumbai. Free Eligibility Check, Smart EMI Prepayment Calculator &amp; Zero-Commission Insurance Guidance.</p>
+            <form class="hero-phone-form" onsubmit="submitHeroConsult(event)">
+              <input type="tel" id="heroPhoneInput" required placeholder="Your Phone Number" data-i18n-placeholder="hero_phone_ph" pattern="[0-9+\s-]{10,15}">
+              <button type="submit" class="hero-phone-submit" aria-label="Request Consultation">→</button>
+            </form>
+            <div class="actions">
+              <a class="btn btn-white" href="#calculator" data-i18n="btn_calc">Calculate EMI &amp; Savings</a>
+              <a class="btn btn-glass-light" href="https://wa.me/917977503822?text=Hello%20Nikhil%20Gupta%20(RAJ%20CONSULTANTS)%2C%20I%20need%20assistance%20with%20a%20loan%20or%20insurance." target="_blank" rel="noopener" data-i18n="btn_wa">Enquire on WhatsApp</a>
+            </div>
+          </div>
+          <div class="hero-visual-box">
+            <div class="hero-logo-showcase">
+              <img src="1000020026.png" alt="RAJ CONSULTANTS Logo" onerror="this.alt='RAJ CONSULTANTS'">
+            </div>
+            <div class="hero-stats-row">
+              <div class="mini-stat">
+                <strong>1% – 2%</strong>
+                <span>Loan Fee on Disbursement</span>
+              </div>
+              <div class="mini-stat green">
+                <strong>₹0 Fee</strong>
+                <span>Insurance Client Commission</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <div class="actions">
-          <a class="btn btn-primary" href="#calculator" data-i18n="btn_calc">Calculate EMI &amp; Savings</a>
-          <a class="btn btn-secondary" href="https://wa.me/919702728095?text=Hello%20RAJ%20CONSULTANCY%2C%20I%20need%20assistance%20with%20a%20loan%20or%20insurance." target="_blank" rel="noopener" data-i18n="btn_wa">Enquire on WhatsApp</a>
+        <!-- Slide 2 -->
+        <div class="hero-slide">
+          <div>
+            <div class="eyebrow">Home Loans &amp; Balance Transfer</div>
+            <h2>Lower your home loan EMI &amp; save lakhs in interest.</h2>
+            <p class="hero-desc">Compare Home Loan, Loan Against Property, and Balance Transfer options across leading public, private banks, and HFCs.</p>
+            <div class="actions">
+              <a class="btn btn-white" href="#calculator">Try EMI Prepayment Tool</a>
+              <a class="btn btn-glass-light" href="#callback">Request Callback</a>
+            </div>
+          </div>
+          <div class="hero-visual-box">
+            <div class="mini-stat"><strong>Up to 30 Yrs</strong><span>Flexible Repayment Tenure</span></div>
+            <div class="mini-stat green"><strong>Fast Coordination</strong><span>End-to-end documentation support</span></div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide">
+          <div>
+            <div class="eyebrow">Zero-Commission Health Insurance</div>
+            <h2>Protect your family against hospital bills at ₹0 advisory fee.</h2>
+            <p class="hero-desc">Unbiased comparison of individual, family floater, and senior citizen medical plans from IRDAI-registered insurers.</p>
+            <div class="actions">
+              <a class="btn btn-white" href="#insurance">Explore Health Plans</a>
+              <a class="btn btn-glass-light" href="https://wa.me/917977503822?text=Hi%20Nikhil%2C%20I%20want%20to%20compare%20Health%20Insurance%20plans." target="_blank" rel="noopener">Get Free Quote</a>
+            </div>
+          </div>
+          <div class="hero-visual-box">
+            <div class="mini-stat green"><strong>₹0 Commission</strong><span>Zero client fee on all policies</span></div>
+            <div class="mini-stat"><strong>Cashless Network</strong><span>Support understanding waiting periods</span></div>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="hero-slide">
+          <div>
+            <div class="eyebrow">Business &amp; Personal Loans</div>
+            <h2>Fuel your business growth or personal milestones.</h2>
+            <p class="hero-desc">Smooth application coordination for working capital, business expansion, and personal finance across top NBFCs and banks.</p>
+            <div class="actions">
+              <a class="btn btn-white" href="#services">View Loan Services</a>
+              <a class="btn btn-glass-light" href="tel:+917977503822">Call +91 79775 03822</a>
+            </div>
+          </div>
+          <div class="hero-visual-box">
+            <div class="mini-stat"><strong>Pay on Success</strong><span>Fee charged only on disbursement</span></div>
+            <div class="mini-stat"><strong>Bhayander &amp; Mumbai</strong><span>Local office &amp; WhatsApp support</span></div>
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="hero-slide">
+          <div>
+            <div class="eyebrow">Motor &amp; Life Insurance</div>
+            <h2>Complete peace of mind for your vehicles &amp; loved ones.</h2>
+            <p class="hero-desc">Car, two-wheeler comprehensive/third-party renewals, and pure term life insurance guidance tailored to your goals.</p>
+            <div class="actions">
+              <a class="btn btn-white" href="#callback">Book Free Review</a>
+              <a class="btn btn-glass-light" href="#contact">Visit Bhayander Office</a>
+            </div>
+          </div>
+          <div class="hero-visual-box">
+            <div class="mini-stat green"><strong>Term &amp; Motor</strong><span>Zero client commission</span></div>
+            <div class="mini-stat"><strong>Nikhil Gupta</strong><span>Lead Financial Advisor</span></div>
+          </div>
         </div>
       </div>
 
-      <div class="hero-side-stack">
-        <div class="hero-media-card">
-          <img src="image_12.png" alt="Indian family welcoming their new home with RAJ CONSULTANCY" width="600" height="400">
-        </div>
-        <div class="hero-stats-row">
-          <div class="mini-stat">
-            <strong>1% – 2%</strong>
-            <span>Loan Fee on Disbursement</span>
-          </div>
-          <div class="mini-stat green">
-            <strong>₹0 Fee</strong>
-            <span>Insurance Client Commission</span>
-          </div>
-        </div>
+      <div class="carousel-controls" id="carouselDots">
+        <button type="button" class="carousel-dot active" onclick="goToSlide(0)">1</button>
+        <button type="button" class="carousel-dot" onclick="goToSlide(1)">2</button>
+        <button type="button" class="carousel-dot" onclick="goToSlide(2)">3</button>
+        <button type="button" class="carousel-dot" onclick="goToSlide(3)">4</button>
+        <button type="button" class="carousel-dot" onclick="goToSlide(4)">5</button>
       </div>
     </div>
 
     <!-- ================= PROCESS STRIP ================= -->
-    <div class="highlight-strip">
+    <div class="highlight-strip reveal">
       <div class="highlight-item">
         <div class="highlight-icon">1</div>
         <div class="highlight-text" data-i18n="hl_1">Understand requirement</div>
@@ -981,23 +1019,22 @@
     </div>
 
     <!-- ================= INTERACTIVE EMI OPTIMIZATION CALCULATOR ================= -->
-    <section id="calculator">
+    <section id="calculator" class="reveal">
       <div class="section-title">
-        <h2 data-i18n="calc_title">EMI Optimization &amp; Prepayment Calculator</h2>
-        <p data-i18n="calc_sub">Calculate your monthly EMI and explore optional ways to save interest</p>
+        <div>
+          <h2 data-i18n="calc_title">EMI Optimization &amp; Prepayment Calculator</h2>
+          <p data-i18n="calc_sub">Calculate your monthly EMI and explore optional ways to save interest</p>
+        </div>
       </div>
 
       <div class="calc-grid">
-        <!-- LEFT COLUMN: INPUTS -->
         <div class="bento-card calc-inputs">
           <h3 data-i18n="calc_inp_hdr">Basic Loan Details</h3>
-
           <div class="form-group">
             <label><span data-i18n="lbl_amount">Loan Amount (₹)</span> <span class="val-badge tabular" id="disp_amount">₹50,00,000</span></label>
             <input type="number" id="loanAmount" class="tabular" value="5000000" min="50000" max="100000000" step="50000">
             <input type="range" id="loanAmountRange" value="5000000" min="100000" max="30000000" step="100000">
           </div>
-
           <div class="form-row">
             <div class="form-group">
               <label><span data-i18n="lbl_rate">Interest Rate (% p.a.)</span></label>
@@ -1008,23 +1045,14 @@
               <input type="number" id="loanTenure" class="tabular" value="20" min="1" max="30" step="1">
             </div>
           </div>
-
           <div class="form-row">
             <div class="form-group">
               <label><span data-i18n="lbl_start_m">Start Month</span></label>
               <select id="startMonth">
-                <option value="1" selected>January</option>
-                <option value="2">February</option>
-                <option value="3">March</option>
-                <option value="4">April</option>
-                <option value="5">May</option>
-                <option value="6">June</option>
-                <option value="7">July</option>
-                <option value="8">August</option>
-                <option value="9">September</option>
-                <option value="10">October</option>
-                <option value="11">November</option>
-                <option value="12">December</option>
+                <option value="1" selected>January</option><option value="2">February</option><option value="3">March</option>
+                <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+                <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+                <option value="10">October</option><option value="11">November</option><option value="12">December</option>
               </select>
             </div>
             <div class="form-group">
@@ -1033,15 +1061,10 @@
             </div>
           </div>
 
-          <!-- OPTIONAL PREPAYMENT & EXTRA EMI SECTION -->
           <div class="opt-in-box">
             <div class="opt-in-header" data-i18n="opt_hdr">⚡ Optional: Pay Extra EMI or Lump Sum</div>
-
             <div class="toggle-row">
-              <label>
-                <input type="checkbox" id="chkExtraEmi">
-                <span data-i18n="chk_extra_emi">Pay Extra Monthly EMI (₹)</span>
-              </label>
+              <label><input type="checkbox" id="chkExtraEmi"><span data-i18n="chk_extra_emi">Pay Extra Monthly EMI (₹)</span></label>
             </div>
             <div id="panelExtraEmi" class="opt-panel hidden">
               <div class="form-group" style="margin-bottom:0">
@@ -1049,12 +1072,8 @@
                 <input type="number" id="extraMonthlyEmi" class="tabular" placeholder="e.g. 5000" min="0" max="10000000" step="500">
               </div>
             </div>
-
             <div class="toggle-row">
-              <label>
-                <input type="checkbox" id="chkStepUp">
-                <span data-i18n="chk_stepup">Increase EMI Every Year (%)</span>
-              </label>
+              <label><input type="checkbox" id="chkStepUp"><span data-i18n="chk_stepup">Increase EMI Every Year (%)</span></label>
             </div>
             <div id="panelStepUp" class="opt-panel hidden">
               <div class="form-group" style="margin-bottom:0">
@@ -1062,12 +1081,8 @@
                 <input type="number" id="emiStepUp" class="tabular" placeholder="e.g. 10" min="0" max="50" step="1">
               </div>
             </div>
-
             <div class="toggle-row">
-              <label>
-                <input type="checkbox" id="chkLumpSum">
-                <span data-i18n="chk_lump">Make Annual Lump Sum Prepayment (₹)</span>
-              </label>
+              <label><input type="checkbox" id="chkLumpSum"><span data-i18n="chk_lump">Make Annual Lump Sum Prepayment (₹)</span></label>
             </div>
             <div id="panelLumpSum" class="opt-panel hidden">
               <div class="form-group">
@@ -1078,18 +1093,10 @@
                 <div class="form-group" style="margin-bottom:0">
                   <label><span data-i18n="lbl_lump_m">Payment Month</span></label>
                   <select id="lumpMonth">
-                    <option value="1">January</option>
-                    <option value="2">February</option>
-                    <option value="3">March</option>
-                    <option value="4">April</option>
-                    <option value="5">May</option>
-                    <option value="6">June</option>
-                    <option value="7">July</option>
-                    <option value="8">August</option>
-                    <option value="9">September</option>
-                    <option value="10">October</option>
-                    <option value="11">November</option>
-                    <option value="12" selected>December</option>
+                    <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+                    <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+                    <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+                    <option value="10">October</option><option value="11">November</option><option value="12" selected>December</option>
                   </select>
                 </div>
                 <div class="form-group" style="margin-bottom:0">
@@ -1104,33 +1111,14 @@
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: KPI CARDS, SMART TIPS, TABLE & CHART -->
         <div class="calc-results">
           <div class="kpi-grid">
-            <div class="kpi-card">
-              <small data-i18n="kpi_emi">Standard Monthly EMI</small>
-              <strong id="kpiStdEmi" class="tabular">₹43,391</strong>
-            </div>
-            <div class="kpi-card">
-              <small data-i18n="kpi_std_int">Normal Total Interest</small>
-              <strong id="kpiStdInt" class="tabular">₹54,13,879</strong>
-            </div>
-            <div class="kpi-card highlight">
-              <small data-i18n="kpi_your_int">Your Plan Interest</small>
-              <strong id="kpiYourInt" class="tabular">₹54,13,879</strong>
-            </div>
-            <div class="kpi-card highlight">
-              <small data-i18n="kpi_saved_int">Interest Saved</small>
-              <strong id="kpiSavedInt" class="tabular">₹0</strong>
-            </div>
-            <div class="kpi-card highlight">
-              <small data-i18n="kpi_saved_mos">Tenure Saved</small>
-              <strong id="kpiSavedMos" class="tabular">0 Mos (0.0 Yrs)</strong>
-            </div>
-            <div class="kpi-card">
-              <small data-i18n="kpi_close_dt">Loan Closure Date</small>
-              <strong id="kpiCloseDt" class="tabular">Dec 2045</strong>
-            </div>
+            <div class="kpi-card"><small data-i18n="kpi_emi">Standard Monthly EMI</small><strong id="kpiStdEmi" class="tabular">₹43,391</strong></div>
+            <div class="kpi-card"><small data-i18n="kpi_std_int">Normal Total Interest</small><strong id="kpiStdInt" class="tabular">₹54,13,879</strong></div>
+            <div class="kpi-card highlight"><small data-i18n="kpi_your_int">Your Plan Interest</small><strong id="kpiYourInt" class="tabular">₹54,13,879</strong></div>
+            <div class="kpi-card highlight"><small data-i18n="kpi_saved_int">Interest Saved</small><strong id="kpiSavedInt" class="tabular">₹0</strong></div>
+            <div class="kpi-card highlight"><small data-i18n="kpi_saved_mos">Tenure Saved</small><strong id="kpiSavedMos" class="tabular">0 Mos (0.0 Yrs)</strong></div>
+            <div class="kpi-card"><small data-i18n="kpi_close_dt">Loan Closure Date</small><strong id="kpiCloseDt" class="tabular">Dec 2045</strong></div>
           </div>
 
           <div class="tips-box">
@@ -1162,94 +1150,56 @@
           </div>
 
           <div class="calc-cta">
-            <span data-i18n="calc_cta_txt">Want to discuss this loan plan with our advisor?</span>
-            <a id="waCalcLink" class="btn btn-primary" href="https://wa.me/919702728095" target="_blank" rel="noopener" data-i18n="calc_cta_btn">Share Plan on WhatsApp</a>
+            <span data-i18n="calc_cta_txt">Want to discuss this loan plan with Nikhil Gupta?</span>
+            <a id="waCalcLink" class="btn btn-primary" href="https://wa.me/917977503822" target="_blank" rel="noopener" data-i18n="calc_cta_btn">Share Plan on WhatsApp</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= LOAN ASSISTANCE SERVICES ================= -->
-    <section id="services">
+    <!-- ================= LOAN ASSISTANCE HORIZONTAL SHOWCASE TRACK ================= -->
+    <section id="services" class="reveal">
       <div class="section-title">
-        <h2 data-i18n="srv_title">Loan assistance services</h2>
-        <p data-i18n="srv_sub">Support for common borrowing requirements (1%–2% fee on disbursed amount)</p>
+        <div>
+          <h2 data-i18n="srv_title">Loan assistance services</h2>
+          <p data-i18n="srv_sub">Support for common borrowing requirements (1%–2% fee on disbursed amount)</p>
+        </div>
+        <div class="track-nav">
+          <button type="button" class="track-btn" onclick="scrollTrack('loanTrack', -320)" aria-label="Scroll Left">‹</button>
+          <button type="button" class="track-btn" onclick="scrollTrack('loanTrack', 320)" aria-label="Scroll Right">›</button>
+        </div>
       </div>
-      <div class="grid">
-        <article class="bento-card service">
-          <div class="symbol">🏠</div>
-          <h3 data-i18n="s1_title">Home Loan</h3>
-          <p data-i18n="s1_desc">Assistance with home-loan enquiries, documentation and application coordination.</p>
-        </article>
-        <article class="bento-card service">
-          <div class="symbol">👤</div>
-          <h3 data-i18n="s2_title">Personal Loan</h3>
-          <p data-i18n="s2_desc">Understand available options and the documents generally required for an application.</p>
-        </article>
-        <article class="bento-card service">
-          <div class="symbol">🏢</div>
-          <h3 data-i18n="s3_title">Business Loan</h3>
-          <p data-i18n="s3_desc">Guidance for business-funding enquiries, subject to lender criteria.</p>
-        </article>
-        <article class="bento-card service">
-          <div class="symbol">🏡</div>
-          <h3 data-i18n="s4_title">Loan Against Property</h3>
-          <p data-i18n="s4_desc">Application assistance for eligible property owners exploring secured finance.</p>
-        </article>
-        <article class="bento-card service">
-          <div class="symbol">🔄</div>
-          <h3 data-i18n="s5_title">Balance Transfer</h3>
-          <p data-i18n="s5_desc">Help reviewing a possible home-loan balance transfer and the required paperwork.</p>
-        </article>
-        <article class="bento-card service">
-          <div class="symbol">📋</div>
-          <h3 data-i18n="s6_title">Documentation Support</h3>
-          <p data-i18n="s6_desc">Understand the typical documents and steps involved in a loan application.</p>
-        </article>
+      <div class="showcase-track" id="loanTrack">
+        <article class="bento-card service"><div class="symbol">🏠</div><h3 data-i18n="s1_title">Home Loan</h3><p data-i18n="s1_desc">Assistance with home-loan enquiries, documentation and application coordination.</p></article>
+        <article class="bento-card service"><div class="symbol">👤</div><h3 data-i18n="s2_title">Personal Loan</h3><p data-i18n="s2_desc">Understand available options and the documents generally required for an application.</p></article>
+        <article class="bento-card service"><div class="symbol">🏢</div><h3 data-i18n="s3_title">Business Loan</h3><p data-i18n="s3_desc">Guidance for business-funding enquiries, subject to lender criteria.</p></article>
+        <article class="bento-card service"><div class="symbol">🏡</div><h3 data-i18n="s4_title">Loan Against Property</h3><p data-i18n="s4_desc">Application assistance for eligible property owners exploring secured finance.</p></article>
+        <article class="bento-card service"><div class="symbol">🔄</div><h3 data-i18n="s5_title">Balance Transfer</h3><p data-i18n="s5_desc">Help reviewing a possible home-loan balance transfer and the required paperwork.</p></article>
+        <article class="bento-card service"><div class="symbol">📋</div><h3 data-i18n="s6_title">Documentation Support</h3><p data-i18n="s6_desc">Understand the typical documents and steps involved in a loan application.</p></article>
       </div>
     </section>
 
     <!-- ================= INSURANCE ADVISORY SERVICES ================= -->
-    <section id="insurance">
+    <section id="insurance" class="reveal">
       <div class="section-title">
-        <h2 data-i18n="ins_title">Insurance Advisory Services</h2>
-        <p data-i18n="ins_sub">Compare policies and protect your family &amp; assets with zero client commission</p>
+        <div>
+          <h2 data-i18n="ins_title">Insurance Advisory Services</h2>
+          <p data-i18n="ins_sub">Compare policies and protect your family &amp; assets with zero client commission</p>
+        </div>
       </div>
       <div class="grid">
-        <article class="bento-card service">
-          <div class="symbol">🏥</div>
-          <h3 data-i18n="i1_title">Health Insurance</h3>
-          <p data-i18n="i1_desc">Individual, family floater, and senior citizen medical cover options to safeguard against hospitalization expenses.</p>
-          <span class="ins-tag" data-i18n="ins_zero_badge">✓ Zero Client Commission</span>
-        </article>
-        <article class="bento-card service">
-          <div class="symbol">🚗</div>
-          <h3 data-i18n="i2_title">Motor Insurance</h3>
-          <p data-i18n="i2_desc">Comprehensive and third-party car &amp; two-wheeler policies, renewals, and add-on cover guidance.</p>
-          <span class="ins-tag" data-i18n="ins_zero_badge">✓ Zero Client Commission</span>
-        </article>
-        <article class="bento-card service">
-          <div class="symbol">🛡️</div>
-          <h3 data-i18n="i3_title">Life Insurance</h3>
-          <p data-i18n="i3_desc">Pure term protection and savings-linked life cover plans tailored to your family's long-term security.</p>
-          <span class="ins-tag" data-i18n="ins_zero_badge">✓ Zero Client Commission</span>
-        </article>
+        <article class="bento-card service"><div class="symbol">🏥</div><h3 data-i18n="i1_title">Health Insurance</h3><p data-i18n="i1_desc">Individual, family floater, and senior citizen medical cover options to safeguard against hospitalization expenses.</p><span class="ins-tag" data-i18n="ins_zero_badge">✓ Zero Client Commission</span></article>
+        <article class="bento-card service"><div class="symbol">🚗</div><h3 data-i18n="i2_title">Motor Insurance</h3><p data-i18n="i2_desc">Comprehensive and third-party car &amp; two-wheeler policies, renewals, and add-on cover guidance.</p><span class="ins-tag" data-i18n="ins_zero_badge">✓ Zero Client Commission</span></article>
+        <article class="bento-card service"><div class="symbol">🛡️</div><h3 data-i18n="i3_title">Life Insurance</h3><p data-i18n="i3_desc">Pure term protection and savings-linked life cover plans tailored to your family's long-term security.</p><span class="ins-tag" data-i18n="ins_zero_badge">✓ Zero Client Commission</span></article>
       </div>
 
-      <!-- ================= QUICK CALLBACK & QUOTE REQUEST FORM ================= -->
       <div class="bento-card callback-card" id="callback">
         <h3 data-i18n="cb_title">📞 Request a Free Callback or Insurance / Loan Quote</h3>
-        <p data-i18n="cb_sub">Leave your details below and we will reach out during working hours (11:00 AM – 7:00 PM).</p>
+        <p data-i18n="cb_sub">Leave your details below and Nikhil Gupta's team will reach out during working hours (11:00 AM – 7:00 PM).</p>
         <form onsubmit="submitCallbackForm(event)">
           <div class="cb-grid">
-            <div class="cb-field">
-              <label for="cbName" data-i18n="cb_lbl_name">Your Name *</label>
-              <input type="text" id="cbName" required placeholder="e.g. Rahul Sharma">
-            </div>
-            <div class="cb-field">
-              <label for="cbPhone" data-i18n="cb_lbl_phone">Mobile Number *</label>
-              <input type="tel" id="cbPhone" required placeholder="e.g. 98XXXXXXXX" pattern="[0-9+\s-]{10,15}">
-            </div>
+            <div class="cb-field"><label for="cbName" data-i18n="cb_lbl_name">Your Name *</label><input type="text" id="cbName" required placeholder="e.g. Rahul Sharma"></div>
+            <div class="cb-field"><label for="cbPhone" data-i18n="cb_lbl_phone">Mobile Number *</label><input type="tel" id="cbPhone" required placeholder="e.g. 98XXXXXXXX" pattern="[0-9+\s-]{10,15}"></div>
             <div class="cb-field">
               <label for="cbService" data-i18n="cb_lbl_srv">Service Required</label>
               <select id="cbService">
@@ -1263,10 +1213,7 @@
                 <option value="Life Insurance">Life Insurance (₹0 Fee)</option>
               </select>
             </div>
-            <div class="cb-field">
-              <label for="cbNotes" data-i18n="cb_lbl_notes">Amount / Vehicle / Age (Optional)</label>
-              <input type="text" id="cbNotes" placeholder="e.g. ₹35L or Family of 4">
-            </div>
+            <div class="cb-field"><label for="cbNotes" data-i18n="cb_lbl_notes">Amount / Vehicle / Age (Optional)</label><input type="text" id="cbNotes" placeholder="e.g. ₹35L or Family of 4"></div>
           </div>
           <div class="cb-actions">
             <button type="submit" class="btn btn-primary" data-i18n="cb_btn_wa">Send Callback via WhatsApp</button>
@@ -1277,8 +1224,38 @@
       </div>
     </section>
 
+    <!-- ================= CLIENT TESTIMONIALS ================= -->
+    <section class="reveal">
+      <div class="section-title">
+        <div>
+          <h2>Trusted by Clients in Bhayander &amp; Mumbai</h2>
+          <p>Transparent advice and responsive coordination from start to finish</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="bento-card testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Nikhil Gupta helped us evaluate a home loan balance transfer cleanly with zero hidden surprises. The EMI prepayment math saved us lakhs."</p>
+          <strong>Rajesh P.</strong>
+          <span>Bhayander West • Home Loan Balance Transfer</span>
+        </div>
+        <div class="bento-card testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Got our family floater health insurance policy explained line-by-line with zero client commission. Very clear and honest guidance."</p>
+          <strong>Sneha M.</strong>
+          <span>Mira Road, Mumbai • Health Insurance</span>
+        </div>
+        <div class="bento-card testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Fast documentation coordination for our business loan. Fees were clearly disclosed upfront and only payable upon disbursement."</p>
+          <strong>Amit S.</strong>
+          <span>Bhayander East • Business Loan</span>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= LENDER & INSURER NETWORK STRIP ================= -->
-    <section aria-label="Supported Institutions">
+    <section class="reveal" aria-label="Supported Institutions">
       <div class="bento-card partners-strip">
         <h4 data-i18n="net_title">Application Coordination Across Leading Banks, NBFCs &amp; Insurers</h4>
         <div class="partner-pills">
@@ -1292,75 +1269,129 @@
       </div>
     </section>
 
-    <!-- ================= HOW IT WORKS ================= -->
-    <section id="process">
+    <!-- ================= FAQ ACCORDION ================= -->
+    <section id="faq" class="reveal">
       <div class="section-title">
-        <h2 data-i18n="proc_title">How it works</h2>
-        <p data-i18n="proc_sub">A straightforward enquiry and application-support process</p>
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers about fees, eligibility, and insurance advisory</p>
+        </div>
       </div>
-      <div class="steps">
-        <div class="bento-card step">
-          <strong data-i18n="st1_num">STEP 01</strong>
-          <h3 data-i18n="st1_title">Share requirement</h3>
-          <p data-i18n="st1_desc">Tell us the loan or insurance cover and approximate amount you are considering.</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">When do I pay the 1%–2% loan consultancy fee? <span class="faq-icon">+</span></button>
+          <div class="faq-a">The 1% to 2% consultancy fee is payable strictly upon successful disbursement of the loan amount—not upfront for initial eligibility checks or discussions.</div>
         </div>
-        <div class="bento-card step">
-          <strong data-i18n="st2_num">STEP 02</strong>
-          <h3 data-i18n="st2_title">Initial discussion</h3>
-          <p data-i18n="st2_desc">Discuss your profile, broad eligibility factors, policy features and document checklist.</p>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">Is there any fee for Health, Motor, or Life Insurance guidance? <span class="faq-icon">+</span></button>
+          <div class="faq-a">No. We charge ₹0 client commission or consultancy fee for Health, Motor, and Life Insurance policies.</div>
         </div>
-        <div class="bento-card step">
-          <strong data-i18n="st3_num">STEP 03</strong>
-          <h3 data-i18n="st3_title">Application support</h3>
-          <p data-i18n="st3_desc">If you choose to proceed, application coordination is arranged through the relevant lender or insurer.</p>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">Do you serve clients outside Bhayander? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Our office is in Bhayander, Mumbai, Maharashtra, and we assist clients across Mumbai, Thane, Mira-Bhayander, and nearby regions via WhatsApp and phone.</div>
         </div>
-        <div class="bento-card step">
-          <strong data-i18n="st4_num">STEP 04</strong>
-          <h3 data-i18n="st4_title">Approval &amp; issuance</h3>
-          <p data-i18n="st4_desc">The lender or insurer independently reviews and finalizes approval, rate, terms, and policy issuance.</p>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">Does RAJ CONSULTANTS directly approve or reject loans? <span class="faq-icon">+</span></button>
+          <div class="faq-a">No. We act as an independent facilitator coordinating your application and documents. Final sanction, interest rates, and policy issuance are decided solely by the bank, NBFC, or insurer.</div>
         </div>
       </div>
     </section>
 
     <!-- ================= CONTACT BENTO ================= -->
-    <section id="contact">
+    <section id="contact" class="reveal">
       <div class="contact-bento">
         <div class="bento-card contact-info-card">
           <h2 data-i18n="cnt_title">Have a loan or insurance question?</h2>
-          <p data-i18n="cnt_sub">Contact RAJ CONSULTANCY for an initial discussion or visit our office.</p>
+          <p data-i18n="cnt_sub">Contact <strong>Nikhil Gupta</strong> at RAJ CONSULTANTS for an initial discussion or visit our office.</p>
           <div class="contact-details">
-            <div class="contact-item"><span>📞</span><span><strong data-i18n="cnt_phone_lbl">Phone / WhatsApp:</strong> <a href="tel:+919702728095">+91 97027 28095</a></span></div>
+            <div class="contact-item"><span>👤</span><span><strong>Lead Advisor:</strong> Nikhil Gupta</span></div>
+            <div class="contact-item"><span>📞</span><span><strong data-i18n="cnt_phone_lbl">Phone / WhatsApp:</strong> <a href="tel:+917977503822">+91 79775 03822</a></span></div>
             <div class="contact-item"><span>✉️</span><span><strong data-i18n="cnt_email_lbl">Email:</strong> <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a></span></div>
-            <div class="contact-item"><span>📍</span><span><strong data-i18n="cnt_addr_lbl">Office Address:</strong> <a href="https://maps.google.com/?q=102,+Mena+Mansion,+Shiv+Sena+Galli,+401101" target="_blank" rel="noopener" data-i18n="cnt_addr_val">102, Mena Mansion, Shiv Sena Galli, 401101</a></span></div>
+            <div class="contact-item"><span>📍</span><span><strong data-i18n="cnt_addr_lbl">Office Address:</strong> <a href="https://maps.google.com/?q=Bhayander,+Mumbai,+Maharashtra" target="_blank" rel="noopener" data-i18n="cnt_addr_val">Bhayander, Mumbai, Maharashtra</a></span></div>
             <div class="contact-item"><span>🕒</span><span><strong data-i18n="cnt_hrs_lbl">Working Hours:</strong> <span data-i18n="cnt_hrs_val">Monday to Saturday, 11:00 AM – 7:00 PM (Sunday Closed)</span></span></div>
           </div>
         </div>
         <div class="contact-actions-card">
           <h3 data-i18n="act_title">Connect with us</h3>
           <p data-i18n="act_sub">Reach out directly during working hours for assistance.</p>
-          <a class="btn btn-white" href="https://wa.me/919702728095?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20loan%20or%20insurance%20requirement." target="_blank" rel="noopener" data-i18n="act_wa">Chat on WhatsApp</a>
-          <a class="btn btn-glass-light" href="tel:+919702728095" data-i18n="act_call">Call Now</a>
-          <a class="btn btn-glass-light" href="mailto:rajconsultants23@gmail.com?subject=Loan%20%26%20Insurance%20Enquiry%20-%20RAJ%20CONSULTANCY" data-i18n="act_email">Send Email</a>
+          <a class="btn btn-white" href="https://wa.me/917977503822?text=Hello%20Nikhil%20Gupta%2C%20I%20would%20like%20to%20discuss%20a%20loan%20or%20insurance%20requirement." target="_blank" rel="noopener" data-i18n="act_wa">Chat on WhatsApp</a>
+          <a class="btn btn-glass-light" href="tel:+917977503822" data-i18n="act_call">Call Now</a>
+          <a class="btn btn-glass-light" href="mailto:rajconsultants23@gmail.com?subject=Loan%20%26%20Insurance%20Enquiry%20-%20RAJ%20CONSULTANTS" data-i18n="act_email">Send Email</a>
         </div>
       </div>
     </section>
 
-    <div class="disclaimer">
+    <div class="disclaimer reveal">
       <div data-i18n="disclaimer">
-        <strong>Important Disclosure &amp; Fee Transparency:</strong> RAJ CONSULTANCY provides loan-processing coordination and Health, Motor, and Life Insurance advisory support; it is not itself a bank, NBFC, or insurance company. For loan processing services, a consultancy fee of <strong>1% to 2%</strong> is charged to the client strictly on the <strong>final disbursed loan amount</strong>. <strong>No commission or consultancy fee is charged to clients for insurance services.</strong> Final loan sanction, interest rate, charges, tenure, and insurance policy underwriting/issuance are solely determined by the respective lender or insurer. Customers should review the lender's Key Facts Statement, loan agreement, and policy wordings before accepting an offer.
+        <strong>Important Disclosure &amp; Fee Transparency:</strong> RAJ CONSULTANTS (led by Nikhil Gupta) provides loan-processing coordination and Health, Motor, and Life Insurance advisory support; it is not itself a bank, NBFC, or insurance company. For loan processing services, a consultancy fee of <strong>1% to 2%</strong> is charged to the client strictly on the <strong>final disbursed loan amount</strong>. <strong>No commission or consultancy fee is charged to clients for insurance services.</strong> Final loan sanction, interest rate, charges, tenure, and insurance policy underwriting/issuance are solely determined by the respective lender or insurer.
       </div>
       <button type="button" class="disclaimer-link" onclick="openDisclosureModal()" data-i18n="reopen_modal">View Fee &amp; Service Disclosure Popup</button>
     </div>
   </main>
 
   <footer>
-    <span data-i18n="footer_copy">© <span id="year"></span> RAJ CONSULTANCY (Loan &amp; Insurance Assistance) · 102, Mena Mansion, Shiv Sena Galli, 401101</span><br>
-    <a href="tel:+919702728095">+91 97027 28095</a> · <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a> · <span data-i18n="footer_hrs">Mon–Sat: 11:00 AM – 7:00 PM</span>
+    <img src="1000020026.png" alt="RAJ CONSULTANTS Logo" class="footer-logo" onerror="this.style.display='none'"><br>
+    <span data-i18n="footer_copy">© <span id="year"></span> RAJ CONSULTANTS (Nikhil Gupta) · Bhayander, Mumbai, Maharashtra</span><br>
+    <a href="tel:+917977503822">+91 79775 03822</a> · <a href="mailto:rajconsultants23@gmail.com">rajconsultants23@gmail.com</a> · <span data-i18n="footer_hrs">Mon–Sat: 11:00 AM – 7:00 PM</span>
   </footer>
+
+  <!-- Floating WhatsApp Quick Action -->
+  <a href="https://wa.me/917977503822?text=Hello%20RAJ%20CONSULTANTS%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener" class="float-wa" aria-label="Chat on WhatsApp">
+    <span>💬 WhatsApp</span>
+  </a>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    // Header glass shadow on scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 12);
+    });
+
+    // Scroll reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Hero Carousel
+    let currentSlide = 0;
+    const totalSlides = 5;
+    let slideTimer = setInterval(() => moveSlide(1), 5500);
+    function updateCarousel() {
+      document.getElementById('heroTrack').style.transform = `translateX(-${currentSlide * 100}%)`;
+      document.querySelectorAll('.carousel-dot').forEach((dot, idx) => dot.classList.toggle('active', idx === currentSlide));
+    }
+    function moveSlide(dir) {
+      currentSlide = (currentSlide + dir + totalSlides) % totalSlides;
+      updateCarousel();
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => moveSlide(1), 5500);
+    }
+    function goToSlide(idx) {
+      currentSlide = idx;
+      updateCarousel();
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => moveSlide(1), 5500);
+    }
+
+    // Horizontal track scrolling
+    function scrollTrack(id, amt) {
+      document.getElementById(id).scrollBy({ left: amt, behavior: 'smooth' });
+    }
+
+    // FAQ Accordion
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+    }
+
+    // Disclosure Modal
     function closeDisclosureModal() {
       document.getElementById('disclosureModal').classList.add('hidden');
       document.documentElement.style.overflow = '';
@@ -1375,16 +1406,15 @@
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
 
+    // Forms
     function submitHeroConsult(e) {
       e.preventDefault();
       const phone = document.getElementById('heroPhoneInput').value.trim();
       if (!phone) return;
-      const msg = encodeURIComponent(
-        `Hello RAJ CONSULTANCY, I would like a free consultation regarding a Loan or Insurance.\n• My Phone Number: ${phone}`
-      );
-      window.open(`https://wa.me/919702728095?text=${msg}`, '_blank', 'noopener');
+      const msg = encodeURIComponent(`Hello Nikhil Gupta (RAJ CONSULTANTS), I would like a free consultation regarding a Loan or Insurance.
+• My Phone Number: ${phone}`);
+      window.open(`https://wa.me/917977503822?text=${msg}`, '_blank', 'noopener');
     }
-
     function submitCallbackForm(e) {
       e.preventDefault();
       const name = document.getElementById('cbName').value.trim();
@@ -1392,53 +1422,47 @@
       const service = document.getElementById('cbService').value;
       const notes = document.getElementById('cbNotes').value.trim();
       if (!name || !phone) return;
-
-      const msg = encodeURIComponent(
-        `Hello RAJ CONSULTANCY, please call me back:\n` +
-        `• Name: ${name}\n` +
-        `• Phone: ${phone}\n` +
-        `• Service: ${service}` +
-        (notes ? `\n• Details: ${notes}` : ``)
-      );
-      window.open(`https://wa.me/919702728095?text=${msg}`, '_blank', 'noopener');
+      const msg = encodeURIComponent(`Hello Nikhil Gupta (RAJ CONSULTANTS), please call me back:
+• Name: ${name}
+• Phone: ${phone}
+• Service: ${service}` + (notes ? `
+• Details: ${notes}` : ``));
+      window.open(`https://wa.me/917977503822?text=${msg}`, '_blank', 'noopener');
       const statusEl = document.getElementById('cbStatus');
       statusEl.textContent = currentLang === 'hi' ? '✓ WhatsApp खुल रहा है...' : '✓ Opening WhatsApp with your callback request...';
       statusEl.style.display = 'inline-block';
     }
-
     function sendCallbackEmail() {
       const name = document.getElementById('cbName').value.trim() || 'Prospective Client';
       const phone = document.getElementById('cbPhone').value.trim() || 'Not provided';
       const service = document.getElementById('cbService').value;
       const notes = document.getElementById('cbNotes').value.trim() || 'N/A';
-
       const subj = encodeURIComponent(`Callback Request: ${service} - ${name}`);
-      const body = encodeURIComponent(
-        `Hello RAJ CONSULTANCY,\n\nPlease call me back regarding:\n` +
-        `Name: ${name}\nMobile: ${phone}\nService Required: ${service}\nAdditional Details: ${notes}\n\nThank you.`
-      );
+      const body = encodeURIComponent(`Hello Nikhil Gupta (RAJ CONSULTANTS),
+
+Please call me back regarding:
+Name: ${name}
+Mobile: ${phone}
+Service Required: ${service}
+Additional Details: ${notes}
+
+Thank you.`);
       window.location.href = `mailto:rajconsultants23@gmail.com?subject=${subj}&body=${body}`;
     }
 
-    function formatINR(num) {
-      if (!isFinite(num)) return "₹0";
-      return "₹" + Math.round(num).toLocaleString("en-IN");
-    }
-
+    // EMI Calculator
+    function formatINR(num) { return !isFinite(num) ? "₹0" : "₹" + Math.round(num).toLocaleString("en-IN"); }
     const monthNamesShort = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     function formatMonthYear(startYear, startMonth, monthsElapsed) {
       const totalMonths = (startYear * 12 + (startMonth - 1)) + Math.max(0, monthsElapsed - 1);
       return monthNamesShort[totalMonths % 12] + " " + Math.floor(totalMonths / 12);
     }
-
     function simulateScenario(P, annualRate, tenureYears, startMonth, startYear, extraEmiAmt, stepUpPct, lumpSumAmt, lumpMonth, prepayOption) {
       const r = annualRate / 12 / 100;
       const n = tenureYears * 12;
       const stdEmi = r > 0 ? (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : P / n;
-
       let balance = P, currentEmi = stdEmi + extraEmiAmt, totalInterest = 0, totalPrincipal = 0, months = 0;
       const yearlyBalances = [P];
-
       for (let m = 1; m <= 360; m++) {
         if (balance <= 0.5) break;
         months = m;
@@ -1446,15 +1470,11 @@
         const interest = balance * r;
         const scheduledEmi = Math.min(balance + interest, currentEmi);
         const principal = Math.max(0, scheduledEmi - interest);
-        balance -= principal;
-        totalInterest += interest;
-        totalPrincipal += principal;
-
+        balance -= principal; totalInterest += interest; totalPrincipal += principal;
         const calMonth = ((startMonth - 1 + (m - 1)) % 12) + 1;
         if (lumpSumAmt > 0 && calMonth === lumpMonth && balance > 0.5) {
           const lumpPaid = Math.min(balance, lumpSumAmt);
-          balance -= lumpPaid;
-          totalPrincipal += lumpPaid;
+          balance -= lumpPaid; totalPrincipal += lumpPaid;
           if (prepayOption === "emi" && balance > 0.5) {
             const remMonths = Math.max(1, n - m);
             const baseRecalc = r > 0 ? (balance * r * Math.pow(1 + r, remMonths)) / (Math.pow(1 + r, remMonths) - 1) : balance / remMonths;
@@ -1464,56 +1484,32 @@
         if (m % 12 === 0) yearlyBalances.push(Math.max(0, balance));
       }
       while (yearlyBalances.length <= tenureYears) yearlyBalances.push(0);
-
-      return {
-        stdEmi,
-        months,
-        closureDate: formatMonthYear(startYear, startMonth, months),
-        totalInterest,
-        totalOutflow: totalPrincipal + totalInterest,
-        yearlyBalances: yearlyBalances.slice(0, tenureYears + 1)
-      };
+      return { stdEmi, months, closureDate: formatMonthYear(startYear, startMonth, months), totalInterest, yearlyBalances: yearlyBalances.slice(0, tenureYears + 1) };
     }
-
     function applyTip(type, val) {
-      if (type === "extraEmi") {
-        document.getElementById("chkExtraEmi").checked = true;
-        document.getElementById("panelExtraEmi").classList.remove("hidden");
-        document.getElementById("extraMonthlyEmi").value = val;
-      } else if (type === "stepUp") {
-        document.getElementById("chkStepUp").checked = true;
-        document.getElementById("panelStepUp").classList.remove("hidden");
-        document.getElementById("emiStepUp").value = val;
-      } else if (type === "lumpSum") {
-        document.getElementById("chkLumpSum").checked = true;
-        document.getElementById("panelLumpSum").classList.remove("hidden");
-        document.getElementById("lumpSum").value = val;
-      }
+      if (type === "extraEmi") { document.getElementById("chkExtraEmi").checked = true; document.getElementById("panelExtraEmi").classList.remove("hidden"); document.getElementById("extraMonthlyEmi").value = val; }
+      else if (type === "stepUp") { document.getElementById("chkStepUp").checked = true; document.getElementById("panelStepUp").classList.remove("hidden"); document.getElementById("emiStepUp").value = val; }
+      else if (type === "lumpSum") { document.getElementById("chkLumpSum").checked = true; document.getElementById("panelLumpSum").classList.remove("hidden"); document.getElementById("lumpSum").value = val; }
       updateCalculator();
     }
-
     function updateCalculator() {
       const P = Math.max(10000, parseFloat(document.getElementById("loanAmount").value) || 5000000);
       const rate = Math.max(0.1, parseFloat(document.getElementById("interestRate").value) || 8.5);
       const years = Math.min(30, Math.max(1, parseInt(document.getElementById("loanTenure").value) || 20));
       const startMonth = parseInt(document.getElementById("startMonth").value) || 1;
       const startYear = parseInt(document.getElementById("startYear").value) || 2026;
-
       const userExtraEmi = document.getElementById("chkExtraEmi").checked ? Math.max(0, parseFloat(document.getElementById("extraMonthlyEmi").value) || 0) : 0;
       const userStepUp = document.getElementById("chkStepUp").checked ? Math.max(0, parseFloat(document.getElementById("emiStepUp").value) || 0) : 0;
       const userLumpSum = document.getElementById("chkLumpSum").checked ? Math.max(0, parseFloat(document.getElementById("lumpSum").value) || 0) : 0;
       const lumpMonth = parseInt(document.getElementById("lumpMonth").value) || 12;
       const prepayOption = document.getElementById("prepayOption").value;
-
       document.getElementById("disp_amount").textContent = formatINR(P);
 
       const s1 = simulateScenario(P, rate, years, startMonth, startYear, 0, 0, 0, lumpMonth, "tenure");
       const userPlan = simulateScenario(P, rate, years, startMonth, startYear, userExtraEmi, userStepUp, userLumpSum, lumpMonth, prepayOption);
-
       const tipExtraAmt = Math.max(2000, Math.round((s1.stdEmi * 0.15) / 500) * 500);
       const tipStepPct = 10;
       const tipLumpAmt = Math.max(25000, Math.round((P * 0.02) / 5000) * 5000);
-
       const simExtraOnly = simulateScenario(P, rate, years, startMonth, startYear, userExtraEmi > 0 ? userExtraEmi : tipExtraAmt, 0, 0, lumpMonth, "tenure");
       const simStepOnly = simulateScenario(P, rate, years, startMonth, startYear, 0, userStepUp > 0 ? userStepUp : tipStepPct, 0, lumpMonth, "tenure");
       const simLumpOnly = simulateScenario(P, rate, years, startMonth, startYear, 0, 0, userLumpSum > 0 ? userLumpSum : tipLumpAmt, lumpMonth, prepayOption);
@@ -1522,7 +1518,6 @@
       const savedInt = Math.max(0, s1.totalInterest - userPlan.totalInterest);
       const savedMos = Math.max(0, s1.months - userPlan.months);
       const savedYrs = (savedMos / 12).toFixed(1);
-
       document.getElementById("kpiStdEmi").textContent = formatINR(s1.stdEmi);
       document.getElementById("kpiStdInt").textContent = formatINR(s1.totalInterest);
       document.getElementById("kpiYourInt").textContent = formatINR(userPlan.totalInterest);
@@ -1530,113 +1525,67 @@
       document.getElementById("kpiSavedMos").textContent = currentLang === "hi" ? `${savedMos} माह (${savedYrs} वर्ष)` : `${savedMos} Mos (${savedYrs} Yrs)`;
       document.getElementById("kpiCloseDt").textContent = userPlan.closureDate;
 
-      const tipsList = document.getElementById("smartTipsList");
-      tipsList.innerHTML = "";
+      const tipsList = document.getElementById("smartTipsList"); tipsList.innerHTML = "";
       const tips = [];
-
       if (userStepUp === 0) {
         const saveStep = Math.max(0, s1.totalInterest - simStepOnly.totalInterest);
         const mosStep = Math.max(0, s1.months - simStepOnly.months);
-        tips.push({
-          text: currentLang === "hi"
-            ? `यदि आप हर साल EMI में <strong>${tipStepPct}% की वृद्धि</strong> करते हैं, तो आप <strong>${formatINR(saveStep)}</strong> ब्याज और <strong>${(mosStep/12).toFixed(1)} वर्ष</strong> बचा सकते हैं।`
-            : `If you increase your EMI by <strong>${tipStepPct}% yearly</strong>, you will save <strong>${formatINR(saveStep)}</strong> in interest and close <strong>${(mosStep/12).toFixed(1)} yrs</strong> early.`,
-          type: "stepUp", val: tipStepPct
-        });
+        tips.push({ text: `If you increase your EMI by <strong>${tipStepPct}% yearly</strong>, you will save <strong>${formatINR(saveStep)}</strong> in interest and close <strong>${(mosStep/12).toFixed(1)} yrs</strong> early.`, type: "stepUp", val: tipStepPct });
       }
       if (userExtraEmi === 0) {
         const saveEx = Math.max(0, s1.totalInterest - simExtraOnly.totalInterest);
         const mosEx = Math.max(0, s1.months - simExtraOnly.months);
-        tips.push({
-          text: currentLang === "hi"
-            ? `यदि आप हर महीने <strong>${formatINR(tipExtraAmt)} अतिरिक्त EMI</strong> देते हैं, तो आप <strong>${formatINR(saveEx)}</strong> ब्याज और <strong>${mosEx} माह</strong> बचा सकते हैं।`
-            : `If you pay <strong>${formatINR(tipExtraAmt)} extra EMI</strong> every month, you will save <strong>${formatINR(saveEx)}</strong> in interest and <strong>${mosEx} months</strong>.`,
-          type: "extraEmi", val: tipExtraAmt
-        });
+        tips.push({ text: `If you pay <strong>${formatINR(tipExtraAmt)} extra EMI</strong> every month, you will save <strong>${formatINR(saveEx)}</strong> in interest and <strong>${mosEx} months</strong>.`, type: "extraEmi", val: tipExtraAmt });
       }
       if (userLumpSum === 0) {
         const saveLp = Math.max(0, s1.totalInterest - simLumpOnly.totalInterest);
         const mosLp = Math.max(0, s1.months - simLumpOnly.months);
-        tips.push({
-          text: currentLang === "hi"
-            ? `यदि आप हर साल <strong>${formatINR(tipLumpAmt)} एकमुश्त (Lump Sum)</strong> जमा करते हैं, तो आप <strong>${formatINR(saveLp)}</strong> ब्याज और <strong>${(mosLp/12).toFixed(1)} वर्ष</strong> बचा सकते हैं।`
-            : `If you pay <strong>${formatINR(tipLumpAmt)} annual lump sum</strong>, you will save <strong>${formatINR(saveLp)}</strong> in interest and <strong>${(mosLp/12).toFixed(1)} yrs</strong>.`,
-          type: "lumpSum", val: tipLumpAmt
-        });
+        tips.push({ text: `If you pay <strong>${formatINR(tipLumpAmt)} annual lump sum</strong>, you will save <strong>${formatINR(saveLp)}</strong> in interest and <strong>${(mosLp/12).toFixed(1)} yrs</strong>.`, type: "lumpSum", val: tipLumpAmt });
       }
-
       if (tips.length === 0) {
-        const li = document.createElement("li");
-        li.innerHTML = currentLang === "hi"
-          ? `🎉 <strong>बधाई हो!</strong> आपने सभी बचत विकल्प सक्रिय कर लिए हैं और आप कुल <strong>${formatINR(savedInt)}</strong> ब्याज व <strong>${savedYrs} वर्ष</strong> बचा रहे हैं।`
-          : `🎉 <strong>Great job!</strong> You have activated all prepayment options and are saving <strong>${formatINR(savedInt)}</strong> in interest and <strong>${savedYrs} years</strong>!`;
-        tipsList.appendChild(li);
+        const li = document.createElement("li"); li.innerHTML = `🎉 <strong>Great job!</strong> You are saving <strong>${formatINR(savedInt)}</strong> in interest and <strong>${savedYrs} years</strong>!`; tipsList.appendChild(li);
       } else {
-        tips.forEach(t => {
-          const li = document.createElement("li");
-          li.innerHTML = `<span>${t.text}</span><button type="button" class="tip-apply-btn" onclick="applyTip('${t.type}', ${t.val})">${currentLang === "hi" ? "लागू करें" : "Try This"}</button>`;
-          tipsList.appendChild(li);
-        });
+        tips.forEach(t => { const li = document.createElement("li"); li.innerHTML = `<span>${t.text}</span><button type="button" class="tip-apply-btn" onclick="applyTip('${t.type}', ${t.val})">Try This</button>`; tipsList.appendChild(li); });
       }
 
       const tableRows = [
-        { id: "S1", nameEn: "S1: Normal EMI", nameHi: "S1: सामान्य EMI", data: s1, color: "#DC2626", isUser: (userExtraEmi === 0 && userStepUp === 0 && userLumpSum === 0) },
-        { id: "S2", nameEn: userStepUp > 0 ? `S2: Your +${userStepUp}% Step-Up` : `S2: +${tipStepPct}% Step-Up (Tip)`, nameHi: userStepUp > 0 ? `S2: आपकी +${userStepUp}% वृद्धि` : `S2: +${tipStepPct}% वृद्धि (सुझाव)`, data: simStepOnly, color: "#1E3A8A", isUser: (userStepUp > 0 && userExtraEmi === 0 && userLumpSum === 0) },
-        { id: "S3", nameEn: userLumpSum > 0 ? `S3: Your Lump Sum (${formatINR(userLumpSum)})` : `S3: Lump Sum ${formatINR(tipLumpAmt)} (Tip)`, nameHi: userLumpSum > 0 ? `S3: आपकी एकमुश्त (${formatINR(userLumpSum)})` : `S3: एकमुश्त ${formatINR(tipLumpAmt)} (सुझाव)`, data: simLumpOnly, color: "#D97706", isUser: (userLumpSum > 0 && userStepUp === 0 && userExtraEmi === 0) },
-        { id: "S4", nameEn: "S4: Combined Step-Up + Lump Sum", nameHi: "S4: Step-Up + एकमुश्त संयोजन", data: simComboAll, color: "#059669", isUser: (userStepUp > 0 && userLumpSum > 0 && userExtraEmi === 0) }
+        { id: "S1", name: "S1: Normal EMI", data: s1, color: "#DC2626", isUser: (userExtraEmi === 0 && userStepUp === 0 && userLumpSum === 0) },
+        { id: "S2", name: `S2: +${userStepUp > 0 ? userStepUp : tipStepPct}% Step-Up`, data: simStepOnly, color: "#1E3A8A", isUser: (userStepUp > 0 && userExtraEmi === 0 && userLumpSum === 0) },
+        { id: "S3", name: `S3: Lump Sum ${formatINR(userLumpSum > 0 ? userLumpSum : tipLumpAmt)}`, data: simLumpOnly, color: "#D97706", isUser: (userLumpSum > 0 && userStepUp === 0 && userExtraEmi === 0) },
+        { id: "S4", name: "S4: Combined Step-Up + Lump Sum", data: simComboAll, color: "#059669", isUser: (userStepUp > 0 && userLumpSum > 0 && userExtraEmi === 0) }
       ];
-
       if ((userExtraEmi > 0 || userStepUp > 0 || userLumpSum > 0) && !tableRows.some(r => r.isUser)) {
-        tableRows.splice(1, 0, { id: "USER", nameEn: "★ Your Custom Plan", nameHi: "★ आपकी कस्टम योजना", data: userPlan, color: "#7C3AED", isUser: true });
+        tableRows.splice(1, 0, { id: "USER", name: "★ Your Custom Plan", data: userPlan, color: "#7C3AED", isUser: true });
       }
-
-      const tbody = document.getElementById("scenarioTableBody");
-      tbody.innerHTML = "";
+      const tbody = document.getElementById("scenarioTableBody"); tbody.innerHTML = "";
       tableRows.forEach(row => {
         const saved = Math.max(0, s1.totalInterest - row.data.totalInterest);
         const pctSaved = s1.totalInterest > 0 ? ((saved / s1.totalInterest) * 100).toFixed(0) : 0;
-        const tr = document.createElement("tr");
-        if (row.isUser) tr.className = "best-row";
-        tr.innerHTML = `
-          <td><strong>${currentLang === "hi" ? row.nameHi : row.nameEn}</strong>${row.isUser ? `<span class="badge-best">${currentLang === "hi" ? "आपकी योजना" : "ACTIVE"}</span>` : ""}</td>
-          <td>${row.data.months} ${currentLang === "hi" ? "माह" : "mos"}</td>
-          <td>${row.data.closureDate}</td>
-          <td>${formatINR(row.data.totalInterest)}</td>
-          <td style="color:${saved > 0 ? '#059669' : '#64748B'};font-weight:700;">${saved > 0 ? formatINR(saved) + ' (' + pctSaved + '%)' : '—'}</td>
-        `;
+        const tr = document.createElement("tr"); if (row.isUser) tr.className = "best-row";
+        tr.innerHTML = `<td><strong>${row.name}</strong>${row.isUser ? `<span class="badge-best">ACTIVE</span>` : ""}</td><td>${row.data.months} mos</td><td>${row.data.closureDate}</td><td>${formatINR(row.data.totalInterest)}</td><td style="color:${saved > 0 ? '#059669' : '#64748B'};font-weight:700;">${saved > 0 ? formatINR(saved) + ' (' + pctSaved + '%)' : '—'}</td>`;
         tbody.appendChild(tr);
       });
-
       document.getElementById("chartLegend").innerHTML = tableRows.map(r => `<span><i class="legend-dot" style="background:${r.color}"></i>${r.id}</span>`).join("");
       drawBalanceChart(tableRows, years, P);
 
-      const waMsg = encodeURIComponent(
-        `Hello RAJ CONSULTANCY, I checked my loan plan on your website:\n` +
-        `• Loan Amount: ${formatINR(P)}\n• Rate & Tenure: ${rate}% for ${years} Yrs\n• Standard EMI: ${formatINR(s1.stdEmi)}\n` +
-        (userExtraEmi > 0 ? `• Extra Monthly EMI: ${formatINR(userExtraEmi)}\n` : ``) +
-        (userStepUp > 0 ? `• Annual EMI Increase: ${userStepUp}%\n` : ``) +
-        (userLumpSum > 0 ? `• Annual Lump Sum: ${formatINR(userLumpSum)}\n` : ``) +
-        `• Interest Saved: ${formatINR(savedInt)} (${savedMos} mos saved)\nPlease guide me on the best loan options.`
-      );
-      document.getElementById("waCalcLink").href = `https://wa.me/919702728095?text=${waMsg}`;
+      const waMsg = encodeURIComponent(`Hello Nikhil Gupta (RAJ CONSULTANTS), I checked my loan plan on your website:
+• Loan Amount: ${formatINR(P)}
+• Rate & Tenure: ${rate}% for ${years} Yrs
+• Standard EMI: ${formatINR(s1.stdEmi)}
+• Interest Saved: ${formatINR(savedInt)} (${savedMos} mos saved)`);
+      document.getElementById("waCalcLink").href = `https://wa.me/917977503822?text=${waMsg}`;
     }
-
     function drawBalanceChart(scenarios, years, maxP) {
       const svg = document.getElementById("balanceChart");
-      const W = 600, H = 220, padL = 56, padR = 16, padT = 16, padB = 28;
-      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const W = 600, H = 220, padL = 56, padR = 16, padT = 16, padB = 28, plotW = W - padL - padR, plotH = H - padT - padB;
       let html = "";
       for (let i = 0; i <= 4; i++) {
-        const y = padT + (plotH * i) / 4;
-        const val = maxP * (1 - i / 4);
+        const y = padT + (plotH * i) / 4, val = maxP * (1 - i / 4);
         const lbl = val >= 100000 ? (val / 100000).toFixed(0) + "L" : Math.round(val / 1000) + "K";
-        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-width="1"/>`;
-        html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748B" font-weight="600">₹${lbl}</text>`;
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-width="1"/><text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748B" font-weight="600">₹${lbl}</text>`;
       }
       const stepX = Math.max(1, Math.ceil(years / 6));
-      for (let yr = 0; yr <= years; yr += stepX) {
-        html += `<text x="${padL + (plotW * yr) / years}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748B" font-weight="600">Yr ${yr}</text>`;
-      }
+      for (let yr = 0; yr <= years; yr += stepX) html += `<text x="${padL + (plotW * yr) / years}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748B" font-weight="600">Yr ${yr}</text>`;
       scenarios.forEach(sc => {
         const pts = sc.data.yearlyBalances.map((bal, idx) => `${(padL + (plotW * idx) / years).toFixed(1)},${(padT + plotH * (1 - Math.min(1, bal / maxP))).toFixed(1)}`).join(" ");
         html += `<polyline fill="none" stroke="${sc.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>`;
@@ -1644,21 +1593,9 @@
       svg.innerHTML = html;
     }
 
-    document.getElementById("chkExtraEmi").addEventListener("change", e => {
-      document.getElementById("panelExtraEmi").classList.toggle("hidden", !e.target.checked);
-      if (!e.target.checked) document.getElementById("extraMonthlyEmi").value = "";
-      updateCalculator();
-    });
-    document.getElementById("chkStepUp").addEventListener("change", e => {
-      document.getElementById("panelStepUp").classList.toggle("hidden", !e.target.checked);
-      if (!e.target.checked) document.getElementById("emiStepUp").value = "";
-      updateCalculator();
-    });
-    document.getElementById("chkLumpSum").addEventListener("change", e => {
-      document.getElementById("panelLumpSum").classList.toggle("hidden", !e.target.checked);
-      if (!e.target.checked) document.getElementById("lumpSum").value = "";
-      updateCalculator();
-    });
+    document.getElementById("chkExtraEmi").addEventListener("change", e => { document.getElementById("panelExtraEmi").classList.toggle("hidden", !e.target.checked); if (!e.target.checked) document.getElementById("extraMonthlyEmi").value = ""; updateCalculator(); });
+    document.getElementById("chkStepUp").addEventListener("change", e => { document.getElementById("panelStepUp").classList.toggle("hidden", !e.target.checked); if (!e.target.checked) document.getElementById("emiStepUp").value = ""; updateCalculator(); });
+    document.getElementById("chkLumpSum").addEventListener("change", e => { document.getElementById("panelLumpSum").classList.toggle("hidden", !e.target.checked); if (!e.target.checked) document.getElementById("lumpSum").value = ""; updateCalculator(); });
     document.getElementById("loanAmount").addEventListener("input", e => { document.getElementById("loanAmountRange").value = e.target.value; updateCalculator(); });
     document.getElementById("loanAmountRange").addEventListener("input", e => { document.getElementById("loanAmount").value = e.target.value; updateCalculator(); });
     ["interestRate", "loanTenure", "startMonth", "startYear", "extraMonthlyEmi", "emiStepUp", "lumpSum", "lumpMonth", "prepayOption"].forEach(id => document.getElementById(id).addEventListener("input", updateCalculator));
@@ -1666,268 +1603,27 @@
     const translations = {
       en: {
         toggle_btn: "🌐 Change language to Hindi",
-        mod_title: "📋 Important Fee & Service Disclosure",
-        mod_intro: "Welcome to <strong>RAJ CONSULTANCY</strong>. In the interest of complete transparency, please note our advisory fee structure before proceeding:",
-        mod_loan_tag: "LOAN SERVICES",
-        mod_loan_txt: "A professional consultancy and processing coordination fee of <strong>1% to 2%</strong> is applicable solely on the <strong>final disbursed loan amount</strong> (payable only upon successful loan disbursement).",
-        mod_ins_tag: "INSURANCE SERVICES",
-        mod_ins_txt: "<strong>Zero Client Commission (₹0):</strong> We do not charge any consultancy fee or commission from clients for Health, Motor, or Life Insurance policies.",
-        mod_note: "RAJ CONSULTANCY acts strictly as an independent loan and insurance facilitator; final sanction, interest rates, and policy issuance remain at the sole discretion of the respective bank, NBFC, or insurer.",
-        mod_btn: "I Understand & Continue",
-        reopen_modal: "View Fee & Service Disclosure Popup",
-        topbar_info: "Loan & Insurance Assistance • Mon–Sat: 11:00 AM – 7:00 PM",
-        topbar_call: "Call: +91 97027 28095",
-        brand_sub: "LOANS & INSURANCE",
-        nav_calc: "EMI Calculator",
-        nav_services: "Loans",
-        nav_insurance: "Insurance",
-        nav_callback: "Request Callback",
-        nav_contact: "Contact",
+        topbar_info: "Loan & Insurance Assistance • Bhayander, Mumbai • Mon–Sat: 11:00 AM – 7:00 PM",
+        topbar_call: "Call: +91 79775 03822",
+        brand_sub: "BY NIKHIL GUPTA • LOANS & INSURANCE",
+        nav_calc: "EMI Calculator", nav_services: "Loans", nav_insurance: "Insurance", nav_callback: "Request Callback", nav_contact: "Contact",
         hero_eyebrow: "Loans • Health, Motor & Life Insurance",
         hero_title: "Getting a loan & insurance cover is simpler now.",
-        hero_desc: "Free Eligibility Check, Smart EMI Prepayment Calculator & Zero-Commission Health, Motor & Life Insurance Guidance.",
-        hero_consult_lbl: "Get a free consultation",
-        hero_phone_ph: "Your Phone Number",
-        btn_calc: "Calculate EMI & Savings",
-        btn_wa: "Enquire on WhatsApp",
-        hl_1: "Understand requirement",
-        hl_2: "Compare loan & cover options",
-        hl_3: "Coordinated documentation",
-        hl_4: "Disbursement / Policy issuance",
-        calc_title: "EMI Optimization & Prepayment Calculator",
-        calc_sub: "Calculate your monthly EMI and explore optional ways to save interest",
-        calc_inp_hdr: "Basic Loan Details",
-        lbl_amount: "Loan Amount (₹)",
-        lbl_rate: "Interest Rate (% p.a.)",
-        lbl_tenure: "Tenure (Years)",
-        lbl_start_m: "Start Month",
-        lbl_start_y: "Start Year",
-        opt_hdr: "⚡ Optional: Pay Extra EMI or Lump Sum",
-        chk_extra_emi: "Pay Extra Monthly EMI (₹)",
-        lbl_extra_emi: "Extra EMI Amount per Month (₹)",
-        chk_stepup: "Increase EMI Every Year (%)",
-        lbl_stepup: "Annual EMI Increase (%)",
-        chk_lump: "Make Annual Lump Sum Prepayment (₹)",
-        lbl_lump: "Annual Lump Sum Amount (₹)",
-        lbl_lump_m: "Payment Month",
-        lbl_treat: "Prepayment Option",
-        kpi_emi: "Standard Monthly EMI",
-        kpi_std_int: "Normal Total Interest",
-        kpi_your_int: "Your Plan Interest",
-        kpi_saved_int: "Interest Saved",
-        kpi_saved_mos: "Tenure Saved",
-        kpi_close_dt: "Loan Closure Date",
-        tips_hdr: "💡 Smart Interest-Saving Tips for Your Loan",
-        th_scen: "Strategy / Scenario",
-        th_ten: "Tenure",
-        th_close: "Closure",
-        th_int: "Total Interest",
-        th_save: "Interest Saved",
-        chart_title: "Outstanding Loan Balance Trend",
-        calc_cta_txt: "Want to discuss this loan plan with our advisor?",
-        calc_cta_btn: "Share Plan on WhatsApp",
-        srv_title: "Loan assistance services",
-        srv_sub: "Support for common borrowing requirements (1%–2% fee on disbursed amount)",
-        s1_title: "Home Loan",
-        s1_desc: "Assistance with home-loan enquiries, documentation and application coordination.",
-        s2_title: "Personal Loan",
-        s2_desc: "Understand available options and the documents generally required for an application.",
-        s3_title: "Business Loan",
-        s3_desc: "Guidance for business-funding enquiries, subject to lender criteria.",
-        s4_title: "Loan Against Property",
-        s4_desc: "Application assistance for eligible property owners exploring secured finance.",
-        s5_title: "Balance Transfer",
-        s5_desc: "Help reviewing a possible home-loan balance transfer and the required paperwork.",
-        s6_title: "Documentation Support",
-        s6_desc: "Understand the typical documents and steps involved in a loan application.",
-        ins_title: "Insurance Advisory Services",
-        ins_sub: "Compare policies and protect your family & assets with zero client commission",
-        i1_title: "Health Insurance",
-        i1_desc: "Individual, family floater, and senior citizen medical cover options to safeguard against hospitalization expenses.",
-        i2_title: "Motor Insurance",
-        i2_desc: "Comprehensive and third-party car & two-wheeler policies, renewals, and add-on cover guidance.",
-        i3_title: "Life Insurance",
-        i3_desc: "Pure term protection and savings-linked life cover plans tailored to your family's long-term security.",
-        ins_zero_badge: "✓ Zero Client Commission",
-        cb_title: "📞 Request a Free Callback or Insurance / Loan Quote",
-        cb_sub: "Leave your details below and we will reach out during working hours (11:00 AM – 7:00 PM).",
-        cb_lbl_name: "Your Name *",
-        cb_lbl_phone: "Mobile Number *",
-        cb_lbl_srv: "Service Required",
-        cb_lbl_notes: "Amount / Vehicle / Age (Optional)",
-        cb_btn_wa: "Send Callback via WhatsApp",
-        cb_btn_email: "Send via Email",
-        net_title: "Application Coordination Across Leading Banks, NBFCs & Insurers",
-        net_1: "Public & Private Sector Banks",
-        net_2: "Housing Finance Companies (HFCs)",
-        net_3: "Leading NBFCs",
-        net_4: "IRDAI-Registered Health Insurers",
-        net_5: "General & Motor Insurers",
-        net_6: "Life Insurance Providers",
-        proc_title: "How it works",
-        proc_sub: "A straightforward enquiry and application-support process",
-        st1_num: "STEP 01",
-        st1_title: "Share requirement",
-        st1_desc: "Tell us the loan or insurance cover and approximate amount you are considering.",
-        st2_num: "STEP 02",
-        st2_title: "Initial discussion",
-        st2_desc: "Discuss your profile, broad eligibility factors, policy features and document checklist.",
-        st3_num: "STEP 03",
-        st3_title: "Application support",
-        st3_desc: "If you choose to proceed, application coordination is arranged through the relevant lender or insurer.",
-        st4_num: "STEP 04",
-        st4_title: "Approval & issuance",
-        st4_desc: "The lender or insurer independently reviews and finalizes approval, rate, terms, and policy issuance.",
-        cnt_title: "Have a loan or insurance question?",
-        cnt_sub: "Contact RAJ CONSULTANCY for an initial discussion or visit our office.",
-        cnt_phone_lbl: "Phone / WhatsApp:",
-        cnt_email_lbl: "Email:",
-        cnt_addr_lbl: "Office Address:",
-        cnt_addr_val: "102, Mena Mansion, Shiv Sena Galli, 401101",
-        cnt_hrs_lbl: "Working Hours:",
-        cnt_hrs_val: "Monday to Saturday, 11:00 AM – 7:00 PM (Sunday Closed)",
-        act_title: "Connect with us",
-        act_sub: "Reach out directly during working hours for assistance.",
-        act_wa: "Chat on WhatsApp",
-        act_call: "Call Now",
-        act_email: "Send Email",
-        disclaimer: "<strong>Important Disclosure &amp; Fee Transparency:</strong> RAJ CONSULTANCY provides loan-processing coordination and Health, Motor, and Life Insurance advisory support; it is not itself a bank, NBFC, or insurance company. For loan processing services, a consultancy fee of <strong>1% to 2%</strong> is charged to the client strictly on the <strong>final disbursed loan amount</strong>. <strong>No commission or consultancy fee is charged to clients for insurance services.</strong> Final loan sanction, interest rate, charges, tenure, and insurance policy underwriting/issuance are solely determined by the respective lender or insurer. Customers should review the lender's Key Facts Statement, loan agreement, and policy wordings before accepting an offer.",
-        footer_copy: `© ${new Date().getFullYear()} RAJ CONSULTANCY (Loan & Insurance Assistance) · 102, Mena Mansion, Shiv Sena Galli, 401101`,
-        footer_hrs: "Mon–Sat: 11:00 AM – 7:00 PM"
+        hero_desc: "Guided by <strong>Nikhil Gupta</strong> in Bhayander, Mumbai. Free Eligibility Check, Smart EMI Prepayment Calculator & Zero-Commission Insurance Guidance.",
+        cnt_addr_val: "Bhayander, Mumbai, Maharashtra"
       },
       hi: {
         toggle_btn: "🌐 Change language to English",
-        mod_title: "📋 महत्वपूर्ण शुल्क और सेवा प्रकटीकरण",
-        mod_intro: "<strong>RAJ CONSULTANCY</strong> में आपका स्वागत है। पूर्ण पारदर्शिता के लिए, कृपया आगे बढ़ने से पहले हमारी शुल्क संरचना को ध्यान से पढ़ें:",
-        mod_loan_tag: "लोन सेवाएं",
-        mod_loan_txt: "लोन प्रोसेसिंग और समन्वय सेवा के लिए ग्राहक से केवल <strong>अंतिम वितरित (Disbursed) लोन राशि पर 1% से 2%</strong> तक परामर्श शुल्क लिया जाता है (यह केवल लोन स्वीकृत और वितरित होने पर ही देय है)।",
-        mod_ins_tag: "बीमा सेवाएं",
-        mod_ins_txt: "<strong>ग्राहक से शून्य कमीशन (₹0):</strong> हेल्थ, मोटर या लाइफ इंश्योरेंस पॉलिसियों के लिए हम ग्राहकों से कोई कमीशन या परामर्श शुल्क नहीं लेते हैं।",
-        mod_note: "RAJ CONSULTANCY केवल एक स्वतंत्र लोन और बीमा सुविधा प्रदाता के रूप में कार्य करता है; अंतिम स्वीकृति, ब्याज दर और पॉलिसी जारी करना संबंधित बैंक, NBFC या बीमा कंपनी के निर्णय पर निर्भर है।",
-        mod_btn: "मैं सहमत हूँ और आगे बढ़ें",
-        reopen_modal: "शुल्क और सेवा प्रकटीकरण पॉपअप पुनः देखें",
-        topbar_info: "लोन व बीमा सहायता केंद्र • सोम–शनि: सुबह 11:00 – शाम 7:00",
-        topbar_call: "कॉल करें: +91 97027 28095",
-        brand_sub: "लोन एवं बीमा सहायता केंद्र",
-        nav_calc: "EMI कैलकुलेटर",
-        nav_services: "लोन सेवाएं",
-        nav_insurance: "बीमा (Insurance)",
-        nav_callback: "कॉलबैक अनुरोध",
-        nav_contact: "संपर्क करें",
+        topbar_info: "लोन व बीमा सहायता केंद्र • भायंदर, मुंबई • सोम–शनि: सुबह 11:00 – शाम 7:00",
+        topbar_call: "कॉल करें: +91 79775 03822",
+        brand_sub: "निखिल गुप्ता • लोन एवं बीमा सहायता",
+        nav_calc: "EMI कैलकुलेटर", nav_services: "लोन सेवाएं", nav_insurance: "बीमा (Insurance)", nav_callback: "कॉलबैक अनुरोध", nav_contact: "संपर्क करें",
         hero_eyebrow: "लोन • हेल्थ, मोटर और लाइफ इंश्योरेंस",
         hero_title: "लोन और बीमा कवर पाना अब और भी आसान है।",
-        hero_desc: "निःशुल्क पात्रता जांच, स्मार्ट EMI प्री-पेमेंट कैलकुलेटर और हेल्थ, मोटर व लाइफ इंश्योरेंस पर शून्य-कमीशन मार्गदर्शन।",
-        hero_consult_lbl: "निःशुल्क परामर्श प्राप्त करें",
-        hero_phone_ph: "आपका मोबाइल नंबर",
-        btn_calc: "EMI और बचत कैलकुलेटर",
-        btn_wa: "WhatsApp पर पूछताछ करें",
-        hl_1: "जरूरत को समझना",
-        hl_2: "लोन व बीमा विकल्पों की तुलना",
-        hl_3: "दस्तावेज़ समन्वय",
-        hl_4: "लोन वितरण / पॉलिसी जारी",
-        calc_title: "EMI ऑप्टिमाइज़ेशन और प्री-पेमेंट कैलकुलेटर",
-        calc_sub: "अपनी मासिक EMI की गणना करें और ब्याज बचाने के वैकल्पिक तरीके देखें",
-        calc_inp_hdr: "बुनियादी लोन विवरण",
-        lbl_amount: "लोन राशि (₹)",
-        lbl_rate: "ब्याज दर (% वार्षिक)",
-        lbl_tenure: "अवधि (वर्ष)",
-        lbl_start_m: "प्रारंभ माह",
-        lbl_start_y: "प्रारंभ वर्ष",
-        opt_hdr: "⚡ वैकल्पिक: अतिरिक्त EMI या एकमुश्त भुगतान करें",
-        chk_extra_emi: "हर महीने अतिरिक्त EMI दें (₹)",
-        lbl_extra_emi: "प्रति माह अतिरिक्त EMI राशि (₹)",
-        chk_stepup: "हर साल EMI बढ़ाएं (%)",
-        lbl_stepup: "वार्षिक EMI वृद्धि (%)",
-        chk_lump: "वार्षिक एकमुश्त (Lump Sum) भुगतान करें (₹)",
-        lbl_lump: "वार्षिक एकमुश्त राशि (₹)",
-        lbl_lump_m: "भुगतान माह",
-        lbl_treat: "प्री-पेमेंट विकल्प",
-        kpi_emi: "सामान्य मासिक EMI",
-        kpi_std_int: "सामान्य कुल ब्याज",
-        kpi_your_int: "आपकी योजना का ब्याज",
-        kpi_saved_int: "कुल ब्याज बचत",
-        kpi_saved_mos: "अवधि की बचत",
-        kpi_close_dt: "लोन समाप्ति तिथि",
-        tips_hdr: "💡 आपके लोन पर ब्याज बचाने के स्मार्ट सुझाव",
-        th_scen: "रणनीति / विकल्प",
-        th_ten: "अवधि",
-        th_close: "समाप्ति",
-        th_int: "कुल ब्याज",
-        th_save: "ब्याज बचत",
-        chart_title: "बकाया लोन राशि का ग्राफ़",
-        calc_cta_txt: "क्या आप इस लोन योजना पर हमारे सलाहकार से चर्चा करना चाहते हैं?",
-        calc_cta_btn: "WhatsApp पर योजना भेजें",
-        srv_title: "लोन सहायता सेवाएं",
-        srv_sub: "आपकी सभी वित्तीय जरूरतों के लिए सहयोग (वितरित राशि पर 1%–2% परामर्श शुल्क)",
-        s1_title: "होम लोन (Home Loan)",
-        s1_desc: "नए घर के लोन की पूछताछ, दस्तावेज़ तैयार करने और आवेदन समन्वय में सहायता।",
-        s2_title: "पर्सनल लोन (Personal Loan)",
-        s2_desc: "उपलब्ध विकल्पों और आवेदन के लिए आमतौर पर आवश्यक दस्तावेज़ों की पूरी जानकारी।",
-        s3_title: "बिज़नेस लोन (Business Loan)",
-        s3_desc: "व्यापार विस्तार और पूंजी की जरूरतों के लिए बैंक/लेंडर मानदंडों के अनुसार मार्गदर्शन।",
-        s4_title: "प्रॉपर्टी पर लोन (Loan Against Property)",
-        s4_desc: "संपत्ति मालिकों के लिए सुरक्षित लोन विकल्पों हेतु आवेदन सहायता।",
-        s5_title: "बैलेंस ट्रांसफर (Balance Transfer)",
-        s5_desc: "मौजूदा होम लोन के बैलेंस ट्रांसफर की समीक्षा और आवश्यक कागजी कार्रवाई में मदद।",
-        s6_title: "दस्तावेज़ सहायता (Documentation Support)",
-        s6_desc: "लोन आवेदन में लगने वाले सामान्य दस्तावेज़ों और हर चरण की स्पष्ट समझ।",
-        ins_title: "बीमा सलाहकार सेवाएं (Insurance)",
-        ins_sub: "ग्राहक से शून्य कमीशन पर अपने परिवार और संपत्ति की सुरक्षा के लिए सही पॉलिसी चुनें",
-        i1_title: "हेल्थ इंश्योरेंस (Health Insurance)",
-        i1_desc: "अस्पताल के खर्चों से सुरक्षा के लिए व्यक्तिगत, फैमिली फ्लोटर और वरिष्ठ नागरिक स्वास्थ्य बीमा विकल्प।",
-        i2_title: "मोटर इंश्योरेंस (Motor Insurance)",
-        i2_desc: "कार और दोपहिया वाहनों के लिए कॉम्प्रिहेंसिव व थर्ड-पार्टी बीमा, नवीनीकरण और ऐड-ऑन कवर मार्गदर्शन।",
-        i3_title: "लाइफ इंश्योरेंस (Life Insurance)",
-        i3_desc: "आपके परिवार की दीर्घकालिक वित्तीय सुरक्षा के लिए टर्म इंश्योरेंस और बचत जीवन बीमा योजनाएं।",
-        ins_zero_badge: "✓ ग्राहक से शून्य कमीशन",
-        cb_title: "📞 निःशुल्क कॉलबैक या बीमा / लोन कोटेशन का अनुरोध करें",
-        cb_sub: "नीचे अपना विवरण भरें, हम कार्य समय (सुबह 11:00 – शाम 7:00) के दौरान आपसे संपर्क करेंगे।",
-        cb_lbl_name: "आपका नाम *",
-        cb_lbl_phone: "मोबाइल नंबर *",
-        cb_lbl_srv: "आवश्यक सेवा",
-        cb_lbl_notes: "राशि / वाहन / आयु (वैकल्पिक)",
-        cb_btn_wa: "WhatsApp से कॉलबैक भेजें",
-        cb_btn_email: "ईमेल से भेजें",
-        net_title: "प्रमुख बैंकों, NBFC और बीमा कंपनियों के साथ आवेदन समन्वय",
-        net_1: "सरकारी और निजी क्षेत्र के बैंक",
-        net_2: "हाउसिंग फाइनेंस कंपनियां (HFCs)",
-        net_3: "प्रमुख NBFC संस्थान",
-        net_4: "IRDAI-पंजीकृत हेल्थ इंश्योरेंस कंपनियां",
-        net_5: "जनरल और मोटर बीमा कंपनियां",
-        net_6: "लाइफ इंश्योरेंस कंपनियां",
-        proc_title: "यह कैसे काम करता है",
-        proc_sub: "एक सरल और पारदर्शी पूछताछ व आवेदन-सहायता प्रक्रिया",
-        st1_num: "चरण 01",
-        st1_title: "जरूरत साझा करें",
-        st1_desc: "हमें बताएं कि आप किस प्रकार का लोन या बीमा कवर और लगभग कितनी राशि चाहते हैं।",
-        st2_num: "चरण 02",
-        st2_title: "प्रारंभिक चर्चा",
-        st2_desc: "अपनी प्रोफ़ाइल, सामान्य पात्रता, पॉलिसी की विशेषताओं और दस्तावेज़ों की सूची पर चर्चा करें।",
-        st3_num: "चरण 03",
-        st3_title: "आवेदन सहायता",
-        st3_desc: "आगे बढ़ने का निर्णय लेने पर संबंधित बैंक या बीमा कंपनी के माध्यम से आवेदन समन्वय किया जाता है।",
-        st4_num: "चरण 04",
-        st4_title: "स्वीकृति और पॉलिसी जारी",
-        st4_desc: "बैंक या बीमा कंपनी आवेदन की समीक्षा करती है और स्वीकृति, ब्याज दर, शर्तों व पॉलिसी जारी करने पर निर्णय लेती है।",
-        cnt_title: "लोन या बीमा से जुड़ा कोई प्रश्न है?",
-        cnt_sub: "प्रारंभिक चर्चा के लिए RAJ CONSULTANCY से संपर्क करें या हमारे कार्यालय आएं।",
-        cnt_phone_lbl: "फ़ोन / WhatsApp:",
-        cnt_email_lbl: "ईमेल:",
-        cnt_addr_lbl: "कार्यालय का पता:",
-        cnt_addr_val: "102, मीना मेंशन, शिवसेना गली, 401101",
-        cnt_hrs_lbl: "कार्य समय:",
-        cnt_hrs_val: "सोमवार से शनिवार, सुबह 11:00 से शाम 7:00 बजे तक (रविवार बंद)",
-        act_title: "हमसे जुड़ें",
-        act_sub: "सहायता के लिए कार्य समय के दौरान सीधे संपर्क करें।",
-        act_wa: "WhatsApp पर चैट करें",
-        act_call: "अभी कॉल करें",
-        act_email: "ईमेल भेजें",
-        disclaimer: "<strong>महत्वपूर्ण प्रकटीकरण और शुल्क पारदर्शिता:</strong> RAJ CONSULTANCY केवल लोन-प्रोसेसिंग समन्वय तथा हेल्थ, मोटर और लाइफ इंश्योरेंस सलाहकार सहायता प्रदान करता है; यह स्वयं कोई बैंक, NBFC या बीमा कंपनी नहीं है। लोन प्रोसेसिंग सेवाओं के लिए ग्राहक से केवल <strong>अंतिम वितरित (Disbursed) लोन राशि पर 1% से 2%</strong> तक परामर्श शुल्क लिया जाता है। <strong>बीमा सेवाओं के लिए ग्राहकों से कोई कमीशन या परामर्श शुल्क नहीं लिया जाता है।</strong> अंतिम लोन स्वीकृति, ब्याज दर, शुल्क, अवधि और बीमा पॉलिसी जारी करना पूरी तरह से संबंधित बैंक या बीमा कंपनी पर निर्भर करता है।",
-        footer_copy: `© ${new Date().getFullYear()} RAJ CONSULTANCY (लोन एवं बीमा सहायता) · 102, मीना मेंशन, शिवसेना गली, 401101`,
-        footer_hrs: "सोम–शनि: सुबह 11:00 – शाम 7:00"
+        hero_desc: "<strong>निखिल गुप्ता</strong> (भायंदर, मुंबई) के मार्गदर्शन में। निःशुल्क पात्रता जांच, स्मार्ट EMI प्री-पेमेंट कैलकुलेटर और शून्य-कमीशन बीमा सलाह।",
+        cnt_addr_val: "भायंदर, मुंबई, महाराष्ट्र"
       }
     };
-
     let currentLang = 'en';
     function toggleLanguage() {
       currentLang = currentLang === 'en' ? 'hi' : 'en';
@@ -1938,13 +1634,8 @@
         const key = el.getAttribute('data-i18n');
         if (data[key]) el.innerHTML = data[key];
       });
-      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-        const key = el.getAttribute('data-i18n-placeholder');
-        if (data[key]) el.setAttribute('placeholder', data[key]);
-      });
       updateCalculator();
     }
-
     updateCalculator();
   </script>
 </body>
